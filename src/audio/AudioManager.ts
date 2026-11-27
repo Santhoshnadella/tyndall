@@ -121,6 +121,48 @@ export class AudioManager {
     this.playResonanceTone(baseFreq, 1.2);
   }
 
+  /**
+   * Synthesizes surface-aware footstep SFX (grass, stone, water splash, obsidian).
+   */
+  public playFootstep(surface: 'GRASS' | 'STONE' | 'WATER' | 'OBSIDIAN', intensity: number = 1.0): void {
+    if (!this._audioContext || !this._sfxGain) return;
+
+    try {
+      const now = this._audioContext.currentTime;
+      const osc = this._audioContext.createOscillator();
+      const gain = this._audioContext.createGain();
+
+      const freqMap = {
+        GRASS: 110,
+        STONE: 195,
+        WATER: 340,
+        OBSIDIAN: 245,
+      };
+      osc.type = surface === 'WATER' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freqMap[surface] * (0.92 + Math.random() * 0.16), now);
+      osc.frequency.exponentialRampToValueAtTime(45, now + 0.08);
+
+      const vol = Math.min(0.25, 0.12 * intensity);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+      osc.connect(gain);
+      gain.connect(this._sfxGain);
+      osc.start(now);
+      osc.stop(now + 0.095);
+    } catch {
+      // Audio node error gracefully ignored
+    }
+  }
+
+  /**
+   * Plays tactile interaction chime for mirrors, portals, and ability unlocks.
+   */
+  public playInteractChime(type: 'MIRROR' | 'PORTAL' | 'UNLOCK' = 'MIRROR'): void {
+    const freq = type === 'PORTAL' ? 587.33 : type === 'UNLOCK' ? 659.25 : 493.88;
+    this.playResonanceTone(freq, type === 'MIRROR' ? 0.18 : 0.45);
+  }
+
   public updateListenerPosition(camera: THREE.Camera): void {
     if (!this._audioContext) return;
     const listener = this._audioContext.listener;

@@ -310,7 +310,24 @@ export class Game {
       if (this._viewmodelHands) {
         this._viewmodelHands.triggerReachAnimation();
       }
+      this._audioManager?.playInteractChime('MIRROR');
     });
+
+    // 8b. Wire Surface-Aware Footstep Audio (AAA-05)
+    if (this._playerController) {
+      this._playerController.onFootstep = (ev) => {
+        if (!this._audioManager) return;
+        let surface: 'GRASS' | 'STONE' | 'WATER' | 'OBSIDIAN' = 'GRASS';
+        if (this._waterSystem && ev.position.y < this._waterSystem.waterLevel + 0.1 && Math.abs(ev.position.z + 5) < 10) {
+          surface = 'WATER';
+        } else if (ev.position.x > 128) {
+          surface = 'OBSIDIAN';
+        } else if (ev.position.x < -128 || ev.position.z > 128 || ev.position.z < -128) {
+          surface = 'STONE';
+        }
+        this._audioManager.playFootstep(surface, ev.strideRatio);
+      };
+    }
 
     // 10. Initialize HUD & Telemetry
     this._debugOverlay = new DebugOverlay(

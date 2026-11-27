@@ -2,10 +2,12 @@
 
 ![TYNDALL — A World Shaped by Light](public/assets/tyndall_banner.jpg)
 
+> **Free-to-Play Browser Release Launching Before December 21st — No Downloads Required.**  
 > **A First-Person Ray-Tracing Optical Action-Adventure Game — Vision & Concept Banner**  
 > *Built with Three.js, TypeScript, WebGL 2 / WebGPU, and Rapier 3D WASM Physics.*
 
-[![Build & Test](https://img.shields.io/badge/tests-112%20passed-brightgreen.svg)]()
+[![Build & Test](https://img.shields.io/badge/tests-134%20passed-brightgreen.svg)]()
+[![Release](https://img.shields.io/badge/release-Free%20to%20Play%20Before%20Dec%2021-gold.svg)]()
 [![Typecheck](https://img.shields.io/badge/typescript-strict-blue.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-purple.svg)]()
 

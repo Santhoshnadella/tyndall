@@ -151,6 +151,7 @@ export class Game {
     // 1. Initialize Renderer (WebGPU with WebGL 2 Fallback)
     this._rendererInit = await RendererFactory.createRenderer(container);
     this._renderer = this._rendererInit.renderer;
+    this._assetLoader.initKTX2(this._renderer);
 
     // 2. Initialize Rapier 3D WASM Physics
     await this._physicsWorld.initialize({ x: 0, y: -20.0, z: 0 });

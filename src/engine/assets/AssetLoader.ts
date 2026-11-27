@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 export interface AssetLoadProgress {
   url: string;
@@ -18,6 +20,7 @@ export class AssetLoader {
   private _textureLoader: THREE.TextureLoader;
   private _gltfLoader: GLTFLoader;
   private _dracoLoader: DRACOLoader;
+  private _ktx2Loader: KTX2Loader;
   private _textureCache = new Map<string, THREE.Texture>();
   private _gltfCache = new Map<string, GLTF>();
 
@@ -30,10 +33,23 @@ export class AssetLoader {
     this._textureLoader = new THREE.TextureLoader(this._loadingManager);
     this._dracoLoader = new DRACOLoader(this._loadingManager);
     this._dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+    this._ktx2Loader = new KTX2Loader(this._loadingManager);
+    this._ktx2Loader.setTranscoderPath('https://www.gstatic.com/basis-universal/versioned/decoders/1.0.0/');
     this._gltfLoader = new GLTFLoader(this._loadingManager);
     this._gltfLoader.setDRACOLoader(this._dracoLoader);
+    this._gltfLoader.setKTX2Loader(this._ktx2Loader);
+    this._gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
     this.setupManager();
+  }
+
+  public initKTX2(renderer: THREE.WebGLRenderer | null): void {
+    if (!renderer || typeof (renderer as any).getContext !== 'function') return;
+    try {
+      this._ktx2Loader.detectSupport(renderer);
+    } catch {
+      // Safe fallback on WebGPU or mock renderer
+    }
   }
 
   private setupManager(): void {
@@ -162,6 +178,24 @@ export class AssetLoader {
     });
   }
 
+  public async loadKTX2(url: string): Promise<THREE.CompressedTexture> {
+    if (this._textureCache.has(url)) {
+      return this._textureCache.get(url) as THREE.CompressedTexture;
+    }
+
+    return new Promise((resolve, reject) => {
+      this._ktx2Loader.load(
+        url,
+        (tex) => {
+          this._textureCache.set(url, tex);
+          resolve(tex);
+        },
+        undefined,
+        (err) => reject(err)
+      );
+    });
+  }
+
   public dispose(): void {
     for (const texture of this._textureCache.values()) {
       texture.dispose();
@@ -169,5 +203,6 @@ export class AssetLoader {
     this._textureCache.clear();
     this._gltfCache.clear();
     this._dracoLoader.dispose();
+    this._ktx2Loader.dispose();
   }
 }

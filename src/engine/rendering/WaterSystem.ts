@@ -1,15 +1,17 @@
 import * as THREE from 'three';
+import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { PhysicsWorld } from '../physics/PhysicsWorld';
 
 /**
- * TYNDALL — Physical Water System
+ * TYNDALL — Physical Water System (AAA-02)
  * Implements realistic water surface simulation with dynamic wave oscillation,
- * specular Fresnel reflections, underwater caustics, and physical water volume detection.
+ * real-time planar Reflector, shoreline foam shader, underwater caustics, and swimming volume.
  */
 export class WaterSystem {
   private _scene: THREE.Scene;
   private _physics: PhysicsWorld;
   private _waterMesh: THREE.Mesh;
+  private _reflector: Reflector | null = null;
   private _causticsLight: THREE.PointLight;
 
   private _waveTimer: number = 0;
@@ -25,7 +27,7 @@ export class WaterSystem {
 
     const waterNormal = this._createRippleNormalMap();
 
-    // Physical water material with Fresnel sky reflection & subtle emerald tint
+    // Physical water material with Fresnel sky reflection, shoreline foam & emerald tint
     const waterMat = new THREE.MeshPhysicalMaterial({
       color: 0x124e4a,
       roughness: 0.06,
@@ -33,17 +35,51 @@ export class WaterSystem {
       transmission: 0.85,
       ior: 1.333,
       transparent: true,
-      opacity: 0.86,
+      opacity: 0.72,
       reflectivity: 0.95,
       normalMap: waterNormal,
       normalScale: new THREE.Vector2(0.45, 0.45),
       depthWrite: false,
     });
 
+    // Subtle shoreline edge foam along riverbanks
+    waterMat.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>\nvarying vec2 vWaterUv;`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvWaterUv = uv;`);
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `#include <common>\nvarying vec2 vWaterUv;`)
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+           float edgeDist = min(vWaterUv.y, 1.0 - vWaterUv.y);
+           float foam = smoothstep(0.11, 0.01, edgeDist) * 0.35;
+           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.82, 0.96, 0.98), foam);`
+        );
+    };
+
     this._waterMesh = new THREE.Mesh(waterGeo, waterMat);
     this._waterMesh.position.set(0, this.waterLevel, -5);
     this._waterMesh.receiveShadow = true;
     this._scene.add(this._waterMesh);
+
+    // 1b. Real-time Planar Reflector just beneath water surface (browser runtime)
+    if (typeof document !== 'undefined') {
+      try {
+        const refGeo = new THREE.PlaneGeometry(bounds.width, bounds.length);
+        this._reflector = new Reflector(refGeo, {
+          clipBias: 0.003,
+          textureWidth: 512,
+          textureHeight: 512,
+          color: 0x4b7773,
+        });
+        this._reflector.rotation.x = -Math.PI / 2;
+        this._reflector.position.set(0, this.waterLevel - 0.03, -5);
+        this._scene.add(this._reflector);
+      } catch {
+        this._reflector = null;
+      }
+    }
 
     // 2. Caustics Dynamic Point Light (Projecting underwater ripple illumination)
     this._causticsLight = new THREE.PointLight(0x40e0d0, 1.8, 12);
@@ -127,6 +163,10 @@ export class WaterSystem {
   }
 
   public dispose(): void {
+    this._reflector?.dispose();
+    if (this._reflector) {
+      this._scene.remove(this._reflector);
+    }
     this._waterMesh.geometry.dispose();
     (this._waterMesh.material as THREE.Material).dispose();
     this._scene.remove(this._waterMesh);

@@ -9,6 +9,7 @@
  */
 
 import * as THREE from 'three';
+import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { PhysicsWorld } from '../../../engine/physics/PhysicsWorld';
 import { AssetLoader } from '../../../engine/assets/AssetLoader';
 import { OpticalSimulationManager } from '../../../gameplay/optical/OpticalSimulationManager';
@@ -43,6 +44,7 @@ export class GlassDesertExpansion {
 
   // Region E04: The Mirror Sea
   private _saltCrustPlates: THREE.Mesh[] = [];
+  private _mirrorSeaReflector: Reflector | null = null;
   private _mirrorObelisks: THREE.Mesh[] = [];
   private _mirageBridgeMesh: THREE.Mesh | null = null;
   private _thermalShimmerMaterials: THREE.MeshPhysicalMaterial[] = [];
@@ -180,6 +182,24 @@ export class GlassDesertExpansion {
     saltGroundMesh.receiveShadow = true;
     e04Group.add(saltGroundMesh);
     this._saltCrustPlates.push(saltGroundMesh);
+
+    // Real-time Mirror Sea Planar Reflector (Salar de Uyuni reflection effect)
+    if (typeof document !== 'undefined') {
+      try {
+        const refGeo = new THREE.PlaneGeometry(80, 80);
+        this._mirrorSeaReflector = new Reflector(refGeo, {
+          clipBias: 0.003,
+          textureWidth: 512,
+          textureHeight: 512,
+          color: 0xbac8d6,
+        });
+        this._mirrorSeaReflector.rotation.x = -Math.PI / 2;
+        this._mirrorSeaReflector.position.set(0, 0.02, 0);
+        e04Group.add(this._mirrorSeaReflector);
+      } catch {
+        this._mirrorSeaReflector = null;
+      }
+    }
 
     const { body: groundBody } = this._physics.createStaticBox(
       this.worldCenter.clone().add(saltGroundMesh.position),
@@ -643,6 +663,7 @@ export class GlassDesertExpansion {
   }
 
   public dispose(): void {
+    this._mirrorSeaReflector?.dispose();
     if (this._opticalSimulation) {
       if (this._cathedralSource) {
         this._opticalSimulation.unregisterComponent(this._cathedralSource.id);

@@ -19,6 +19,8 @@ export class ApertureDevice {
   public isRaised: boolean = false;
   public lumenSightActive: boolean = false;
   public isEmittingBeam: boolean = false;
+  public isPrismSplitActive: boolean = false;
+  public activeWavelength: SpectralChannel = SpectralChannel.WHITE;
   public energy: number = 100.0; // 0 to 100%
 
   private _animTimer: number = 0;
@@ -121,24 +123,65 @@ export class ApertureDevice {
 
   public toggleLumenSight(): void {
     this.lumenSightActive = !this.lumenSightActive;
+    this._syncCrystalColor();
+    console.info(`[Aperture] Lumen Sight toggled: ${this.lumenSightActive ? 'ACTIVE' : 'OFF'}`);
+  }
+
+  public cycleWavelength(): SpectralChannel {
+    const order = [
+      SpectralChannel.WHITE,
+      SpectralChannel.RED,
+      SpectralChannel.GREEN,
+      SpectralChannel.BLUE,
+      SpectralChannel.UV,
+    ];
+    const idx = order.indexOf(this.activeWavelength);
+    this.activeWavelength = order[(idx + 1) % order.length];
+    this._syncCrystalColor();
+    console.info(`[Aperture] Spectrum Shift -> ${this.activeWavelength}`);
+    return this.activeWavelength;
+  }
+
+  public togglePrismSplit(): boolean {
+    this.isPrismSplitActive = !this.isPrismSplitActive;
+    console.info(`[Aperture] Prism Split: ${this.isPrismSplitActive ? 'ACTIVE' : 'OFF'}`);
+    return this.isPrismSplitActive;
+  }
+
+  private _syncCrystalColor(): void {
     const crystalMat = this._crystalLens.material as THREE.MeshPhysicalMaterial;
     if (this.lumenSightActive) {
-      crystalMat.emissive.setHex(0xaf52de); // Radiant violet for Lumen Sight
+      crystalMat.emissive.setHex(0xaf52de);
       this._coreLight.color.setHex(0xaf52de);
-      this._coreLight.intensity = 3.0;
-    } else {
-      crystalMat.emissive.setHex(0x58a6ff); // Natural coherent cyan
-      this._coreLight.color.setHex(0x58a6ff);
-      this._coreLight.intensity = 1.8;
+      return;
     }
-    console.info(`[Aperture] Lumen Sight toggled: ${this.lumenSightActive ? 'ACTIVE' : 'OFF'}`);
+    const colorMap: Record<SpectralChannel, number> = {
+      [SpectralChannel.WHITE]: 0x58a6ff,
+      [SpectralChannel.RED]: 0xff4d4d,
+      [SpectralChannel.GREEN]: 0x3fb950,
+      [SpectralChannel.BLUE]: 0x38bdf8,
+      [SpectralChannel.UV]: 0xc084fc,
+      [SpectralChannel.IR]: 0xf97316,
+    };
+    const hex = colorMap[this.activeWavelength] ?? 0x58a6ff;
+    crystalMat.emissive.setHex(hex);
+    this._coreLight.color.setHex(hex);
   }
 
   public update(deltaTime: number, isFiringInput: boolean): void {
     this._animTimer += deltaTime;
 
-    // Emitting coherent beam when raised and firing
-    this.isEmittingBeam = this.isRaised && isFiringInput;
+    // Energy management: drain slowly while firing, recharge when idle
+    if (this.isRaised && isFiringInput && this.energy > 0) {
+      this.isEmittingBeam = true;
+      this.energy = Math.max(0, this.energy - deltaTime * (this.isPrismSplitActive ? 14.0 : 8.0));
+      if (this.energy <= 0) {
+        this.isEmittingBeam = false;
+      }
+    } else {
+      this.isEmittingBeam = false;
+      this.energy = Math.min(100, this.energy + deltaTime * 18.0);
+    }
 
     // Smooth transition between raised aim, firing recoil kickback, and lowered hip pose
     const targetPos = (this.isRaised ? this._raisedPosition : this._targetPosition).clone();
@@ -174,10 +217,29 @@ export class ApertureDevice {
     return {
       origin,
       direction,
-      wavelength: this.lumenSightActive ? SpectralChannel.UV : SpectralChannel.WHITE,
+      wavelength: this.lumenSightActive ? SpectralChannel.UV : this.activeWavelength,
       intensity: 1.0,
       bounceIndex: 0,
     };
+  }
+
+  /**
+   * Generates 1 coherent ray or 3 dispersed RGB rays when Prism Split is active.
+   */
+  public generateEmittedRays(camera: THREE.Camera): OpticalRay[] {
+    const baseRay = this.generateEmittedRay(camera);
+    if (!baseRay) return [];
+    if (!this.isPrismSplitActive) return [baseRay];
+
+    const up = new THREE.Vector3(0, 1, 0);
+    const leftDir = baseRay.direction.clone().applyAxisAngle(up, 0.07).normalize();
+    const rightDir = baseRay.direction.clone().applyAxisAngle(up, -0.07).normalize();
+
+    return [
+      { ...baseRay, direction: leftDir, wavelength: SpectralChannel.RED, intensity: 0.7 },
+      { ...baseRay, wavelength: SpectralChannel.GREEN, intensity: 0.85 },
+      { ...baseRay, direction: rightDir, wavelength: SpectralChannel.BLUE, intensity: 0.7 },
+    ];
   }
 
   public get rootGroup(): THREE.Group {

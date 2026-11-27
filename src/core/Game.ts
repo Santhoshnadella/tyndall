@@ -46,6 +46,7 @@ import { PerformanceProfiler } from '../engine/optimization/PerformanceProfiler'
 import { DebugOverlay } from '../ui/DebugOverlay';
 import { CrosshairHUD } from '../ui/CrosshairHUD';
 import { PauseSettingsMenu } from '../ui/PauseSettingsMenu';
+import { AbilityHotbarHUD } from '../ui/AbilityHotbarHUD';
 import { OpticalRay } from '../gameplay/optical/OpticalTypes';
 
 export type WorldMode = 'CAMPAIGN' | 'SANDBOX_TEST';
@@ -72,6 +73,7 @@ export class Game {
   private _debugOverlay: DebugOverlay | null = null;
   private _crosshairHUD: CrosshairHUD | null = null;
   private _pauseMenu: PauseSettingsMenu | null = null;
+  private _abilityHotbarHUD: AbilityHotbarHUD | null = null;
 
   // Rendering & Environment Systems (Phase 04)
   private _atmosphere: VolumetricAtmosphere | null = null;
@@ -313,6 +315,12 @@ export class Game {
       this._rendererInit.isWebGPU
     );
     this._crosshairHUD = new CrosshairHUD();
+    if (this._abilityManager) {
+      this._abilityHotbarHUD = new AbilityHotbarHUD(this._abilityManager);
+      this._abilityManager.setOnAbilityUnlocked((ability) => {
+        this._abilityHotbarHUD?.showUnlockToast(ability);
+      });
+    }
     this._audioManager = new AudioManager();
     this._narrativeSubtitles = new NarrativeSubtitleHUD();
     this._cinematicDirector = new CinematicDirector();
@@ -475,7 +483,7 @@ export class Game {
       this._creatureManager.update(deltaTime);
     }
 
-    // 3. Handle Aperture Device Input
+    // 3. Handle Aperture Device & Optical Abilities Input (AAA-03)
     if (this._apertureDevice) {
       if (this._inputManager.isKeyPressed('KeyQ') || this._inputManager.isMouseButtonDown(2)) {
         this._apertureDevice.toggleRaised();
@@ -483,9 +491,25 @@ export class Game {
       if (this._inputManager.isKeyPressed('KeyF')) {
         this._apertureDevice.toggleLumenSight();
       }
+      if (this._inputManager.isKeyPressed('KeyG')) {
+        this._apertureDevice.cycleWavelength();
+      }
+      if (this._inputManager.isKeyPressed('KeyV')) {
+        this._apertureDevice.togglePrismSplit();
+      }
 
       const isFiring = this._inputManager.isMouseButtonDown(0) && this._inputManager.isPointerLocked;
       this._apertureDevice.update(deltaTime, isFiring);
+
+      if (this._abilityHotbarHUD && this._abilityManager) {
+        this._abilityHotbarHUD.update(
+          deltaTime,
+          this._abilityManager,
+          this._apertureDevice.energy,
+          this._apertureDevice.activeWavelength,
+          this._apertureDevice.isPrismSplitActive
+        );
+      }
     }
 
     // 4. Update Player Controller & Water Interaction
@@ -518,13 +542,11 @@ export class Game {
       );
     }
 
-    // 7. Update Optical Simulation & Emit Aperture Ray
+    // 7. Update Optical Simulation & Emit Aperture Rays (supports Prism Split + Spectrum Shift)
     if (this._opticalSimulation && this._apertureDevice) {
-      const additionalRays: OpticalRay[] = [];
-      const apertureRay = this._apertureDevice.generateEmittedRay(this._sceneManager.mainCamera);
-      if (apertureRay) {
-        additionalRays.push(apertureRay);
-      }
+      const additionalRays: OpticalRay[] = this._apertureDevice.generateEmittedRays(
+        this._sceneManager.mainCamera
+      );
       this._opticalSimulation.update(deltaTime, additionalRays);
     }
 
@@ -729,6 +751,7 @@ export class Game {
     this._opticalSimulation?.dispose();
     this._opticalPuzzleSanctuary?.dispose();
     this._crosshairHUD?.dispose();
+    this._abilityHotbarHUD?.dispose();
     this._pauseMenu?.dispose();
     this._postProcessing?.dispose();
     this._traversalEnvironment?.dispose();

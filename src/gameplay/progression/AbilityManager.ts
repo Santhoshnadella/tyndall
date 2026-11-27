@@ -83,6 +83,10 @@ export class AbilityManager {
     return this._abilities.size;
   }
 
+  public get allAbilities(): AbilityDefinition[] {
+    return Array.from(this._abilities.values());
+  }
+
   public setOnAbilityUnlocked(cb: (ability: AbilityDefinition) => void): void {
     this._onAbilityUnlocked = cb;
   }

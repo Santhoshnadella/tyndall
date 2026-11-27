@@ -477,10 +477,18 @@ export class Game {
     }
     this._realmPortalSystem?.update(deltaTime);
 
-    // 2. Update Atmosphere, Water & Particles (Phase 04 + REVAMP-02)
+    // 2. Update Atmosphere, Water, PostFX & Particles (Phase 04 + REVAMP-02 + GFX-01/05)
     if (this._atmosphere) {
       this._atmosphere.update(deltaTime, this._playerController?.position);
       this._atmosphere.updateEnvironmentIBL(this._renderer);
+      if (this._postProcessing && this._worldStreamer) {
+        this._postProcessing.updateEffects(
+          this._atmosphere.sunDirection,
+          this._apertureDevice?.isRaised ?? false,
+          this._worldStreamer.currentBiome.type,
+          deltaTime
+        );
+      }
     }
     if (this._waterSystem) {
       this._waterSystem.update(deltaTime);

@@ -4,6 +4,8 @@ import { AssetLoader } from '../../../engine/assets/AssetLoader';
 import { ProceduralPBRGenerator } from '../../../engine/assets/ProceduralPBRGenerator';
 import { SculptedTerrain } from '../../terrain/SculptedTerrain';
 import { InstancedGrassSystem } from '../../terrain/InstancedGrassSystem';
+import { ShellMossSystem } from '../../../engine/rendering/ShellMossSystem';
+import { applyFresnelRim } from '../../../engine/rendering/ShaderEnhancements';
 
 /**
  * TYNDALL — The Veil Forest Environment (REVAMP-04)
@@ -16,6 +18,7 @@ export class VeilForestEnvironment {
   private _physics: PhysicsWorld;
   private _terrain: SculptedTerrain | null = null;
   private _grassSystem: InstancedGrassSystem | null = null;
+  private _shellMoss: ShellMossSystem | null = null;
 
   private _treeGroups: THREE.Group[] = [];
   private _vegetationInstancedMesh: THREE.InstancedMesh | null = null;
@@ -30,9 +33,13 @@ export class VeilForestEnvironment {
   }
 
   private buildForestRegion(): void {
-    // 0. Sculpted FBM Noise Terrain + 6,000-Blade GPU Vertex-Wind Grass
+    // 0. Sculpted FBM Noise Terrain + 6,000-Blade GPU Vertex-Wind Grass + 3D Shell Moss
     this._terrain = new SculptedTerrain(this._scene, this._physics, 160, 80);
     this._grassSystem = new InstancedGrassSystem(this._scene, 6000, 58.0);
+    this._shellMoss = new ShellMossSystem(this._scene);
+    // Add lush 3D shell-textured moss strips along stone bridge edges
+    this._shellMoss.addMossPatch(new THREE.Vector3(-2.1, 1.0, -5), 0.7, 13.5, 8);
+    this._shellMoss.addMossPatch(new THREE.Vector3(2.1, 1.0, -5), 0.7, 13.5, 8);
 
     // 1. Procedural PBR Materials (Albedo + Normal + Roughness)
     const barkPBR = ProceduralPBRGenerator.createPBRSet('BARK', 256, 3);
@@ -74,6 +81,7 @@ export class VeilForestEnvironment {
       transparent: true,
       opacity: 0.92,
     });
+    applyFresnelRim(quartzMat, 0x67e8f9, 2.8, 1.4);
 
     // 2. Colossal Ancient Veil Trees (Multi-tier tapered trunks + buttress roots)
     const treeCoordinates: [number, number, number][] = [
@@ -253,6 +261,7 @@ export class VeilForestEnvironment {
   public update(deltaTime: number): void {
     this._windTimer += deltaTime;
     this._grassSystem?.update(deltaTime);
+    this._shellMoss?.update(deltaTime);
 
     // Subtle wind oscillation on vegetation instances
     if (this._vegetationInstancedMesh) {
@@ -280,6 +289,7 @@ export class VeilForestEnvironment {
   }
 
   public dispose(): void {
+    this._shellMoss?.dispose();
     this._grassSystem?.dispose();
     this._terrain?.dispose();
     for (const tree of this._treeGroups) {

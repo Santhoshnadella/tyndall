@@ -1,0 +1,356 @@
+🌍 Procedural Generation / World Generation
+Perlin Noise
+Simplex Noise
+OpenSimplex Noise
+Worley Noise
+Cellular Noise
+Value Noise
+Gradient Noise
+Fractal Noise
+FBM — Fractal Brownian Motion
+Ridged Noise
+Domain Warping
+Voronoi Diagram
+Delaunay Triangulation
+Poisson Disk Sampling
+Blue Noise
+White Noise
+Brownian Noise
+Wave Function Collapse
+L-System
+Cellular Automata
+Diamond-Square Algorithm
+Midpoint Displacement
+Marching Squares
+Marching Cubes
+Dual Contouring
+Procedural Terrain Generation
+Heightmap
+Voxel Terrain
+Chunk Generation
+Biome Generation
+Procedural Dungeon Generation
+BSP Dungeon Generation
+Grammar-Based Generation
+Random Walk Generation
+Wave Function Collapse
+Procedural City Generation
+Procedural Vegetation
+Procedural Road Generation
+Procedural Rivers
+Terrain Erosion
+🔥 Signed Distance Fields / Geometry
+SDF — Signed Distance Field
+UDF — Unsigned Distance Field
+TSDF — Truncated Signed Distance Field
+ESDF — Euclidean Signed Distance Field
+Distance Transform
+Ray Marching
+Sphere Tracing
+Constructive Solid Geometry
+CSG
+Union
+Intersection
+Difference
+Smooth Union
+Smooth Subtraction
+Smooth Intersection
+Boolean Geometry
+Implicit Surface
+Level Set
+Isosurface
+Metaballs
+Distance Function
+Gradient Field
+Surface Normal Estimation
+Domain Repetition
+Infinite Repetition
+Polar Repetition
+Displacement
+Deformation
+Twisting
+Bending
+🎨 Rendering / Shaders
+Rasterization
+Ray Tracing
+Path Tracing
+Ray Marching
+Deferred Rendering
+Forward Rendering
+Forward+
+Clustered Rendering
+Tile-Based Rendering
+Physically Based Rendering
+PBR
+BRDF
+BSDF
+Bidirectional Reflectance Distribution
+Cook-Torrance
+Lambertian Reflection
+Phong Shading
+Blinn-Phong
+Fresnel Effect
+Normal Mapping
+Parallax Mapping
+Relief Mapping
+Displacement Mapping
+Shadow Mapping
+Cascaded Shadow Maps
+Variance Shadow Maps
+Percentage Closer Filtering
+Screen Space Reflections
+Screen Space Ambient Occlusion
+HBAO
+GTAO
+Global Illumination
+Screen Space GI
+Light Probes
+Irradiance Volumes
+Lightmaps
+Voxel GI
+Radiance Cascades
+Cone Tracing
+Photon Mapping
+🧮 Graphics Mathematics
+Vector
+Matrix
+Quaternion
+Euler Angles
+Dot Product
+Cross Product
+Normalization
+Homogeneous Coordinates
+Transformation Matrix
+Model Matrix
+View Matrix
+Projection Matrix
+MVP Matrix
+Coordinate Spaces
+World Space
+Local Space
+View Space
+Clip Space
+NDC — Normalized Device Coordinates
+Screen Space
+Barycentric Coordinates
+Interpolation
+Linear Interpolation
+Bilinear Interpolation
+Trilinear Interpolation
+Spherical Interpolation
+SLERP
+Hermite Interpolation
+Bézier Curve
+Catmull-Rom Spline
+🧭 Physics / Collision
+AABB
+OBB
+Bounding Sphere
+Capsule Collision
+Convex Hull
+SAT — Separating Axis Theorem
+GJK — Gilbert-Johnson-Keerthi
+EPA — Expanding Polytope Algorithm
+Minkowski Sum
+Minkowski Difference
+Broad Phase
+Sweep and Prune
+Spatial Hashing
+BVH
+Dynamic BVH
+Octree
+Quadtree
+BSP Tree
+Raycast
+Sphere Cast
+Capsule Cast
+Sweep Test
+Continuous Collision Detection
+Discrete Collision Detection
+Constraint Solver
+Impulse Resolution
+Sequential Impulses
+Resting Contact
+Friction Cone
+Rigid Body Dynamics
+🤖 Game AI
+A*
+Dijkstra
+BFS
+DFS
+Jump Point Search
+HPA*
+Navigation Mesh
+Flow Field
+Steering Behaviors
+Boids
+Flocking
+Behavior Tree
+Finite State Machine
+Hierarchical FSM
+Utility AI
+GOAP
+Minimax
+Alpha-Beta Pruning
+Monte Carlo Tree Search
+Influence Maps
+Spatial Reasoning
+Path Smoothing
+Obstacle Avoidance
+Crowd Simulation
+Potential Fields
+🌊 Simulation
+Fluid Simulation
+Navier-Stokes
+SPH — Smoothed Particle Hydrodynamics
+FLIP
+PIC
+APIC
+Position Based Dynamics
+XPBD
+Verlet Integration
+Euler Integration
+Semi-Implicit Euler
+RK4
+Mass-Spring System
+Cloth Simulation
+Soft Body Simulation
+Ragdoll Simulation
+Particle System
+Particle-Based Simulation
+Wave Simulation
+Heightfield Simulation
+Erosion Simulation
+Thermal Erosion
+Hydraulic Erosion
+Wind Simulation
+Smoke Simulation
+🧬 Animation
+Skeletal Animation
+Skinning
+Linear Blend Skinning
+Dual Quaternion Skinning
+Forward Kinematics
+Inverse Kinematics
+FABRIK
+CCD IK
+Animation Blending
+Blend Trees
+Motion Matching
+Motion Warping
+Root Motion
+Procedural Animation
+Ragdoll Blending
+Pose Matching
+Retargeting
+Morph Targets
+Blend Shapes
+Facial Rigging
+🗺️ Spatial Data Structures
+Octree
+Quadtree
+KD-Tree
+BVH
+R-Tree
+Grid Partitioning
+Spatial Hash
+Uniform Grid
+Loose Octree
+Portal Graph
+Visibility Graph
+NavMesh Graph
+Voronoi Graph
+BSP
+Clipmap
+🌐 Networking
+Client Prediction
+Server Reconciliation
+Dead Reckoning
+Entity Interpolation
+Entity Extrapolation
+Lag Compensation
+Rollback Netcode
+Lockstep
+Deterministic Simulation
+State Synchronization
+Snapshot Interpolation
+Delta Compression
+Interest Management
+Network Culling
+Entity Replication
+⚡ Performance / Memory
+Cache Locality
+Data-Oriented Design
+ECS
+SIMD
+Vectorization
+Multithreading
+Job System
+Work Stealing
+Lock-Free Programming
+Memory Pooling
+Arena Allocation
+Stack Allocation
+Object Pooling
+Garbage Collection
+Cache Miss
+Branch Prediction
+False Sharing
+CPU Bottleneck
+GPU Bottleneck
+Draw Call Batching
+🚀 Modern GPU / Engine Techniques
+GPU Culling
+GPU Driven Rendering
+Compute Shaders
+Indirect Draw
+Multi-Draw Indirect
+Mesh Shaders
+Task Shaders
+Bindless Rendering
+Virtual Texturing
+Texture Streaming
+Mesh Streaming
+Nanite
+Lumen
+Virtual Shadow Maps
+Temporal Upscaling
+TAA
+TSR
+DLSS
+FSR
+XeSS
+🔮 And this is where your Predictive Game Loading idea gets interesting
+
+There is another vocabulary layer around streaming + prediction:
+
+Asset Streaming
+Async Asset Loading
+Asset Prefetching
+Predictive Prefetching
+Cache Warming
+Cache Prediction
+Asset Residency
+Memory Residency
+Streaming Budget
+Loading Budget
+Dependency Graph
+Asset Dependency Graph
+Runtime Asset Graph
+Player Trajectory Prediction
+Player Intent Prediction
+Movement Prediction
+Scene Prediction
+Next-Best-Asset Prediction
+Working Set Prediction
+Cache Eviction
+LRU Cache
+LFU Cache
+Predictive Cache
+Streaming Priority
+Priority Queue
+Background Streaming
+I/O Scheduling
+Async I/O
+Memory Pressure
+Load-Time Prediction

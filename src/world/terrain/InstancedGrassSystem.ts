@@ -42,13 +42,15 @@ export class InstancedGrassSystem {
           '#include <common>',
           `#include <common>
            uniform float uWindTime;
-           varying float vBladeHeight;`
+           varying float vBladeHeight;
+           varying float vViewDist;`
         )
         .replace(
           '#include <begin_vertex>',
           `#include <begin_vertex>
            vBladeHeight = clamp(position.y / 0.85, 0.0, 1.0);
            vec4 instWorld = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+           vViewDist = length(cameraPosition - instWorld.xyz);
            float gust = sin(uWindTime * 2.1 + instWorld.x * 0.35 + instWorld.z * 0.25) * 0.14
                       + sin(uWindTime * 4.3 + instWorld.x * 0.9) * 0.05;
            float bend = vBladeHeight * vBladeHeight;
@@ -59,11 +61,16 @@ export class InstancedGrassSystem {
         .replace(
           '#include <common>',
           `#include <common>
-           varying float vBladeHeight;`
+           varying float vBladeHeight;
+           varying float vViewDist;`
         )
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
+           // Screen-door dithered LOD fade from 38m to 62m (GFX-06, zero pop-in)
+           float lodAlpha = 1.0 - smoothstep(38.0, 62.0, vViewDist);
+           float bayer = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453);
+           if (lodAlpha < bayer) discard;
            diffuseColor.rgb *= mix(vec3(0.45, 0.58, 0.42), vec3(1.15, 1.25, 0.95), vBladeHeight);`
         );
     };

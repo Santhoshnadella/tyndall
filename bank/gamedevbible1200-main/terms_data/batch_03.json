@@ -1,0 +1,58 @@
+[
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Gradient Noise",
+    "sections": {
+      "What it means": "A type of procedural noise where pseudo-random gradients (vectors) are placed at the vertices of a lattice (grid), and the noise value at any given point is calculated by interpolating between the dot products of the distance vectors and the gradient vectors.",
+      "Why it exists": "It was created to overcome the visual shortcomings of simpler 'value noise'. Gradient noise produces patterns with a much more organic, continuous flow, making it ideal for simulating natural phenomena.",
+      "How it works conceptually": "Imagine a grid of points. At each point, an arrow (gradient) points in a random direction. For any location between these points, the algorithm calculates how much that location aligns with the surrounding arrows, and smooths the results together.",
+      "Where you actually see it": "It is the mathematical foundation for both Perlin Noise and Simplex Noise, meaning it is the backbone of almost all procedural terrain and cloud generation in 3D graphics.",
+      "A real-world/game example": "The rolling heightmaps in games like Valheim or Rust are built upon algorithms that are fundamentally forms of gradient noise.",
+      "How developers use the term colloquially": "\"Value noise looks too blocky here, let's switch to a gradient noise algorithm for a smoother falloff.\"",
+      "How it connects to other terms": "It is the parent category that encompasses Perlin Noise and Simplex Noise, and is the superior alternative to Value Noise.",
+      "Whether it matters to Predictive Game Loading": "Very relevant. The smooth continuity of gradient noise means that adjacent chunks of terrain match up perfectly at their seams, allowing predictive loaders to generate neighbor chunks independently without visual tearing."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Fractal Noise",
+    "sections": {
+      "What it means": "A technique of combining multiple layers (octaves) of noise at varying frequencies and amplitudes to create highly detailed, self-similar patterns.",
+      "Why it exists": "A single layer of Perlin or Simplex noise looks like smooth, featureless blobs. Real nature has detail at every scale (e.g., a mountain has ridges, the ridges have boulders, the boulders have cracks). Fractal noise simulates this infinite scalability.",
+      "How it works conceptually": "You take a base noise layer. Then you add another layer of noise that is 'smaller' (higher frequency) but has less effect (lower amplitude). You repeat this process (adding octaves). The result is a richly detailed texture.",
+      "Where you actually see it": "In almost all realistic procedural terrain generation, volumetric clouds, procedural fire, and water surface displacements.",
+      "A real-world/game example": "In Sea of Thieves, the highly realistic ocean waves are driven by layers of fractal noise interacting to create both the massive swells and the tiny surface ripples.",
+      "How developers use the term colloquially": "\"The terrain looks too basic, run it through a fractal noise generator to add some high-frequency detail.\"",
+      "How it connects to other terms": "Built using layers of Perlin Noise or Simplex Noise, and is synonymous with FBM (Fractal Brownian Motion).",
+      "Whether it matters to Predictive Game Loading": "Adding more octaves of fractal noise increases CPU/GPU cost linearly. When predictively loading chunks, complex fractal noise might bottleneck the CPU, requiring background thread generation long before the player reaches the area."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "FBM \u2014 Fractal Brownian Motion",
+    "sections": {
+      "What it means": "The most common algorithm used to generate Fractal Noise. It is the specific mathematical process of stacking octaves of noise with exponentially increasing frequency and decreasing amplitude.",
+      "Why it exists": "It provides a standardized, easily tweakable mathematical model to simulate the roughness and self-similarity found in nature.",
+      "How it works conceptually": "It uses two main parameters: 'Lacunarity' (how much the frequency increases per octave, usually 2.0) and 'Gain/Persistence' (how much the amplitude decreases per octave, usually 0.5). By summing the noise functions modified by these parameters, detailed landscapes emerge.",
+      "Where you actually see it": "It is the standard node in shader editors (like Unreal Engine's Material Editor or Unity's Shader Graph) for generating complex noise.",
+      "A real-world/game example": "The massive, procedurally generated planets in Star Citizen rely heavily on FBM to ensure that the terrain looks realistic from orbit all the way down to a pebble on the ground.",
+      "How developers use the term colloquially": "\"Tweak the lacunarity on the FBM node to make the mountain peaks look more jagged.\"",
+      "How it connects to other terms": "The implementation method for Fractal Noise, relying on underlying Simplex or Perlin noise functions.",
+      "Whether it matters to Predictive Game Loading": "Highly relevant. FBM can be expensive to compute. When streaming planetary terrain (like in No Man's Sky), the engine must aggressively predict where the player is looking to compute the FBM for the higher LOD (Level of Detail) meshes in time."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Ridged Noise",
+    "sections": {
+      "What it means": "A variation of fractal noise where the absolute value of the noise function is taken and inverted, creating sharp, narrow ridges instead of rounded hills.",
+      "Why it exists": "Standard FBM produces rolling, rounded hills. Ridged noise was specifically invented to procedurally generate jagged mountain peaks, canyons, and sharp topographical features.",
+      "How it works conceptually": "It takes the output of a standard noise function, takes its absolute value (which turns smooth valleys into sharp V-shapes), and flips it upside down (so the sharp V-shapes become sharp mountain peaks). Multiple octaves of this are then stacked.",
+      "Where you actually see it": "Terrain generation algorithms specifically aimed at creating alpine mountain ranges, badlands, or deep ocean trenches.",
+      "A real-world/game example": "The dramatic, jagged mountain ranges in Halo Infinite's Zeta Halo rely on forms of ridged noise to create sharp, imposing cliffsides.",
+      "How developers use the term colloquially": "\"Blend some ridged noise into the heightmap where the tectonic plates collide to spawn mountains.\"",
+      "How it connects to other terms": "A mathematical modifier applied to Fractal Noise / FBM.",
+      "Whether it matters to Predictive Game Loading": "It has the same computational overhead as standard FBM. However, because it creates steep cliffs, it often drastically changes player traversal paths, which the predictive loading system must account for (e.g., players move slower over ridged terrain)."
+    }
+  }
+]

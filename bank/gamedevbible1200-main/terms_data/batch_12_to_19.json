@@ -1,0 +1,114 @@
+[
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Cellular Automata",
+    "sections": {
+      "What it means": "A grid-based discrete model consisting of a regular grid of cells, each in one of a finite number of states, such as 'On' and 'Off'. The grid progresses through time based on a set of mathematical rules governing the cells and their neighbors.",
+      "Why it exists": "It is an incredibly efficient way to simulate complex, organic systems using very simple rules. It's heavily used to 'smooth' out randomly generated noise or simulate natural phenomena like fluid spread or fire.",
+      "How it works conceptually": "Imagine a grid of black and white squares. You apply a rule: 'If a white square is surrounded by more than 4 black squares, it turns black in the next generation'. You repeat this rule across the whole grid for several iterations (generations).",
+      "Where you actually see it": "Cave generation in 2D games, Conway's Game of Life, fluid flow simulations, and simulating spread (like fire spreading through a forest).",
+      "A real-world/game example": "Spelunky and Terraria often use cellular automata algorithms to generate their procedural cave systems. They scatter random dirt blocks, then run cellular automata rules to smooth them into continuous, playable caverns.",
+      "How developers use the term colloquially": "\"The cave walls are too jagged, run one more pass of cellular automata to smooth them out.\"",
+      "How it connects to other terms": "Often used as a post-processing step after generating initial Random Seed data or Value Noise.",
+      "Whether it matters to Predictive Game Loading": "Cellular automata require iterative passes over the data. If a cave is generated procedurally, the engine must predict player traversal far enough ahead to run these multiple smoothing passes on the grid before generating the final collision meshes."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Diamond-Square Algorithm",
+    "sections": {
+      "What it means": "An older procedural generation algorithm specifically designed to generate 2D heightmaps for terrain, often producing results that look like mountainous landscapes.",
+      "Why it exists": "Before Simplex and Perlin noise were computationally cheap or widely understood, Diamond-Square offered a fast, recursive method for generating plausible, bumpy terrain.",
+      "How it works conceptually": "It starts with a 2D grid. It assigns random height values to the four corners. In the 'diamond' step, it finds the center of the square and assigns it the average of the corners plus a random offset. In the 'square' step, it takes the centers of the edges and does the same. It recursively repeats this for smaller and smaller grids.",
+      "Where you actually see it": "Retro 3D games, early flight simulators, and simple terrain generation tutorials.",
+      "A real-world/game example": "Many flight simulators in the 1990s and early 2000s used Diamond-Square to generate the heightmaps for their vast, mountainous terrains.",
+      "How developers use the term colloquially": "\"I just wrote a quick Diamond-Square script to mock up the heightmap for the background mountains.\"",
+      "How it connects to other terms": "A 2D specific extension of Midpoint Displacement, and largely superseded by Perlin Noise / Fractal Noise.",
+      "Whether it matters to Predictive Game Loading": "Rarely used in modern streaming engines. However, because it requires generating the entire map recursively from the top down, it cannot easily generate infinite terrain chunk-by-chunk, making it incompatible with modern predictive chunk streaming."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Midpoint Displacement",
+    "sections": {
+      "What it means": "A 1D procedural generation algorithm used to create jagged, mountainous skylines or lines.",
+      "Why it exists": "It is one of the simplest possible algorithms for generating a fractal-like line, perfect for drawing a distant mountain silhouette.",
+      "How it works conceptually": "Draw a straight line between two points. Find the exact midpoint of that line. Move that midpoint randomly up or down. Now you have two lines. Find the midpoints of those two lines, and move them up or down by a slightly smaller random amount. Repeat.",
+      "Where you actually see it": "2D side-scrolling games for generating the ground or background mountains, and lightning generation.",
+      "A real-world/game example": "The classic arcade game 'Moon Patrol' or modern indie titles like 'Alto's Adventure' use forms of midpoint displacement to generate their endless 2D slopes.",
+      "How developers use the term colloquially": "\"Just use midpoint displacement on a line renderer to generate the lightning bolt.\"",
+      "How it connects to other terms": "The 1D precursor to the 2D Diamond-Square algorithm.",
+      "Whether it matters to Predictive Game Loading": "Not relevant for heavy asset streaming; it is too computationally cheap to require predictive loading."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Marching Squares",
+    "sections": {
+      "What it means": "A computer graphics algorithm that generates contours (isolines) for a two-dimensional scalar field.",
+      "Why it exists": "If you have a 2D grid of values (like a noise map), Marching Squares is the algorithm that determines exactly how to draw smooth outlines around the shapes (like drawing the coastlines of an island).",
+      "How it works conceptually": "It 'marches' through a 2D grid of values, 2x2 squares at a time. It compares the values at the corners of the square to a threshold (e.g., 'is this above water or below water?'). Based on the combination of corners (16 possible combinations), it draws a specific line segment through the square.",
+      "Where you actually see it": "2D destructible terrain, 2D fluid rendering, and generating collision polygons for procedurally generated 2D maps.",
+      "A real-world/game example": "Games like 'Worms' or 'Terraria' use concepts similar to marching squares to draw the smooth boundaries of the destructible dirt blocks when an explosion creates a crater.",
+      "How developers use the term colloquially": "\"Run marching squares over the cellular automata output so we can generate the actual 2D collision mesh.\"",
+      "How it connects to other terms": "The 2D equivalent of Marching Cubes.",
+      "Whether it matters to Predictive Game Loading": "Requires CPU processing to convert grid data to renderable meshes/collision. If a 2D procedural world is streaming quickly, this meshing process must be predicted and scheduled on background threads."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Marching Cubes",
+    "sections": {
+      "What it means": "A 3D algorithm for extracting a polygonal mesh (an isosurface) from a three-dimensional scalar field (like a grid of voxels or a density function).",
+      "Why it exists": "If you generate 3D procedural terrain using noise (like caves and overhangs), that data is just numbers in a grid. The GPU needs triangles to render it. Marching Cubes is the classic algorithm to turn those numbers into a smooth 3D triangle mesh.",
+      "How it works conceptually": "It evaluates 2x2x2 blocks of voxels (cubes). By checking which of the 8 corners are 'inside' or 'outside' the terrain, it uses a lookup table (with 256 possible configurations) to generate the appropriate triangles inside that cube. It 'marches' this process across the entire voxel grid.",
+      "Where you actually see it": "Smooth voxel terrain games, medical imaging (MRI scans), and metaball rendering.",
+      "A real-world/game example": "The smooth, destructible voxel terrain in 'Space Engineers' or 'Astroneer' is generated using algorithms derived from Marching Cubes to create smooth slopes instead of blocky Minecraft cubes.",
+      "How developers use the term colloquially": "\"The marching cubes mesher is taking too long, we need to move it to a compute shader.\"",
+      "How it connects to other terms": "The 3D evolution of Marching Squares, often competing with Dual Contouring.",
+      "Whether it matters to Predictive Game Loading": "Crucial. Generating a mesh via Marching Cubes is highly CPU intensive. In a streaming world, predicting player movement is mandatory so the engine has the milliseconds required to run the Marching Cubes algorithm and upload the resulting mesh to the GPU before the player sees a hole in the world."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Dual Contouring",
+    "sections": {
+      "What it means": "An advanced alternative to Marching Cubes for extracting a 3D mesh from volumetric data (voxels/SDFs) that excels at preserving sharp edges and corners.",
+      "Why it exists": "Marching Cubes forces everything to be smooth and rounded. If you have a procedurally generated cube or a sharp cliff, Marching Cubes will 'melt' the corners. Dual Contouring fixes this by placing vertices inside the voxel based on the mathematical exact intersection of the surface.",
+      "How it works conceptually": "Instead of placing vertices on the edges of the voxel grid (like Marching Cubes), it calculates the normal vectors of the surface and places a single vertex inside the voxel exactly where those normals intersect (which can be a sharp corner). It then connects these internal vertices.",
+      "Where you actually see it": "Modern voxel engines that require both smooth terrain and sharp, man-made structures (like buildings or boolean operations).",
+      "A real-world/game example": "EverQuest Landmark utilized Dual Contouring so players could dig smooth holes in the ground but also place perfectly sharp, square blocks of voxel material without them melting together.",
+      "How developers use the term colloquially": "\"Marching cubes is ruining the architecture generation, we need to implement dual contouring to keep the sharp edges.\"",
+      "How it connects to other terms": "An evolution and alternative to Marching Cubes.",
+      "Whether it matters to Predictive Game Loading": "Even more computationally expensive than Marching Cubes. It practically demands compute shaders (GPU calculation) or extreme predictive loading on the CPU to ensure the complex math finishes before the chunk needs to be rendered."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Procedural Terrain Generation",
+    "sections": {
+      "What it means": "The overarching process of using algorithms (noise, erosion, chunking) to create landscape geometry, texturing, and object placement dynamically.",
+      "Why it exists": "To create worlds that are either practically infinite (No Man's Sky) or too massive for a small team of artists to sculpt by hand.",
+      "How it works conceptually": "A pipeline is established: 1) Base noise defines the height. 2) Secondary noise modifies the shape (mountains/valleys). 3) Erosion algorithms simulate weathering. 4) Rules apply biomes and textures. 5) Objects (trees, rocks) are scattered based on density maps.",
+      "Where you actually see it": "Almost all massive open-world games, survival crafting games, and flight simulators.",
+      "A real-world/game example": "Minecraft's infinite worlds are the quintessential example of procedural terrain generation, chaining together various noise functions to create biomes, caves, and mountains.",
+      "How developers use the term colloquially": "\"The proc-gen terrain is spitting out floating islands again, check the noise parameters.\"",
+      "How it connects to other terms": "The umbrella term that encompasses Heightmaps, Voxel Terrain, Perlin Noise, and Biome Generation.",
+      "Whether it matters to Predictive Game Loading": "It is the primary use case for predictive loading. Infinite procedural terrain means you cannot load from disk; you must compute. Predictive systems must budget the CPU cost of the entire terrain generation pipeline for upcoming chunks."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Heightmap",
+    "sections": {
+      "What it means": "A 2D grayscale image (or 2D array of data) where the brightness of each pixel represents the height (Z-axis or Y-axis) of the terrain at that specific X/Y coordinate.",
+      "Why it exists": "It is the most memory-efficient and fastest way to render massive landscapes. Instead of storing complex 3D models for the ground, you just store a 2D texture and displace a flat grid of triangles upwards.",
+      "How it works conceptually": "A white pixel equals the maximum height (a mountain peak). A black pixel equals the minimum height (a deep ocean). The graphics card reads this texture and moves the vertices of the ground plane up or down accordingly.",
+      "Where you actually see it": "Used in 90% of game engines (Unreal Engine's Landscape system, Unity's Terrain) for rendering the ground.",
+      "A real-world/game example": "In Skyrim, the massive world map is fundamentally a highly detailed heightmap that was sculpted by artists and then streamed into memory as the player walks.",
+      "How developers use the term colloquially": "\"The character is clipping through the floor, re-bake the heightmap collision.\"",
+      "How it connects to other terms": "The alternative to Voxel Terrain. It is the final output of many Procedural Terrain Generation systems.",
+      "Whether it matters to Predictive Game Loading": "Vital. Heightmaps are divided into chunks/tiles. As the player traverses the world, the engine must predict which heightmap tiles to load from disk (or generate) and stream into GPU memory to avoid the ground popping into existence."
+    }
+  }
+]

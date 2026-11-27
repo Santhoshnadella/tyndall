@@ -1,0 +1,114 @@
+[
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Domain Warping",
+    "sections": {
+      "What it means": "A technique where the input coordinates (the 'domain') of a noise function are themselves offset by another noise function before being evaluated.",
+      "Why it exists": "Standard noise (like Perlin or FBM) can look too uniform or 'blobby'. Domain warping introduces swirling, fluid-like distortions, breaking up the uniformity and making textures look incredibly organic.",
+      "How it works conceptually": "Instead of asking the noise function 'what is the value at (x, y)?', you ask 'what is the value at (x + noise(x,y), y + noise(x,y))?'. The underlying grid is essentially bent and swirled before the final noise is applied.",
+      "Where you actually see it": "Used extensively for creating textures that mimic marble, wood grain, fluid flow, swirling clouds, or lava.",
+      "A real-world/game example": "The flowing, distorted lava textures in many modern games use domain-warped noise to give the impression of fluid dynamics without actually running an expensive fluid simulation.",
+      "How developers use the term colloquially": "\"The cloud texture looks too grid-like, add some domain warping to swirl it up.\"",
+      "How it connects to other terms": "A modifier applied on top of Perlin Noise, Simplex Noise, or FBM.",
+      "Whether it matters to Predictive Game Loading": "Like most pure mathematical noise generation, it is usually executed on the GPU in real-time shaders and has minimal impact on the disk I/O loading pipeline."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Voronoi Diagram",
+    "sections": {
+      "What it means": "A mathematical method of partitioning space into regions based on the distance to a specific set of seed points.",
+      "Why it exists": "It perfectly models many natural structures that grow outwards from centers until they hit their neighbors, such as mud cracks, crystal structures, or territorial animal boundaries.",
+      "How it works conceptually": "You scatter 'seed' points across a canvas. For every pixel on the canvas, you determine which seed point it is closest to, and color the pixel accordingly. The boundaries where the closest seed point changes form a web of polygons (the Voronoi cells).",
+      "Where you actually see it": "Biome map generation, destructible mesh calculation (fracturing a window into shards), and procedural city layout generation.",
+      "A real-world/game example": "In Minecraft, the underlying biome map often resembles a Voronoi diagram, where different biomes spread out from central seed points until they meet another biome.",
+      "How developers use the term colloquially": "\"Use a Voronoi fracture on that pillar so it breaks into realistic chunks when the player shoots it.\"",
+      "How it connects to other terms": "Closely related to Cellular Noise, Worley Noise, and Delaunay Triangulation.",
+      "Whether it matters to Predictive Game Loading": "If used to define biome boundaries, the game must predict player movement to know which Voronoi cell (biome) they are entering, and subsequently start streaming in the assets (trees, textures) specific to that biome."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Delaunay Triangulation",
+    "sections": {
+      "What it means": "A method of drawing triangles between a set of points such that no point is inside the circumcircle of any triangle. It maximizes the minimum angles of the triangles (avoiding 'skinny' triangles).",
+      "Why it exists": "It creates the most robust, visually pleasing, and mathematically stable mesh from a random set of vertices.",
+      "How it works conceptually": "It is the mathematical dual of the Voronoi diagram. If you draw lines connecting the seed points of adjacent Voronoi cells, you get a Delaunay Triangulation.",
+      "Where you actually see it": "Generating NavMeshes (Navigation Meshes) for AI, creating terrain meshes from procedural height points, and optimizing 3D models.",
+      "A real-world/game example": "When a game generates a procedural dungeon and needs to connect the rooms with hallways, it often runs a Delaunay Triangulation on the room centers to find the most logical, non-overlapping paths.",
+      "How developers use the term colloquially": "\"Run a Delaunay triangulation over the spawned outposts to figure out where the roads should go.\"",
+      "How it connects to other terms": "The exact inverse (dual) of a Voronoi Diagram.",
+      "Whether it matters to Predictive Game Loading": "Not heavily. It is a one-time structural generation algorithm run during loading screens or level initialization."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Poisson Disk Sampling",
+    "sections": {
+      "What it means": "An algorithm for generating tightly-packed but randomly distributed points that maintain a minimum distance from one another.",
+      "Why it exists": "Pure randomness (white noise) results in points that clump together and leave large empty gaps. Poisson Disk Sampling provides 'blue noise' distribution, which looks naturally uniform and organically spaced.",
+      "How it works conceptually": "It places a point, then randomly places new points around it, but rejects any new point that falls within a specific minimum radius of an existing point.",
+      "Where you actually see it": "Foliage placement (trees, grass), crowd distribution, object scattering tools, and rendering (anti-aliasing).",
+      "A real-world/game example": "When you see a dense, realistic forest in a game like The Witcher 3, the trees are often procedurally placed using Poisson Disk Sampling so they don't clip into each other but still look organically scattered.",
+      "How developers use the term colloquially": "\"Use a Poisson disk algorithm to scatter the rocks so we don't get ugly clusters.\"",
+      "How it connects to other terms": "It is the practical algorithm used to generate Blue Noise.",
+      "Whether it matters to Predictive Game Loading": "If foliage is generated predictively as the player runs, Poisson sampling can be too slow. Developers often pre-calculate these point clouds or use faster, grid-based jittering to ensure the CPU isn't bottlenecked during asset streaming."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Blue Noise",
+    "sections": {
+      "What it means": "A type of noise spectrum with minimal low-frequency components, meaning it has no large clumps or voids. The points are evenly distributed but still random.",
+      "Why it exists": "Human eyes are extremely sensitive to clumps and patterns. Blue noise provides the highest quality, most visually pleasing random distribution, avoiding the 'static' look of white noise.",
+      "How it works conceptually": "Unlike white noise (where every point is entirely independent), points in blue noise are aware of their neighbors and repel each other slightly to maintain even spacing.",
+      "Where you actually see it": "Dithering in rendering, anti-aliasing, scattering algorithms, and shadow map filtering.",
+      "A real-world/game example": "Modern ray-traced games use blue noise to dither the initial ray casts, meaning the 'noisy' image before the denoiser runs is much smoother and easier for the AI denoiser to clean up.",
+      "How developers use the term colloquially": "\"Swap out the white noise texture for a blue noise texture to get a smoother dither.\"",
+      "How it connects to other terms": "The theoretical noise spectrum achieved by algorithms like Poisson Disk Sampling.",
+      "Whether it matters to Predictive Game Loading": "Almost entirely related to rendering and shaders rather than the asset loading pipeline."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "White Noise",
+    "sections": {
+      "What it means": "Pure, unadulterated randomness where every single point or value is completely independent of the ones around it.",
+      "Why it exists": "It is the easiest and fastest type of noise to generate computationally, requiring only a simple pseudo-random number generator (PRNG).",
+      "How it works conceptually": "You ask the computer for a random number for every single pixel. There is no interpolation, no rules, and no awareness of neighbors.",
+      "Where you actually see it": "Film grain post-processing effects, basic TV static, and as the underlying seed data before it is smoothed out by other algorithms.",
+      "A real-world/game example": "The static on a broken TV screen in a horror game like Silent Hill is just an animated white noise texture.",
+      "How developers use the term colloquially": "\"We just need some white noise to drive the random flicker on this lightbulb.\"",
+      "How it connects to other terms": "The baseline of randomness; the opposite of the structured Blue Noise and the smooth Perlin Noise.",
+      "Whether it matters to Predictive Game Loading": "Not at all. It is trivially cheap to compute and requires almost zero memory or loading time."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Wave Function Collapse",
+    "sections": {
+      "What it means": "An advanced procedural generation algorithm inspired by quantum mechanics. It takes a small input image (or set of rules) and generates a larger, infinite output that perfectly mimics the local patterns of the input.",
+      "Why it exists": "Standard procedural noise is great for organic terrain, but terrible for structured environments (like cities, houses, or circuit boards). WFC ensures that strict adjacency rules are followed (e.g., a door tile must connect to a floor tile, not a wall tile).",
+      "How it works conceptually": "It views a map as a grid where every cell could potentially be ANY tile (superposition). It then places one tile, which 'collapses' that cell. This updates the probabilities of surrounding cells based on adjacency rules, causing a chain reaction of collapses until the map is filled.",
+      "Where you actually see it": "Procedural city generation, infinite 2D platformer levels, and generating logical building interiors.",
+      "A real-world/game example": "The indie game 'Townscaper' uses a robust implementation of Wave Function Collapse to instantly generate beautiful, perfectly logical architectural structures based on where the player clicks.",
+      "How developers use the term colloquially": "\"We're using WFC to generate the dungeon rooms so the doors actually align with the hallways.\"",
+      "How it connects to other terms": "A highly structured alternative to Grammar-Based Generation and Cellular Automata.",
+      "Whether it matters to Predictive Game Loading": "Extremely relevant. WFC can hit 'contradictions' (where no tile fits) and require backtracking, causing massive CPU spikes. If WFC is generating a world as the player moves, the predictive loading system must run the algorithm well in advance so it doesn't freeze the game while trying to resolve a logical contradiction."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "L-System (Lindenmayer System)",
+    "sections": {
+      "What it means": "A parallel rewriting system and type of formal grammar, primarily used to model the growth processes of plant development.",
+      "Why it exists": "Plants grow according to recursive, fractal patterns. L-Systems allow developers to define simple rules that generate incredibly complex, biologically accurate branching structures like trees, ferns, and roots.",
+      "How it works conceptually": "It starts with a simple string (e.g., 'A'). It applies rules (e.g., 'A becomes AB', 'B becomes A'). After several iterations, the string becomes massive. These letters are then interpreted as drawing commands (e.g., 'Draw a line, turn left, draw a branch').",
+      "Where you actually see it": "Procedural tree generation software (like SpeedTree), alien flora generation, and generating branching river networks or road systems.",
+      "A real-world/game example": "The diverse, alien vegetation generated in No Man's Sky relies on systems heavily inspired by L-Systems to ensure every tree branches logically but uniquely.",
+      "How developers use the term colloquially": "\"Write a quick L-System script to generate the branching vines on the castle wall.\"",
+      "How it connects to other terms": "A specialized subset of Grammar-Based Generation.",
+      "Whether it matters to Predictive Game Loading": "If trees are generated entirely procedurally at runtime rather than loaded from disk, the L-System must be evaluated and converted to a mesh before the player can see it. Predictive systems must budget the CPU time required to 'grow' these trees during the streaming process."
+    }
+  }
+]

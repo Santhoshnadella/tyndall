@@ -1,0 +1,827 @@
+. Core Game-Dev Concepts — 1–30
+Game Engine
+Game Runtime
+Game Loop
+Main Loop
+Render Loop
+Update Loop
+Tick
+Frame
+Frame Time
+Delta Time
+Fixed Timestep
+Variable Timestep
+Frame Budget
+Simulation
+Game State
+World State
+Runtime State
+Game Object
+Entity
+Component
+System
+ECS
+Actor
+Node
+Scene
+Level
+World
+Prefab
+Instance
+Spawn
+🧮 2. Game Mathematics — 31–65
+Scalar
+Vector
+Vector2
+Vector3
+Vector4
+Matrix
+Matrix3x3
+Matrix4x4
+Quaternion
+Euler Angles
+Transform
+Translation
+Rotation
+Scale
+Dot Product
+Cross Product
+Normalization
+Magnitude
+Distance
+Direction Vector
+Projection
+Reflection
+Refraction
+Interpolation
+Lerp
+Slerp
+Nlerp
+Barycentric Coordinates
+Plane
+Ray
+Line
+Segment
+Normal
+Tangent
+Bitangent
+🌐 3. Coordinate & Spatial Concepts — 66–90
+Local Space
+World Space
+View Space
+Camera Space
+Clip Space
+NDC
+Screen Space
+Tangent Space
+Model Space
+Coordinate System
+Right-Handed Coordinate System
+Left-Handed Coordinate System
+Basis
+World Origin
+Floating Origin
+Origin Rebasing
+Projection Matrix
+View Matrix
+Model Matrix
+MVP Matrix
+Frustum
+Frustum Plane
+Near Plane
+Far Plane
+Clipping
+🌍 4. Procedural Generation — 91–135
+Procedural Generation
+Procedural Content Generation
+PCG
+Procedural Terrain
+Procedural World
+Procedural Dungeon
+Procedural City
+Procedural Vegetation
+Procedural Animation
+Procedural Texture
+Random Seed
+Deterministic Generation
+Pseudo-Random Number Generator
+PRNG
+Perlin Noise
+Simplex Noise
+OpenSimplex
+Value Noise
+Gradient Noise
+Worley Noise
+Cellular Noise
+Fractal Noise
+FBM
+Ridged Noise
+Turbulence
+Domain Warping
+Noise Octaves
+Noise Frequency
+Noise Amplitude
+Noise Lacunarity
+Noise Persistence
+Voronoi Diagram
+Delaunay Triangulation
+Poisson Disk Sampling
+Blue Noise
+White Noise
+Brown Noise
+Cellular Automata
+L-System
+Grammar-Based Generation
+Random Walk
+BSP Generation
+Wave Function Collapse
+Diamond-Square
+Midpoint Displacement
+🏔️ 5. Terrain / Voxel / World Generation — 136–170
+Heightmap
+Height Field
+Voxel
+Voxel World
+Voxel Terrain
+Voxel Chunk
+Chunk
+Chunk Coordinate
+World Chunking
+Region
+Sector
+Cell
+Biome
+Biome Map
+Biome Blending
+Terrain Mask
+Terrain Splatting
+Terrain Layer
+Terrain Erosion
+Hydraulic Erosion
+Thermal Erosion
+Wind Erosion
+River Generation
+River Carving
+Cave Generation
+Overhang
+Cliff Generation
+Vegetation Distribution
+Scatter
+Foliage Instancing
+Density Map
+Splat Map
+Weight Map
+World Seed
+World Generation Pipeline
+🧊 6. SDF / Implicit Geometry — 171–205
+SDF
+Signed Distance Field
+SDF Primitive
+UDF
+Unsigned Distance Field
+TSDF
+Truncated Signed Distance Field
+ESDF
+Euclidean Signed Distance Field
+Distance Transform
+Signed Distance Function
+Implicit Surface
+Isosurface
+Level Set
+Distance Field
+Gradient Field
+Surface Gradient
+Normal Estimation
+Ray Marching
+Sphere Tracing
+Step Size
+Distance Estimator
+CSG
+Constructive Solid Geometry
+Boolean Union
+Boolean Intersection
+Boolean Difference
+Smooth Union
+Smooth Subtraction
+Smooth Intersection
+Metaball
+Domain Repetition
+Polar Repetition
+Infinite Repetition
+Domain Deformation
+🔺 7. Geometry / Meshes — 206–240
+Vertex
+Edge
+Triangle
+Quad
+Polygon
+Primitive
+Mesh
+Static Mesh
+Skeletal Mesh
+Topology
+Manifold
+Non-Manifold Geometry
+Vertex Normal
+Face Normal
+Vertex Tangent
+UV
+UV Map
+UV Unwrapping
+UV Island
+Texture Coordinates
+Index Buffer
+Vertex Buffer
+Vertex Attribute
+Vertex Color
+Mesh Topology
+Triangle Strip
+Triangle Fan
+Wireframe
+Subdivision Surface
+Decimation
+Mesh Simplification
+Retopology
+Convex Hull
+Geometry Cache
+Procedural Mesh
+🎨 8. Rendering Fundamentals — 241–280
+Renderer
+Rendering Pipeline
+Rasterization
+Rasterizer
+Draw Call
+Batch
+Batching
+Instancing
+GPU Instancing
+Indirect Rendering
+Command Buffer
+Command Queue
+Render Target
+Render Texture
+Framebuffer
+Back Buffer
+Swap Chain
+Depth Buffer
+Depth Testing
+Stencil Buffer
+Stencil Testing
+Color Buffer
+Render Pass
+Subpass
+Render Graph
+Pipeline State
+Pipeline State Object
+Vertex Processing
+Primitive Assembly
+Rasterization Stage
+Fragment Processing
+Pixel Processing
+Fragment Shader
+Vertex Shader
+Geometry Shader
+Tessellation Shader
+Hull Shader
+Domain Shader
+Compute Shader
+Shader Pipeline
+💡 9. Shaders / Materials — 281–320
+Shader
+Shader Program
+Shader Graph
+Material
+Material Instance
+Uniform
+Constant Buffer
+Structured Buffer
+Texture Sampler
+Sampler State
+Texture
+Texture Array
+Texture Atlas
+Render Texture
+Albedo
+Diffuse
+Specular
+Metallic
+Roughness
+Smoothness
+Normal Map
+Height Map
+Displacement Map
+Parallax Mapping
+Parallax Occlusion Mapping
+Emission
+Opacity
+Transparency
+Alpha Blending
+Alpha Testing
+Fresnel
+BRDF
+BSDF
+Bidirectional Reflectance
+Cook-Torrance
+Lambertian
+Phong
+Blinn-Phong
+Anisotropy
+Subsurface Scattering
+☀️ 10. Lighting — 321–350
+Direct Lighting
+Indirect Lighting
+Global Illumination
+GI
+Baked Lighting
+Dynamic Lighting
+Lightmap
+Light Probe
+Reflection Probe
+Irradiance
+Radiance
+Ambient Lighting
+Ambient Occlusion
+SSAO
+HBAO
+GTAO
+Shadow Map
+Cascaded Shadow Maps
+Contact Shadows
+Soft Shadows
+Hard Shadows
+Percentage Closer Filtering
+Variance Shadow Mapping
+Virtual Shadow Maps
+Screen Space Shadows
+Volumetric Lighting
+Volumetric Fog
+Light Culling
+Clustered Lighting
+Forward+
+🔥 11. Ray Tracing / Modern Rendering — 351–380
+Ray Tracing
+Path Tracing
+Ray Generation
+Ray Traversal
+Ray Hit
+Ray Miss
+Any-Hit Shader
+Closest-Hit Shader
+BVH
+Bounding Volume Hierarchy
+BLAS
+TLAS
+Bottom-Level Acceleration Structure
+Top-Level Acceleration Structure
+Acceleration Structure
+Ray Query
+DXR
+Vulkan Ray Tracing
+Hardware Ray Tracing
+Software Ray Tracing
+Denoising
+Temporal Accumulation
+Screen Space Reflection
+SSR
+Screen Space GI
+SSGI
+Cone Tracing
+Voxel Cone Tracing
+Photon Mapping
+Radiance Cascades
+🖥️ 12. Post Processing — 381–410
+Post Processing
+Post-Process Volume
+Bloom
+Tone Mapping
+HDR
+Exposure
+Auto Exposure
+Color Grading
+LUT
+Film Grain
+Vignette
+Chromatic Aberration
+Motion Blur
+Depth of Field
+Bokeh
+Lens Flare
+Fog
+Volumetrics
+Sharpening
+Temporal Anti-Aliasing
+TAA
+FXAA
+SMAA
+MSAA
+SSAA
+TSR
+DLSS
+FSR
+XeSS
+Temporal Upscaling
+🧱 13. Culling / LOD / Visibility — 411–435
+Frustum Culling
+Occlusion Culling
+Backface Culling
+Distance Culling
+Portal Culling
+Visibility Culling
+LOD
+Level of Detail
+LOD Group
+HLOD
+Hierarchical LOD
+Impostor
+Billboard
+Crossfade
+Mesh LOD
+Texture LOD
+Geometry LOD
+Virtual Geometry
+Nanite
+Mesh Streaming
+GPU Culling
+Hierarchical Z-Buffer
+Hi-Z
+Visibility Buffer
+GPU-Driven Rendering
+⚙️ 14. Physics / Collision — 436–475
+Physics Engine
+Rigid Body
+Static Body
+Dynamic Body
+Kinematic Body
+Collider
+Collision Shape
+Trigger
+Collision Layer
+Collision Mask
+Collision Detection
+Collision Response
+Broad Phase
+Narrow Phase
+Contact Point
+Contact Manifold
+Raycast
+Sphere Cast
+Capsule Cast
+Box Cast
+Sweep Test
+CCD
+Continuous Collision Detection
+Discrete Collision Detection
+SAT
+Separating Axis Theorem
+GJK
+Gilbert-Johnson-Keerthi
+EPA
+Expanding Polytope Algorithm
+Minkowski Sum
+Minkowski Difference
+AABB
+OBB
+Bounding Sphere
+Friction
+Restitution
+Impulse
+Constraint Solver
+Physics Solver
+🧠 15. Game AI / Navigation — 476–510
+Game AI
+NPC
+Agent
+FSM
+Finite State Machine
+HFSM
+Hierarchical FSM
+Behavior Tree
+Blackboard
+Utility AI
+GOAP
+Goal-Oriented Action Planning
+Planner
+Decision System
+Perception System
+Sight Cone
+Hearing Radius
+Threat System
+Influence Map
+Potential Field
+Navigation Mesh
+NavMesh
+Navigation Graph
+Waypoint
+Pathfinding
+A*
+Dijkstra
+BFS
+DFS
+Jump Point Search
+HPA*
+Flow Field
+Steering Behavior
+Obstacle Avoidance
+Crowd Simulation
+🏃 16. Animation — 511–540
+Skeletal Animation
+Skeleton
+Bone
+Rig
+Skinning
+Linear Blend Skinning
+Dual Quaternion Skinning
+Keyframe
+Animation Clip
+Pose
+Animation Graph
+Animation State Machine
+Blend Tree
+Animation Blending
+IK
+Inverse Kinematics
+FK
+Forward Kinematics
+FABRIK
+CCD IK
+Retargeting
+Root Motion
+Motion Matching
+Motion Warping
+Procedural Animation
+Ragdoll
+Morph Target
+Blend Shape
+Facial Rig
+Pose Matching
+🌊 17. Simulation — 541–570
+Particle System
+Particle Simulation
+Fluid Simulation
+Navier-Stokes
+SPH
+Smoothed Particle Hydrodynamics
+FLIP
+PIC
+APIC
+Position Based Dynamics
+PBD
+XPBD
+Verlet Integration
+Euler Integration
+Semi-Implicit Euler
+RK4
+Mass-Spring System
+Cloth Simulation
+Soft Body
+Rope Simulation
+Hair Simulation
+Smoke Simulation
+Fire Simulation
+Water Simulation
+Wave Simulation
+Destruction Simulation
+Fracture
+Voronoi Fracture
+Ragdoll Simulation
+Erosion Simulation
+🚀 18. Performance / Optimization — 571–610
+CPU Bound
+GPU Bound
+Memory Bound
+I/O Bound
+Bottleneck
+Frame Hitch
+Hitching
+Stutter
+Microstutter
+Frame Spike
+Frame Pacing
+Frame Budget
+CPU Budget
+GPU Budget
+Memory Budget
+Draw Call Count
+Overdraw
+Fill Rate
+Bandwidth
+Cache Locality
+Cache Miss
+Cache Hit
+Branch Prediction
+Branch Misprediction
+SIMD
+Vectorization
+Multithreading
+Job System
+Task Graph
+Work Stealing
+Lock-Free
+Thread Contention
+False Sharing
+Synchronization
+Profiling
+Tracing
+Telemetry
+Instrumentation
+Hot Path
+Cold Path
+🧠 19. Memory / Asset Systems — 611–645
+Heap
+Stack
+Allocator
+Memory Allocator
+Arena Allocator
+Pool Allocator
+Memory Pool
+Object Pool
+Garbage Collection
+GC Spike
+Allocation
+Deallocation
+Fragmentation
+Memory Leak
+RAM
+VRAM
+Cache
+Cache Eviction
+LRU
+LFU
+Working Set
+Memory Residency
+Asset Residency
+Memory Pressure
+Asset Manager
+Asset Database
+Asset Registry
+Asset Importer
+Asset Processor
+Asset Bundle
+Asset Manifest
+Asset Dependency
+Dependency Graph
+Derived Data Cache
+Shader Cache
+📦 20. Loading / Streaming — 646–680
+
+This is the section I'd pay special attention to for your project.
+
+Asset Streaming
+Texture Streaming
+Mesh Streaming
+World Streaming
+Level Streaming
+Scene Streaming
+Chunk Streaming
+Async Loading
+Synchronous Loading
+Background Loading
+Preloading
+Prefetching
+Predictive Prefetching
+Cache Warming
+Cache Prediction
+Streaming Priority
+Load Priority
+Streaming Budget
+Loading Budget
+Memory Residency
+Asset Residency
+Working Set Prediction
+Asset Dependency Resolution
+Dependency Graph
+Async I/O
+I/O Scheduling
+Disk Throughput
+SSD Latency
+Decompression
+Asset Compression
+Load Stall
+Loading Stall
+Traversal Prediction
+Player Trajectory Prediction
+Player Intent Prediction
+🌐 21. Multiplayer / Networking — 681–715
+Client
+Server
+Dedicated Server
+Listen Server
+Peer-to-Peer
+Packet
+UDP
+TCP
+Protocol
+Latency
+Ping
+Jitter
+Packet Loss
+Bandwidth
+Tick Rate
+Replication
+Authority
+Ownership
+Snapshot
+Network Serialization
+Delta Compression
+Client Prediction
+Server Reconciliation
+Interpolation
+Extrapolation
+Dead Reckoning
+Lag Compensation
+Rollback Netcode
+Lockstep
+Deterministic Simulation
+State Synchronization
+Interest Management
+Network Culling
+Entity Replication
+Matchmaking
+🎧 22. Audio — 716–740
+Audio Engine
+Audio Source
+Audio Listener
+Audio Clip
+Audio Mixer
+Audio Bus
+DSP
+Spatial Audio
+3D Audio
+HRTF
+Attenuation
+Occlusion
+Reverb
+Convolution Reverb
+Doppler Effect
+Sound Propagation
+Audio Zone
+Streaming Audio
+Sample Rate
+Bit Depth
+Audio Compression
+Audio Middleware
+FMOD
+Wwise
+Dynamic Music
+🛠️ 23. Tools / Debugging — 741–770
+Editor
+Inspector
+Hierarchy
+Scene View
+Game View
+Gizmo
+Console
+Debugger
+Profiler
+CPU Profiler
+GPU Profiler
+Memory Profiler
+Frame Debugger
+RenderDoc
+Trace
+Logging
+Telemetry
+Metrics
+Crash Dump
+Crash Reporting
+Stack Trace
+Assertion
+Breakpoint
+Watchpoint
+Remote Debugging
+Hot Reload
+Live Coding
+Debug Draw
+Wireframe View
+Visualization Pass
+📱 24. Build / Platform / Shipping — 771–800
+Build System
+Compiler
+Linker
+Build Target
+Build Configuration
+Debug Build
+Development Build
+Release Build
+Shipping Build
+Packaging
+Cooking
+Executable
+Binary
+Dependency
+SDK
+ABI
+API
+Platform Layer
+Platform Abstraction
+Cross Compilation
+Deployment
+Patch
+DLC
+Versioning
+Distribution
+CI/CD
+Automated Build
+Symbol File
+Minidump
+Crash Symbolication

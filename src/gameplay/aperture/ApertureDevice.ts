@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OpticalRay, SpectralChannel } from '../optical/OpticalTypes';
+import { applyFresnelRim } from '../../engine/rendering/ShaderEnhancements';
 
 /**
  * TYNDALL — The Aperture Optical Device
@@ -55,6 +56,7 @@ export class ApertureDevice {
       transparent: true,
       opacity: 0.9,
     });
+    applyFresnelRim(crystalMat, 0x7dd3fc, 2.6, 1.35);
 
     // 1. Outer Mechanical Calibration Ring
     const outerGeo = new THREE.TorusGeometry(0.12, 0.012, 12, 36);

@@ -1,0 +1,44 @@
+[
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Procedural Generation / World Generation",
+    "sections": {
+      "What it means": "The algorithmic creation of data (like levels, textures, or entire worlds) automatically rather than being manually hand-crafted by artists or designers.",
+      "Why it exists": "To save development time, reduce file sizes (by generating content on the fly instead of storing massive assets), and offer endless replayability by providing unique experiences in every playthrough.",
+      "How it works conceptually": "It uses mathematical algorithms (like noise functions, random seeds, and rulesets) to assemble or generate assets at runtime or during development. A single 'seed' can determine the outcome, meaning the same seed always produces the same world.",
+      "Where you actually see it": "In world generation for sandbox games, roguelike dungeon generation, texture synthesis, and foliage placement tools.",
+      "A real-world/game example": "Minecraft generates its near-infinite blocky worlds using procedural generation (specifically 3D noise functions), and No Man's Sky generates entire planets, flora, and fauna algorithmically.",
+      "How developers use the term colloquially": "\"Let's just use proc-gen for the background asteroids so we don't have to model them all.\"",
+      "How it connects to other terms": "Relies heavily on Perlin Noise, Simplex Noise, Wave Function Collapse, and Random Seeds.",
+      "Whether it matters to Predictive Game Loading": "Highly relevant. If a game generates worlds on the fly as the player moves, the engine must predict which 'chunks' to generate next and budget CPU/GPU time accordingly, meaning assets might not need loading from disk but rather computing time."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Perlin Noise",
+    "sections": {
+      "What it means": "A type of gradient noise algorithm developed by Ken Perlin that produces naturally ordered, smooth pseudo-random patterns.",
+      "Why it exists": "True randomness (white noise) looks like TV static and is useless for generating natural phenomena. Perlin noise creates smooth transitions, making it ideal for simulating organic textures like clouds, terrain heights, or marble.",
+      "How it works conceptually": "It divides space into a grid, assigns random gradient vectors at the grid intersections, and calculates the value at any point by interpolating between the gradients of the surrounding grid points.",
+      "Where you actually see it": "Used extensively as a heightmap generator for terrain, in shaders for organic patterns, and for adding subtle camera shake or wind movement.",
+      "A real-world/game example": "The rolling hills and valleys in early versions of Minecraft were generated primarily using layers (octaves) of Perlin Noise to create a natural-looking heightmap.",
+      "How developers use the term colloquially": "\"The terrain looks too flat, let's add another octave of Perlin noise to rough it up.\"",
+      "How it connects to other terms": "It's the foundation for Fractal Noise, FBM, and is often superseded by Simplex Noise in modern applications.",
+      "Whether it matters to Predictive Game Loading": "Indirectly. While the noise itself is just a fast math function, predicting which regions of the noise map the player will reach dictates which terrain chunks the engine must generate and load into memory."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Simplex Noise",
+    "sections": {
+      "What it means": "An improved version of Perlin Noise (also created by Ken Perlin) that operates on a simplex grid (triangles/tetrahedrons) rather than a square/cubic grid.",
+      "Why it exists": "Standard Perlin Noise suffers from directional artifacts (it looks blocky along the axes) and becomes computationally expensive in higher dimensions (like 3D or 4D). Simplex Noise fixes these artifacts and scales much faster.",
+      "How it works conceptually": "Instead of interpolating across the corners of a hypercube, it interpolates across the corners of a simpler shape called a simplex (e.g., a triangle in 2D or a tetrahedron in 3D), reducing the number of corners to evaluate.",
+      "Where you actually see it": "Modern procedural terrain generation pipelines, 3D volumetric cloud rendering, and 4D noise for animated textures.",
+      "A real-world/game example": "Used for generating seamless, organic-looking planetary terrain in games where the player can fly from space to the ground without visible grid patterns.",
+      "How developers use the term colloquially": "\"Swap that Perlin out for Simplex noise, we're getting weird grid artifacts on the mountains.\"",
+      "How it connects to other terms": "An upgrade to Perlin Noise, commonly used as a basis function for FBM (Fractal Brownian Motion).",
+      "Whether it matters to Predictive Game Loading": "Similar to Perlin noise; its speed allows for faster procedural generation of upcoming chunks, easing the CPU budget when pre-generating regions the player is predicted to enter."
+    }
+  }
+]

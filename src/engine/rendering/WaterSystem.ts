@@ -15,6 +15,7 @@ export class WaterSystem {
   private _causticsLight: THREE.PointLight;
 
   private _waveTimer: number = 0;
+  private _uWaterTime = { value: 0 };
   public waterLevel: number = 0.15; // Y level of river
 
   constructor(scene: THREE.Scene, physics: PhysicsWorld, bounds = { width: 50, length: 18 }) {
@@ -42,19 +43,53 @@ export class WaterSystem {
       depthWrite: false,
     });
 
-    // Subtle shoreline edge foam along riverbanks
+    // Beer-Lambert depth absorption + animated Voronoi caustics + shoreline edge foam (GFX-04)
     waterMat.onBeforeCompile = (shader) => {
+      shader.uniforms.uWaterTime = this._uWaterTime;
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', `#include <common>\nvarying vec2 vWaterUv;`)
-        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvWaterUv = uv;`);
+        .replace('#include <common>', `#include <common>\nvarying vec2 vWaterUv;\nvarying vec3 vWaterWorldPos;`)
+        .replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+           vWaterUv = uv;
+           vWaterWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`
+        );
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec2 vWaterUv;`)
+        .replace(
+          '#include <common>',
+          `#include <common>
+           uniform float uWaterTime;
+           varying vec2 vWaterUv;
+           varying vec3 vWaterWorldPos;
+           float voronoiCaustic(vec2 p) {
+             vec2 i = floor(p);
+             vec2 f = fract(p);
+             float minDist = 1.0;
+             for (int y = -1; y <= 1; y++) {
+               for (int x = -1; x <= 1; x++) {
+                 vec2 neighbor = vec2(float(x), float(y));
+                 vec2 pt = fract(sin(vec2(dot(i + neighbor, vec2(127.1, 311.7)), dot(i + neighbor, vec2(269.5, 183.3)))) * 43758.5453);
+                 pt = 0.5 + 0.5 * sin(uWaterTime * 1.4 + 6.2831 * pt);
+                 minDist = min(minDist, length(neighbor + pt - f));
+               }
+             }
+             return pow(clamp(minDist, 0.0, 1.0), 3.2);
+           }`
+        )
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
            float edgeDist = min(vWaterUv.y, 1.0 - vWaterUv.y);
-           float foam = smoothstep(0.11, 0.01, edgeDist) * 0.35;
-           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.82, 0.96, 0.98), foam);`
+           // Beer-Lambert exponential absorption: crystal-clear shallows -> deep emerald center
+           float depthApprox = smoothstep(0.0, 0.45, edgeDist) * 1.6;
+           vec3 absorption = exp(-depthApprox * vec3(1.1, 0.35, 0.42));
+           diffuseColor.rgb = mix(vec3(0.03, 0.16, 0.18), vec3(0.14, 0.48, 0.46), absorption.g);
+           // Voronoi caustics shimmer
+           float c1 = voronoiCaustic(vWaterWorldPos.xz * 0.55);
+           diffuseColor.rgb += vec3(0.24, 0.68, 0.72) * c1 * 0.45;
+           // Shoreline foam
+           float foam = smoothstep(0.11, 0.01, edgeDist) * 0.42;
+           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.97, 0.99), foam);`
         );
     };
 
@@ -131,6 +166,7 @@ export class WaterSystem {
 
   public update(deltaTime: number): void {
     this._waveTimer += deltaTime;
+    this._uWaterTime.value = this._waveTimer;
 
     const waterMat = this._waterMesh.material as THREE.MeshPhysicalMaterial;
     if (waterMat.normalMap) {
@@ -138,18 +174,18 @@ export class WaterSystem {
       waterMat.normalMap.offset.y = (this._waveTimer * 0.02) % 1;
     }
 
-    // Procedural wave displacement on vertices
+    // Multi-directional Gerstner-inspired wave displacement on vertices (GFX-04)
     const positionAttr = this._waterMesh.geometry.attributes.position as THREE.BufferAttribute;
     const vertex = new THREE.Vector3();
 
     for (let i = 0; i < positionAttr.count; i++) {
       vertex.fromBufferAttribute(positionAttr, i);
 
-      // Two superimposed sinusoidal wave trains
-      const wave1 = Math.sin(vertex.x * 0.6 + this._waveTimer * 2.2) * 0.04;
-      const wave2 = Math.cos(vertex.z * 0.8 + this._waveTimer * 1.8) * 0.035;
+      const wave1 = Math.sin(vertex.x * 0.65 + this._waveTimer * 2.2) * 0.042;
+      const wave2 = Math.cos(vertex.z * 0.85 + this._waveTimer * 1.8) * 0.036;
+      const wave3 = Math.sin((vertex.x + vertex.z) * 1.4 - this._waveTimer * 3.1) * 0.018;
 
-      positionAttr.setY(i, wave1 + wave2);
+      positionAttr.setY(i, wave1 + wave2 + wave3);
     }
     positionAttr.needsUpdate = true;
     this._waterMesh.geometry.computeVertexNormals();

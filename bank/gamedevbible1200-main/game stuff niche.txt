@@ -1,0 +1,87 @@
+🎮 1. Core Game-Dev Lingo
+
+Game loop, tick, frame, timestep, delta time, fixed update, update loop, render loop, game state, runtime, engine, middleware, subsystem, plugin, module, singleton, manager, controller, component, actor, entity, node, prefab, blueprint, scene, level, world, transform, spawn, despawn, instantiate, destroy, serialize, deserialize, hot reload, runtime/editor time.
+
+🧮 2. Math / 3D Vocabulary
+
+Vector, scalar, matrix, quaternion, Euler angles, dot product, cross product, normalization, interpolation, lerp, slerp, extrapolation, projection, transform, basis, coordinate space, local space, world space, view space, clip space, screen space, tangent space, barycentric coordinates, plane, ray, line, normal, tangent, bitangent, determinant, inverse matrix, frustum, clipping plane.
+
+🌍 3. Procedural Generation
+
+Perlin noise, Simplex noise, OpenSimplex, Worley noise, cellular noise, value noise, gradient noise, FBM, fractal noise, ridged noise, turbulence, domain warping, Voronoi, Delaunay, Poisson disk sampling, blue noise, cellular automata, L-system, Wave Function Collapse, BSP generation, random walk, midpoint displacement, diamond-square, marching squares, marching cubes, dual contouring, procedural terrain, procedural dungeon, procedural cities, procedural vegetation, biome generation, erosion, hydraulic erosion, thermal erosion.
+
+🧊 4. SDF / Geometry
+
+SDF, UDF, TSDF, ESDF, distance transform, signed distance function, implicit surface, isosurface, level set, ray marching, sphere tracing, CSG, union, intersection, subtraction, smooth union, smooth subtraction, metaballs, displacement, deformation, repetition, domain repetition, polar repetition, twist, bend, gradient, normal estimation.
+
+🎨 5. Rendering
+
+Rasterization, forward rendering, deferred rendering, Forward+, clustered rendering, tiled rendering, render pass, render graph, draw call, batching, instancing, indirect draw, command buffer, vertex buffer, index buffer, mesh, primitive, rasterizer, fragment, pixel, depth buffer, stencil buffer, framebuffer, render target, swap chain, shader, vertex shader, fragment shader, compute shader, geometry shader, tessellation shader.
+
+💡 6. Lighting / Materials
+
+PBR, BRDF, BSDF, albedo, roughness, metallic, specular, Fresnel, Cook-Torrance, Lambert, Phong, Blinn-Phong, normal map, height map, displacement map, parallax mapping, anisotropy, subsurface scattering, transmission, refraction, emission, ambient lighting, direct lighting, indirect lighting, GI, baked lighting, lightmap, light probe, reflection probe, irradiance, radiance, shadow map, cascaded shadows, contact shadows.
+
+🌑 7. Modern Graphics
+
+Ray tracing, path tracing, BVH, TLAS, BLAS, acceleration structure, ray generation, ray hit, ray miss, denoising, temporal accumulation, screen-space reflections, SSAO, GTAO, HBAO, SSR, SSGI, volumetric lighting, volumetric fog, HDR, tone mapping, bloom, motion blur, depth of field, chromatic aberration, TAA, MSAA, FXAA, SMAA, TSR, DLSS, FSR, XeSS.
+
+🏔️ 8. World / Terrain
+
+Heightmap, voxel, voxel terrain, chunk, sector, cell, region, world partition, level streaming, scene streaming, world streaming, terrain chunk, LOD, HLOD, impostor, clipmap, virtual texture, virtual geometry, occlusion culling, frustum culling, portal culling, distance culling, streaming volume, world origin, origin shifting, floating origin.
+
+🧱 9. Physics
+
+Rigid body, collider, trigger, kinematic, dynamic, static body, collision detection, collision response, broad phase, narrow phase, contact manifold, contact point, raycast, sphere cast, capsule cast, sweep test, CCD, SAT, GJK, EPA, Minkowski difference, convex hull, AABB, OBB, bounding sphere, BVH, friction, restitution, impulse, constraint, joint, hinge, spring, solver, positional correction.
+
+🤖 10. Game AI
+
+NPC, agent, FSM, HFSM, behavior tree, blackboard, utility AI, GOAP, planner, perception, sensory system, sight cone, hearing radius, threat assessment, decision making, NavMesh, navigation graph, waypoint, A*, Dijkstra, BFS, DFS, Jump Point Search, HPA*, flow field, steering behavior, seek, flee, arrive, wander, obstacle avoidance, flocking, boids, crowd simulation, influence map, potential field.
+
+🏃 11. Character / Animation
+
+Skeleton, rig, bone, skinning, skeletal mesh, keyframe, animation clip, pose, animation graph, state machine, blend tree, animation blending, IK, FK, FABRIK, CCD IK, retargeting, root motion, motion matching, motion warping, procedural animation, ragdoll, ragdoll blending, morph target, blend shape, facial rig, pose matching.
+
+🌊 12. Simulation
+
+Particle system, fluid simulation, Navier-Stokes, SPH, FLIP, PIC, APIC, PBD, XPBD, Verlet, Euler integration, semi-implicit Euler, RK4, mass-spring, cloth simulation, soft body, rope simulation, smoke simulation, fire simulation, water simulation, wave simulation, erosion, wind simulation, destruction simulation.
+
+🗺️ 13. Spatial Data Structures
+
+Grid, uniform grid, spatial hash, quadtree, octree, KD-tree, BVH, dynamic BVH, R-tree, BSP tree, loose octree, portal graph, visibility graph, navigation graph, Voronoi graph, signed distance volume, sparse voxel structure.
+
+🧠 14. AI/ML in Games
+
+Behavior prediction, player modeling, player telemetry, player clustering, reinforcement learning, imitation learning, procedural content generation, PCGML, neural NPCs, neural animation, motion prediction, trajectory prediction, player intent, difficulty prediction, matchmaking prediction, anomaly detection, dynamic difficulty adjustment, recommendation systems.
+
+⚡ 15. Performance
+
+CPU-bound, GPU-bound, memory-bound, I/O-bound, bottleneck, frame budget, CPU budget, GPU budget, memory budget, draw-call count, overdraw, fill rate, batching, instancing, cache locality, cache miss, branch prediction, SIMD, vectorization, multithreading, job system, task graph, work stealing, lock-free, contention, false sharing, synchronization, profiling, tracing.
+
+🧠 16. Memory
+
+Heap, stack, allocator, arena allocator, pool allocator, memory pool, object pool, garbage collection, GC spike, fragmentation, allocation, deallocation, residency, working set, memory pressure, VRAM, RAM, cache, cache eviction, LRU, LFU, streaming budget, memory budget, asset residency.
+
+📦 17. Asset Pipeline
+
+Asset importer, asset processor, asset database, asset registry, asset bundle, addressable, dependency graph, asset dependency, asset manifest, texture compression, mesh compression, audio compression, mipmap, mip streaming, texture streaming, mesh streaming, asset cooking, packaging, baking, shader compilation, shader cache, derived data cache.
+
+🚀 18. Loading / Streaming — Your Area
+
+Async loading, synchronous loading, background loading, asset streaming, scene streaming, preloading, prefetching, predictive prefetching, cache warming, cache prediction, asset residency, dependency resolution, streaming priority, load priority, I/O scheduling, async I/O, disk throughput, SSD latency, decompression, memory pressure, cache eviction, working-set prediction, player trajectory prediction, player-intent prediction, next-scene prediction, next-asset prediction, streaming budget, load budget, loading stall, hitch, stutter, pop-in, traversal prediction.
+
+🌐 19. Networking
+
+Client, server, dedicated server, listen server, P2P, packet, UDP, TCP, latency, ping, jitter, packet loss, bandwidth, tick rate, replication, authority, ownership, snapshot, delta compression, interpolation, extrapolation, client prediction, server reconciliation, lag compensation, rollback, lockstep, deterministic simulation, state synchronization, interest management, network culling.
+
+🎧 20. Audio
+
+Audio source, listener, mixer, bus, DSP, spatial audio, HRTF, attenuation, occlusion, reverb, convolution reverb, audio zone, sound propagation, Doppler effect, streaming audio, sample rate, bit depth, compression, audio middleware, FMOD, Wwise.
+
+🛠️ 21. Engine / Tooling
+
+Editor, inspector, hierarchy, scene view, game view, gizmo, console, debugger, profiler, CPU profiler, GPU profiler, memory profiler, frame debugger, renderdoc, trace, telemetry, logging, crash dump, stack trace, assertion, breakpoint, remote debugging, live coding, hot reload.
+
+🔧 22. Build / Shipping
+
+Compiler, linker, build target, build configuration, debug build, release build, shipping build, packaging, cooking, executable, binary, dependency, SDK, ABI, platform abstraction, cross compilation, CI/CD, automated builds, patching, DLC, versioning, distribution, symbols, crash reporting.

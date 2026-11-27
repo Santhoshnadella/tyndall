@@ -1,0 +1,58 @@
+[
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "OpenSimplex Noise",
+    "sections": {
+      "What it means": "An open-source alternative to Ken Perlin's Simplex Noise, designed to circumvent the patents originally held on Simplex Noise.",
+      "Why it exists": "Simplex Noise for 3D and higher dimensions was patented by Ken Perlin. OpenSimplex provides visually similar, artifact-free noise without legal restrictions for developers building commercial engines or games.",
+      "How it works conceptually": "It functions similarly to Simplex Noise by using a non-cubic grid, but it uses a different grid structure (based on the body-centered cubic honeycomb) to evaluate gradients, avoiding the patented math while yielding comparable organic smoothness.",
+      "Where you actually see it": "In open-source game engines (like Godot), indie games, and procedural generation libraries where developers want high-quality noise without licensing concerns.",
+      "A real-world/game example": "Many Minecraft mods or indie voxel games use OpenSimplex noise for generating terrain, caves, and ore distribution.",
+      "How developers use the term colloquially": "\"Just grab the OpenSimplex library for the terrain generator so we don't have to worry about patents.\"",
+      "How it connects to other terms": "A direct legal workaround to Simplex Noise and an evolution in usage over Perlin Noise.",
+      "Whether it matters to Predictive Game Loading": "Just like other noise functions, it's cheap to compute, meaning predictive loading systems can rely on the CPU to quickly evaluate the noise math and generate the geometry in memory as the player approaches."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Worley Noise",
+    "sections": {
+      "What it means": "A type of cellular noise function introduced by Steven Worley that creates patterns based on the distance to randomly distributed feature points.",
+      "Why it exists": "Unlike Perlin noise, which is smooth and continuous, Worley noise excels at generating organic shapes that have distinct boundaries, like biological cells, cracked earth, or cobblestone.",
+      "How it works conceptually": "It randomly distributes a set of 'feature points' in space. For any given pixel/voxel, it calculates the distance to the nearest feature point (or the nth nearest point) and outputs a value based on that distance.",
+      "Where you actually see it": "Used extensively for creating textures like stone walls, scales, veins, and in volumetric cloud generation.",
+      "A real-world/game example": "Horizon Zero Dawn uses 3D Worley noise mixed with Perlin noise to generate its highly realistic, billowy volumetric clouds.",
+      "How developers use the term colloquially": "\"Layer some Worley noise on top of the base color to make it look like cracked mud.\"",
+      "How it connects to other terms": "Often used interchangeably with Cellular Noise and Voronoi noise.",
+      "Whether it matters to Predictive Game Loading": "Mainly used in shaders or texturing on the GPU at runtime. However, if used for world generation (like defining biome boundaries), predicting the player's movement allows the engine to pre-calculate these boundaries seamlessly."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Cellular Noise",
+    "sections": {
+      "What it means": "A broad category of noise algorithms (often synonymous with Worley Noise or Voronoi diagrams) that generates patterns composed of distinct 'cells'.",
+      "Why it exists": "To procedurally generate textures and structures that look like organic tissues, scales, cracking paint, or clustered natural formations.",
+      "How it works conceptually": "It scatters seed points and determines the color/height of a pixel based on its relationship to those points (e.g., coloring a pixel based on the closest seed point, which creates a Voronoi diagram).",
+      "Where you actually see it": "In material generation software like Substance Designer, used to create tiling textures of pebbles, scales, or shattered glass.",
+      "A real-world/game example": "Used in destructible environments to pre-calculate how a pane of glass or a concrete wall will shatter into irregular, realistic shards.",
+      "How developers use the term colloquially": "\"Use a cellular noise node to generate the base pattern for the cobblestone material.\"",
+      "How it connects to other terms": "Encompasses Worley Noise and Voronoi Diagrams.",
+      "Whether it matters to Predictive Game Loading": "Usually executed locally on the GPU (in materials), so it doesn't heavily impact asset loading pipelines, but is vital for keeping texture memory footprints low."
+    }
+  },
+  {
+    "category": "Procedural Generation / World Generation",
+    "term": "Value Noise",
+    "sections": {
+      "What it means": "A simpler form of noise where random values are assigned to a lattice of points and interpolated between them.",
+      "Why it exists": "It is computationally cheaper and easier to implement than gradient noise (like Perlin), making it useful for simple randomization tasks where high visual quality is not strictly required.",
+      "How it works conceptually": "Instead of assigning random gradients (vectors) at grid corners like Perlin noise, it simply assigns random scalar values (e.g., a number between 0 and 1) at the corners and blends (interpolates) between them.",
+      "Where you actually see it": "In older or simpler games, 2D mobile games, or for randomizing non-visual parameters like NPC patrol timings.",
+      "A real-world/game example": "Terraria-style 2D games might use value noise to slightly offset the height of dirt blocks to create simple, bumpy ground.",
+      "How developers use the term colloquially": "\"It doesn't need to be perfectly smooth, just use simple value noise to vary the height.\"",
+      "How it connects to other terms": "The inferior predecessor in quality to Gradient Noise and Perlin Noise.",
+      "Whether it matters to Predictive Game Loading": "Not directly; it's a very low-overhead function, meaning it won't bottleneck predictive loading systems."
+    }
+  }
+]

@@ -1,7 +1,9 @@
 # TYNDALL
 
-> **A First-Person Ray-Tracing Optical Action-Adventure Game**  
-> *Built with Three.js, TypeScript, WebGPU (with WebGL 2 fallback), and Rapier 3D WASM Physics.*
+![TYNDALL — A World Shaped by Light](public/assets/tyndall_banner.jpg)
+
+> **A First-Person Ray-Tracing Optical Action-Adventure Game — Vision & Concept Banner**  
+> *Built with Three.js, TypeScript, WebGL 2 / WebGPU, and Rapier 3D WASM Physics.*
 
 [![Build & Test](https://img.shields.io/badge/tests-112%20passed-brightgreen.svg)]()
 [![Typecheck](https://img.shields.io/badge/typescript-strict-blue.svg)]()

@@ -20,8 +20,13 @@ export class RendererFactory {
     const width = canvasContainer.clientWidth || window.innerWidth || 1280;
     const height = canvasContainer.clientHeight || window.innerHeight || 720;
 
-    // 1. Try WebGPU path
-    if (typeof navigator !== 'undefined' && 'gpu' in navigator && (navigator as any).gpu) {
+    // 1. Optional WebGPU opt-in (?renderer=webgpu); default to Hardware WebGL 2 so
+    // CSM, EffectComposer (GTAO/Bloom/SMAA), Physical Sky, and Planar Reflectors work universally.
+    const wantsWebGPU =
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('renderer') === 'webgpu';
+
+    if (wantsWebGPU && typeof navigator !== 'undefined' && 'gpu' in navigator && (navigator as any).gpu) {
       try {
         const gpu = (navigator as any).gpu;
         const adapter = await gpu.requestAdapter({

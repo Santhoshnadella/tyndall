@@ -38,14 +38,23 @@ export class FirstPersonController {
   public crouchingHeight: number = 1.05;
   public playerRadius: number = 0.42;
 
-  // Camera Pitch & Yaw
-  private _pitch: number = 0; // vertical (radians)
-  private _yaw: number = 0;   // horizontal (radians)
+  // Camera Pitch, Yaw & AA Smoothing (REVAMP-05)
+  private _pitch: number = 0; // smoothed vertical (radians)
+  private _yaw: number = 0;   // smoothed horizontal (radians)
+  private _targetPitch: number = 0;
+  private _targetYaw: number = 0;
+  private _rollTilt: number = 0;
   public mouseSensitivity: number = 0.0022;
+  public baseFov: number = 75;
+  private _currentFov: number = 75;
   private _currentEyeHeight: number = 1.75;
+  private _landingDipOffset: number = 0;
 
   // States
   private _isGrounded: boolean = true;
+  private _wasGrounded: boolean = true;
+  private _prevVerticalVelocity: number = 0;
+  private _coyoteTimer: number = 0;
   private _isCrouching: boolean = false;
   private _movementState: MovementState = 'IDLE';
 
@@ -72,6 +81,8 @@ export class FirstPersonController {
     this._input = input;
     this._position.copy(initialPosition);
     this._currentEyeHeight = this.standingHeight;
+    this.baseFov = camera.fov || 75;
+    this._currentFov = this.baseFov;
 
     this.setupPhysicsBody();
   }
@@ -104,21 +115,25 @@ export class FirstPersonController {
   }
 
   public update(deltaTime: number): void {
-    this.handleMouseLook();
+    this.handleMouseLook(deltaTime);
     this.handleMovement(deltaTime);
     this.updateCameraTransform(deltaTime);
   }
 
-  private handleMouseLook(): void {
-    // Only rotate if pointer is locked
+  private handleMouseLook(deltaTime: number): void {
     if (this._input.isPointerLocked) {
-      this._yaw -= this._input.mouseDeltaX * this.mouseSensitivity;
-      this._pitch -= this._input.mouseDeltaY * this.mouseSensitivity;
+      this._targetYaw -= this._input.mouseDeltaX * this.mouseSensitivity;
+      this._targetPitch -= this._input.mouseDeltaY * this.mouseSensitivity;
 
       // Clamp vertical pitch to +/- 88 degrees
       const maxPitch = (88 * Math.PI) / 180;
-      this._pitch = Math.max(-maxPitch, Math.min(maxPitch, this._pitch));
+      this._targetPitch = Math.max(-maxPitch, Math.min(maxPitch, this._targetPitch));
     }
+
+    // Frame-rate independent exponential smoothing for silky mouse look
+    const lookSmooth = 1.0 - Math.exp(-32.0 * Math.min(deltaTime, 0.05));
+    this._yaw += (this._targetYaw - this._yaw) * lookSmooth;
+    this._pitch += (this._targetPitch - this._pitch) * lookSmooth;
   }
 
   private handleMovement(deltaTime: number): void {
@@ -163,17 +178,23 @@ export class FirstPersonController {
     this._velocity.x += (worldMoveX - this._velocity.x) * Math.min(1.0, accelRate * deltaTime);
     this._velocity.z += (worldMoveZ - this._velocity.z) * Math.min(1.0, accelRate * deltaTime);
 
-    // 4. Vertical Velocity / Gravity & Jumping
+    // 4. Vertical Velocity / Gravity, Coyote Time & Jumping
+    this._wasGrounded = this._isGrounded;
+    this._prevVerticalVelocity = this._velocity.y;
+
     if (this._isGrounded) {
+      this._coyoteTimer = 0.12;
       this._velocity.y = -1.0; // Small negative velocity to keep grounded snap
-      if (this._input.isKeyPressed('Space') && !this._isCrouching) {
-        this._velocity.y = this.jumpForce;
-        this._isGrounded = false;
-      }
     } else {
+      this._coyoteTimer = Math.max(0, this._coyoteTimer - deltaTime);
       this._velocity.y += this.gravity * deltaTime;
-      // Clamp terminal fall velocity
       if (this._velocity.y < -35.0) this._velocity.y = -35.0;
+    }
+
+    if (this._input.isKeyPressed('Space') && !this._isCrouching && this._coyoteTimer > 0) {
+      this._velocity.y = this.jumpForce;
+      this._isGrounded = false;
+      this._coyoteTimer = 0;
     }
 
     // 5. Physics Collision Movement via Rapier Character Controller
@@ -243,9 +264,30 @@ export class FirstPersonController {
   }
 
   private updateCameraTransform(deltaTime: number): void {
+    // Landing impact dip spring
+    if (!this._wasGrounded && this._isGrounded && this._prevVerticalVelocity < -3.0) {
+      this._landingDipOffset = Math.max(-0.24, this._prevVerticalVelocity * 0.014);
+    }
+    const springFactor = 1.0 - Math.exp(-14.0 * Math.min(deltaTime, 0.05));
+    this._landingDipOffset += (0 - this._landingDipOffset) * springFactor;
+
     // Smooth eye height transition between standing and crouching
     const targetHeight = this._isCrouching ? this.crouchingHeight : this.standingHeight;
     this._currentEyeHeight += (targetHeight - this._currentEyeHeight) * Math.min(1.0, 12.0 * deltaTime);
+
+    // Dynamic Sprint FOV Kick (75 -> 83 deg)
+    const targetFov = this._movementState === 'SPRINT' ? this.baseFov + 8.0 : this.baseFov;
+    const fovSmooth = 1.0 - Math.exp(-8.0 * Math.min(deltaTime, 0.05));
+    const nextFov = this._currentFov + (targetFov - this._currentFov) * fovSmooth;
+    if (Math.abs(nextFov - this._currentFov) > 0.01) {
+      this._currentFov = nextFov;
+      this._camera.fov = this._currentFov;
+      this._camera.updateProjectionMatrix();
+    }
+
+    // Subtle Strafe Camera Roll Tilt (+/- 1.2 deg)
+    const targetRoll = -this._moveDirection.x * 0.021;
+    this._rollTilt += (targetRoll - this._rollTilt) * (1.0 - Math.exp(-10.0 * Math.min(deltaTime, 0.05)));
 
     // Natural Head-Bobbing
     const horizontalSpeed = Math.sqrt(this._velocity.x * this._velocity.x + this._velocity.z * this._velocity.z);
@@ -266,12 +308,12 @@ export class FirstPersonController {
     // Set camera position
     this._camera.position.set(
       this._position.x + this._bobOffset.x,
-      this._position.y + this._currentEyeHeight + this._bobOffset.y,
+      this._position.y + this._currentEyeHeight + this._bobOffset.y + this._landingDipOffset,
       this._position.z
     );
 
-    // Camera rotation using Euler YXZ
-    const euler = new THREE.Euler(this._pitch, this._yaw, 0, 'YXZ');
+    // Camera rotation using Euler YXZ + strafe roll
+    const euler = new THREE.Euler(this._pitch, this._yaw, this._rollTilt, 'YXZ');
     this._camera.quaternion.setFromEuler(euler);
   }
 

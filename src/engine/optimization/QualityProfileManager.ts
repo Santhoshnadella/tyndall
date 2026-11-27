@@ -22,6 +22,9 @@ export interface ProfileSettings {
   volumetricSteps: number;
   maxActiveParticles: number;
   streamingRadius: number;
+  bloomEnabled: boolean;
+  aoEnabled: boolean;
+  smaaEnabled: boolean;
 }
 
 export const QUALITY_CONFIGS: Record<QualityProfile, ProfileSettings> = {
@@ -32,7 +35,10 @@ export const QUALITY_CONFIGS: Record<QualityProfile, ProfileSettings> = {
     shadowsEnabled: false,
     volumetricSteps: 8,
     maxActiveParticles: 80,
-    streamingRadius: 1
+    streamingRadius: 1,
+    bloomEnabled: false,
+    aoEnabled: false,
+    smaaEnabled: false
   },
   [QualityProfile.MEDIUM]: {
     name: QualityProfile.MEDIUM,
@@ -41,7 +47,10 @@ export const QUALITY_CONFIGS: Record<QualityProfile, ProfileSettings> = {
     shadowsEnabled: true,
     volumetricSteps: 16,
     maxActiveParticles: 180,
-    streamingRadius: 1
+    streamingRadius: 1,
+    bloomEnabled: true,
+    aoEnabled: false,
+    smaaEnabled: true
   },
   [QualityProfile.HIGH]: {
     name: QualityProfile.HIGH,
@@ -50,7 +59,10 @@ export const QUALITY_CONFIGS: Record<QualityProfile, ProfileSettings> = {
     shadowsEnabled: true,
     volumetricSteps: 32,
     maxActiveParticles: 300,
-    streamingRadius: 2
+    streamingRadius: 2,
+    bloomEnabled: true,
+    aoEnabled: true,
+    smaaEnabled: true
   },
   [QualityProfile.ULTRA]: {
     name: QualityProfile.ULTRA,
@@ -59,7 +71,10 @@ export const QUALITY_CONFIGS: Record<QualityProfile, ProfileSettings> = {
     shadowsEnabled: true,
     volumetricSteps: 64,
     maxActiveParticles: 500,
-    streamingRadius: 2
+    streamingRadius: 2,
+    bloomEnabled: true,
+    aoEnabled: true,
+    smaaEnabled: true
   }
 };
 

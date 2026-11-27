@@ -148,17 +148,73 @@
       z-index: 100;
       backdrop-filter: blur(12px);
     }
+    #awaken-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(6, 17, 24, 0.45) 0%, rgba(3, 7, 8, 0.85) 100%);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #awaken-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .awaken-title {
+      font-size: 3.5rem;
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      color: #f8fafc;
+      text-shadow: 0 0 32px rgba(56, 189, 248, 0.55);
+      margin-bottom: 10px;
+      padding-left: 0.45em;
+    }
+    .awaken-tagline {
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+    .awaken-prompt {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: #38bdf8;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
+      animation: awakenPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes awakenPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
   </style>
 </head>
 <body>
   <div id="game-canvas-container"></div>
   <div id="ui-root">
+    <div id="awaken-overlay">
+      <div class="awaken-title">TYNDALL</div>
+      <div class="awaken-tagline">A World Shaped by Light</div>
+      <div class="awaken-prompt">Click Anywhere to Awaken</div>
+    </div>
     <div class="hud-header">
       <div class="hud-title">TYNDALL</div>
-      <div class="hud-subtitle">Phase 04 — Veil Forest, Volumetric Atmosphere & Ray Effects</div>
+      <div class="hud-subtitle">Realm 01 — The Veil Forest</div>
     </div>
     <div class="hud-instructions">
-      Click screen: <span>Pointer Lock</span> | T: <span>Pause Day/Night</span> | RMB/Q: <span>Aperture</span> | LMB: <span>Beam</span> | F: <span>Lumen Sight</span> | E: <span>Interact</span> | WASD/Shift/Space/C: <span>Move/Crouch</span>
+      Click screen: <span>Pointer Lock</span> | M/Tab: <span>Menu & Fast-Travel</span> | T: <span>Pause Sun</span> | RMB/Q: <span>Aperture</span> | LMB: <span>Beam</span> | F: <span>Lumen Sight</span> | E: <span>Interact</span> | WASD/Shift/Space/C: <span>Move/Crouch</span>
     </div>
     <div id="debug-overlay"></div>
     <div id="error-modal">

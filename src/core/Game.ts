@@ -4,6 +4,7 @@ import { EventBus } from './EventBus';
 import { GameLoop } from './GameLoop';
 import { SceneManager } from './SceneManager';
 import { RendererFactory, RendererInitResult } from '../engine/rendering/RendererFactory';
+import { PostProcessingPipeline } from '../engine/rendering/PostProcessingPipeline';
 import { PhysicsWorld } from '../engine/physics/PhysicsWorld';
 import { VolumetricAtmosphere } from '../engine/rendering/VolumetricAtmosphere';
 import { WaterSystem } from '../engine/rendering/WaterSystem';
@@ -44,13 +45,16 @@ import { AccessibilitySettingsManager } from '../engine/optimization/Accessibili
 import { PerformanceProfiler } from '../engine/optimization/PerformanceProfiler';
 import { DebugOverlay } from '../ui/DebugOverlay';
 import { CrosshairHUD } from '../ui/CrosshairHUD';
+import { PauseSettingsMenu } from '../ui/PauseSettingsMenu';
 import { OpticalRay } from '../gameplay/optical/OpticalTypes';
 
+export type WorldMode = 'CAMPAIGN' | 'SANDBOX_TEST';
+
 /**
- * TYNDALL — Master Game Coordinator (Phase 04)
+ * TYNDALL — Master Game Coordinator
  * Integrates WebGPU rendering, Rapier 3D physics, first-person kinematics,
  * the handheld Aperture device, optical simulation, volumetric atmosphere/godrays,
- * physical water system, ambient particles, and the Veil Forest environment.
+ * physical water system, ambient particles, and all five realms.
  */
 export class Game {
   private _time: Time;
@@ -60,11 +64,14 @@ export class Game {
   private _inputManager: InputManager;
   private _assetLoader: AssetLoader;
   private _physicsWorld: PhysicsWorld;
+  private _worldMode: WorldMode = 'CAMPAIGN';
 
   private _renderer: THREE.WebGLRenderer | null = null;
   private _rendererInit: RendererInitResult | null = null;
+  private _postProcessing: PostProcessingPipeline | null = null;
   private _debugOverlay: DebugOverlay | null = null;
   private _crosshairHUD: CrosshairHUD | null = null;
+  private _pauseMenu: PauseSettingsMenu | null = null;
 
   // Rendering & Environment Systems (Phase 04)
   private _atmosphere: VolumetricAtmosphere | null = null;
@@ -121,13 +128,25 @@ export class Game {
     this._assetLoader = new AssetLoader();
   }
 
-  public async initialize(containerId: string): Promise<void> {
+  public static resolveWorldMode(explicitMode?: WorldMode): WorldMode {
+    if (explicitMode) return explicitMode;
+    if (typeof window !== 'undefined' && window.location?.search) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'test') {
+        return 'SANDBOX_TEST';
+      }
+    }
+    return 'CAMPAIGN';
+  }
+
+  public async initialize(containerId: string, mode?: WorldMode): Promise<void> {
     const container = document.getElementById(containerId);
     if (!container) {
       throw new Error(`[TYNDALL] Canvas container element '#${containerId}' not found.`);
     }
 
-    console.info('[TYNDALL] Initializing Veil Forest & Volumetric Rendering (Phase 04)...');
+    this._worldMode = Game.resolveWorldMode(mode);
+    console.info(`[TYNDALL] Initializing World (Mode: ${this._worldMode})...`);
 
     // 1. Initialize Renderer (WebGPU with WebGL 2 Fallback)
     this._rendererInit = await RendererFactory.createRenderer(container);
@@ -136,8 +155,9 @@ export class Game {
     // 2. Initialize Rapier 3D WASM Physics
     await this._physicsWorld.initialize({ x: 0, y: -20.0, z: 0 });
 
-    // 3. Initialize Volumetric Atmosphere, Water & Ambient Particles (Phase 04)
+    // 3. Initialize Volumetric Atmosphere, Water & Ambient Particles (Phase 04 + REVAMP-02)
     this._atmosphere = new VolumetricAtmosphere(this._sceneManager.worldScene);
+    this._atmosphere.updateEnvironmentIBL(this._renderer);
     this._waterSystem = new WaterSystem(this._sceneManager.worldScene, this._physicsWorld);
     this._particleSystem = new ParticleSystem(this._sceneManager.worldScene);
 
@@ -183,11 +203,13 @@ export class Game {
       this._physicsWorld
     );
 
-    this._opticalPuzzleSanctuary = new OpticalPuzzleSanctuary(
-      this._sceneManager.worldScene,
-      this._physicsWorld,
-      this._opticalSimulation
-    );
+    if (this._worldMode === 'SANDBOX_TEST') {
+      this._opticalPuzzleSanctuary = new OpticalPuzzleSanctuary(
+        this._sceneManager.worldScene,
+        this._physicsWorld,
+        this._opticalSimulation
+      );
+    }
 
     // 5a. Initialize Veil Forest Expansion (E01, E02, E03)
     this._veilForestExpansion = new VeilForestExpansion(
@@ -234,16 +256,18 @@ export class Game {
       this._regionalPuzzleNetwork
     );
 
-    this._traversalEnvironment = new TraversalEnvironment(
-      this._sceneManager.worldScene,
-      this._physicsWorld,
-      this._assetLoader
-    );
+    if (this._worldMode === 'SANDBOX_TEST') {
+      this._traversalEnvironment = new TraversalEnvironment(
+        this._sceneManager.worldScene,
+        this._physicsWorld,
+        this._assetLoader
+      );
 
-    this._calibrationScene = new CalibrationScene(
-      this._sceneManager.worldScene,
-      this._assetLoader
-    );
+      this._calibrationScene = new CalibrationScene(
+        this._sceneManager.worldScene,
+        this._assetLoader
+      );
+    }
 
     // 6. Initialize SaveManager & Vertical Slice (Phase 05)
     this._saveManager = new SaveManager();
@@ -303,8 +327,18 @@ export class Game {
       );
     }
 
-    // 11. Initialize Optimization & Accessibility (Phase 10)
+    // 11. Initialize Optimization, Post-Processing & Accessibility (Phase 10 + REVAMP-03)
     this._qualityProfileManager = new QualityProfileManager(this._renderer);
+    this._postProcessing = new PostProcessingPipeline(
+      this._renderer,
+      this._sceneManager.worldScene,
+      this._sceneManager.mainCamera,
+      this._rendererInit.isWebGPU
+    );
+    this._postProcessing.applyQualityProfile(this._qualityProfileManager.currentSettings);
+    this._qualityProfileManager.setOnProfileChanged((settings) => {
+      this._postProcessing?.applyQualityProfile(settings);
+    });
     this._accessibilityManager = new AccessibilitySettingsManager();
     this._performanceProfiler = new PerformanceProfiler(this._renderer);
 
@@ -313,6 +347,17 @@ export class Game {
       this._sceneManager.mainCamera.fov = acc.fieldOfView;
       this._sceneManager.mainCamera.updateProjectionMatrix();
     }
+
+    // 11b. Initialize Glassmorphic Pause & Settings Menu (REVAMP-06)
+    this._pauseMenu = new PauseSettingsMenu(
+      this._qualityProfileManager,
+      this._accessibilityManager,
+      this._playerController,
+      () => {
+        this._inputManager.requestPointerLock();
+        this._audioManager?.resumeContext();
+      }
+    );
 
     // Wire biome audio shifts
     if (this._worldStreamer && this._audioManager) {
@@ -329,17 +374,25 @@ export class Game {
       });
     }
 
-    // 10. Click Canvas to Request Pointer Lock
-    container.addEventListener('click', () => {
+    // 10. Click Canvas or Awaken Overlay to Request Pointer Lock
+    const awakenOverlay = document.getElementById('awaken-overlay');
+    const enterWorld = () => {
       this._inputManager.requestPointerLock();
       this._audioManager?.resumeContext();
-    });
+      if (awakenOverlay) {
+        awakenOverlay.classList.add('hidden');
+      }
+    };
+
+    container.addEventListener('click', enterWorld);
+    awakenOverlay?.addEventListener('click', enterWorld);
 
     // 11. Wire Window Resize
     this._eventBus.on('WINDOW_RESIZE', ({ width, height }) => {
       if (this._renderer) {
         this._renderer.setSize(width, height);
       }
+      this._postProcessing?.setSize(width, height);
     });
 
     // 12. Connect GameLoop Callbacks
@@ -366,15 +419,19 @@ export class Game {
   }
 
   private onUpdate = (deltaTime: number): void => {
-    // 1. Toggle Day/Night Cycle Pause on Key T
+    // 1. Toggle Day/Night Cycle Pause on Key T, Pause/Settings Menu on Key M / Tab
     if (this._inputManager.isKeyPressed('KeyT') && this._atmosphere) {
       this._atmosphere.isCyclePaused = !this._atmosphere.isCyclePaused;
       console.info(`[Atmosphere] Day/Night cycle paused: ${this._atmosphere.isCyclePaused}`);
     }
+    if ((this._inputManager.isKeyPressed('KeyM') || this._inputManager.isKeyPressed('Tab')) && this._pauseMenu) {
+      this._pauseMenu.toggle();
+    }
 
-    // 2. Update Atmosphere, Water & Particles (Phase 04)
+    // 2. Update Atmosphere, Water & Particles (Phase 04 + REVAMP-02)
     if (this._atmosphere) {
-      this._atmosphere.update(deltaTime);
+      this._atmosphere.update(deltaTime, this._playerController?.position);
+      this._atmosphere.updateEnvironmentIBL(this._renderer);
     }
     if (this._waterSystem) {
       this._waterSystem.update(deltaTime);
@@ -521,18 +578,25 @@ export class Game {
   private onRender = (_deltaTime: number, _alpha: number): void => {
     if (!this._renderer) return;
 
-    // Render 3D World, Godrays, Forest, Water & Viewmodels
-    this._renderer.render(
-      this._sceneManager.worldScene,
-      this._sceneManager.mainCamera
-    );
+    // Render 3D World via Post-Processing Pipeline (GTAO + Bloom + ACES + SMAA)
+    if (this._postProcessing) {
+      this._postProcessing.render();
+    } else {
+      this._renderer.render(
+        this._sceneManager.worldScene,
+        this._sceneManager.mainCamera
+      );
+    }
 
     // Update Live Telemetry
-    if (this._debugOverlay && this._calibrationScene && this._opticalPuzzleSanctuary) {
+    if (this._debugOverlay) {
+      const puzzleSolved = this._opticalPuzzleSanctuary
+        ? this._opticalPuzzleSanctuary.puzzleGraph.isSolved
+        : (this._regionalPuzzleNetwork?.solvedCount ?? 0) > 0;
       this._debugOverlay.update(
         this._renderer,
         this._sceneManager.mainCamera,
-        this._opticalPuzzleSanctuary.puzzleGraph.isSolved
+        puzzleSolved
       );
     }
   };
@@ -625,6 +689,10 @@ export class Game {
     return this._aetherExpansion;
   }
 
+  public get worldMode(): WorldMode {
+    return this._worldMode;
+  }
+
   public get masterCampaignOrchestrator(): MasterCampaignOrchestrator | null {
     return this._masterCampaignOrchestrator;
   }
@@ -659,6 +727,8 @@ export class Game {
     this._opticalSimulation?.dispose();
     this._opticalPuzzleSanctuary?.dispose();
     this._crosshairHUD?.dispose();
+    this._pauseMenu?.dispose();
+    this._postProcessing?.dispose();
     this._traversalEnvironment?.dispose();
     this._calibrationScene?.dispose();
     this._renderer?.dispose();

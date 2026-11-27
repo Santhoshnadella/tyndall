@@ -19,20 +19,24 @@ export class WaterSystem {
     this._scene = scene;
     this._physics = physics;
 
-    // 1. Water Plane Surface
+    // 1. Water Plane Surface + Procedural Ripple Normal Map
     const waterGeo = new THREE.PlaneGeometry(bounds.width, bounds.length, 64, 64);
     waterGeo.rotateX(-Math.PI / 2); // Lay horizontal
 
-    // Physical water material with glass transmission and subtle emerald tint
+    const waterNormal = this._createRippleNormalMap();
+
+    // Physical water material with Fresnel sky reflection & subtle emerald tint
     const waterMat = new THREE.MeshPhysicalMaterial({
-      color: 0x145a55, // Deep emerald river tint
-      roughness: 0.08,
-      metalness: 0.1,
-      transmission: 0.88,
-      ior: 1.333, // Pure water index of refraction
+      color: 0x124e4a,
+      roughness: 0.06,
+      metalness: 0.08,
+      transmission: 0.85,
+      ior: 1.333,
       transparent: true,
-      opacity: 0.85,
-      reflectivity: 0.9,
+      opacity: 0.86,
+      reflectivity: 0.95,
+      normalMap: waterNormal,
+      normalScale: new THREE.Vector2(0.45, 0.45),
       depthWrite: false,
     });
 
@@ -56,8 +60,47 @@ export class WaterSystem {
     );
   }
 
+  private _createRippleNormalMap(): THREE.CanvasTexture {
+    if (typeof document === 'undefined') {
+      return new THREE.CanvasTexture({} as any);
+    }
+    const size = 128;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d')!;
+    const img = ctx.createImageData(size, size);
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const u = (x / size) * Math.PI * 2;
+        const v = (y / size) * Math.PI * 2;
+        const dx = Math.cos(u * 4 + Math.sin(v * 3)) * 0.35 + Math.cos(u * 9 - v * 5) * 0.15;
+        const dy = Math.sin(v * 4 + Math.cos(u * 3)) * 0.35 + Math.sin(v * 8 + u * 6) * 0.15;
+        const len = Math.hypot(dx, dy, 1.0);
+        const p = (y * size + x) * 4;
+        img.data[p] = Math.round(((-dx / len) * 0.5 + 0.5) * 255);
+        img.data[p + 1] = Math.round(((-dy / len) * 0.5 + 0.5) * 255);
+        img.data[p + 2] = Math.round(((1.0 / len) * 0.5 + 0.5) * 255);
+        img.data[p + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(8, 4);
+    return tex;
+  }
+
   public update(deltaTime: number): void {
     this._waveTimer += deltaTime;
+
+    const waterMat = this._waterMesh.material as THREE.MeshPhysicalMaterial;
+    if (waterMat.normalMap) {
+      waterMat.normalMap.offset.x = (this._waveTimer * 0.03) % 1;
+      waterMat.normalMap.offset.y = (this._waveTimer * 0.02) % 1;
+    }
 
     // Procedural wave displacement on vertices
     const positionAttr = this._waterMesh.geometry.attributes.position as THREE.BufferAttribute;

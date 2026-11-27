@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { Sky } from 'three/examples/jsm/objects/Sky.js';
 
 export interface AtmosphereConfig {
   fogColor: number;
@@ -11,47 +12,82 @@ export interface AtmosphereConfig {
 }
 
 /**
- * TYNDALL — Volumetric Atmosphere & Day/Night System
- * Implements physically grounded atmospheric light scattering (Tyndall effect),
- * height fog, sun trajectory calculation, and dynamic volumetric god-ray shafts.
+ * TYNDALL — Volumetric Atmosphere, Physical Sky & IBL System (REVAMP-02)
+ * Implements physically-based Rayleigh/Mie atmospheric scattering (Sky),
+ * PMREM environment map IBL reflections, Hemisphere bounce lighting,
+ * player-following texel-snapped directional shadows, and soft shader godrays.
  */
 export class VolumetricAtmosphere {
   private _scene: THREE.Scene;
   private _sunLight: THREE.DirectionalLight;
-  private _ambientLight: THREE.AmbientLight;
+  private _sunTarget: THREE.Object3D;
+  private _hemiLight: THREE.HemisphereLight;
+  private _sky: Sky;
+  private _sunVector = new THREE.Vector3(0.4, 0.7, -0.5).normalize();
+
+  // PMREM IBL
+  private _pmremGenerator: THREE.PMREMGenerator | null = null;
+  private _envScene: THREE.Scene | null = null;
+  private _envSky: Sky | null = null;
+  private _envRenderTarget: THREE.WebGLRenderTarget | null = null;
+  private _lastIblTimeOfDay: number = -1;
 
   // Volumetric Sun Shafts (God Rays)
   private _godrayGroup: THREE.Group;
   private _shaftMeshes: THREE.Mesh[] = [];
+  private _shaftMaterials: THREE.ShaderMaterial[] = [];
 
   // Day/Night State
-  private _timeOfDay: number = 0.35; // 0.0 (midnight) -> 0.25 (dawn) -> 0.5 (noon) -> 0.75 (dusk)
-  private _cycleSpeed: number = 0.005; // Progression speed
+  private _timeOfDay: number = 0.32; // Golden morning light by default
+  private _cycleSpeed: number = 0.0025;
   public isCyclePaused: boolean = false;
+
+  // Player-Following Shadow Anchor
+  private _shadowAnchor = new THREE.Vector3(0, 0, 0);
+  private readonly _shadowHalfSize = 48.0;
+  private readonly _shadowMapSize = 2048;
 
   constructor(scene: THREE.Scene) {
     this._scene = scene;
 
-    this._ambientLight = new THREE.AmbientLight(0x1a2e3b, 1.4);
-    this._scene.add(this._ambientLight);
+    // 1. Physical Sky Dome
+    this._sky = new Sky();
+    this._sky.scale.setScalar(4500);
+    this._sky.name = 'TyndallPhysicalSky';
+    const skyUniforms = this._sky.material.uniforms;
+    skyUniforms['turbidity'].value = 4.5;
+    skyUniforms['rayleigh'].value = 1.6;
+    skyUniforms['mieCoefficient'].value = 0.005;
+    skyUniforms['mieDirectionalG'].value = 0.82;
+    this._scene.add(this._sky);
 
-    // Primary Directional Sun
+    // 2. Hemisphere Bounce Light (Sky Blue -> Forest/Earth Bounce)
+    this._hemiLight = new THREE.HemisphereLight(0x9bd1e5, 0x26351d, 0.9);
+    this._scene.add(this._hemiLight);
+
+    // 3. Player-Following Directional Sun Light
+    this._sunTarget = new THREE.Object3D();
+    this._scene.add(this._sunTarget);
+
     this._sunLight = new THREE.DirectionalLight(0xfff1d6, 3.2);
+    this._sunLight.target = this._sunTarget;
     this._sunLight.castShadow = true;
-    this._sunLight.shadow.mapSize.width = 2048;
-    this._sunLight.shadow.mapSize.height = 2048;
-    this._sunLight.shadow.camera.near = 0.5;
-    this._sunLight.shadow.camera.far = 120;
-    this._sunLight.shadow.camera.left = -25;
-    this._sunLight.shadow.camera.right = 25;
-    this._sunLight.shadow.camera.top = 25;
-    this._sunLight.shadow.camera.bottom = -25;
-    this._sunLight.shadow.bias = -0.0004;
+    this._sunLight.shadow.mapSize.width = this._shadowMapSize;
+    this._sunLight.shadow.mapSize.height = this._shadowMapSize;
+    this._sunLight.shadow.camera.near = 1.0;
+    this._sunLight.shadow.camera.far = 220;
+    this._sunLight.shadow.camera.left = -this._shadowHalfSize;
+    this._sunLight.shadow.camera.right = this._shadowHalfSize;
+    this._sunLight.shadow.camera.top = this._shadowHalfSize;
+    this._sunLight.shadow.camera.bottom = -this._shadowHalfSize;
+    this._sunLight.shadow.bias = -0.0003;
+    this._sunLight.shadow.normalBias = 0.025;
     this._scene.add(this._sunLight);
 
-    // Height fog (Exponential squared decay)
-    this._scene.fog = new THREE.FogExp2(0x061118, 0.022);
+    // 4. Atmospheric Distance Fog (clean horizon blend)
+    this._scene.fog = new THREE.FogExp2(0x7ca2b8, 0.0042);
 
+    // 5. Soft Shader Volumetric Godrays
     this._godrayGroup = new THREE.Group();
     this._godrayGroup.name = 'TyndallVolumetricGodrays';
     this._scene.add(this._godrayGroup);
@@ -61,14 +97,42 @@ export class VolumetricAtmosphere {
   }
 
   private createGodrayShafts(): void {
-    // Cone geometry representing volumetric light cones penetrating canopy
-    const shaftGeo = new THREE.ConeGeometry(3.5, 30.0, 16, 1, true);
-    shaftGeo.translate(0, -15.0, 0); // Origin at apex
+    const shaftGeo = new THREE.ConeGeometry(4.0, 34.0, 24, 1, true);
+    shaftGeo.translate(0, -17.0, 0); // Origin at apex
 
-    const shaftMat = new THREE.MeshBasicMaterial({
-      color: 0xffe8ba,
+    const shaftMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uColor: { value: new THREE.Color(0xffe8ba) },
+        uOpacity: { value: 0.14 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormalView;
+        varying vec3 vViewDir;
+        void main() {
+          vUv = uv;
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          vNormalView = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mvPosition.xyz);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        varying vec3 vNormalView;
+        varying vec3 vViewDir;
+        void main() {
+          // Soft Fresnel edge fade so cone edges never look sharp
+          float fresnel = pow(abs(dot(normalize(vNormalView), normalize(vViewDir))), 2.2);
+          // Smooth vertical fade at both top and bottom
+          float verticalFade = smoothstep(0.0, 0.25, vUv.y) * smoothstep(1.0, 0.65, vUv.y);
+          float alpha = uOpacity * fresnel * verticalFade;
+          gl_FragColor = vec4(uColor, alpha);
+        }
+      `,
       transparent: true,
-      opacity: 0.12,
       blending: THREE.AdditiveBlending,
       side: THREE.DoubleSide,
       depthWrite: false,
@@ -82,22 +146,90 @@ export class VolumetricAtmosphere {
     ];
 
     for (const pos of shaftPositions) {
-      const shaft = new THREE.Mesh(shaftGeo, shaftMat);
+      const mat = shaftMat.clone();
+      const shaft = new THREE.Mesh(shaftGeo, mat);
       shaft.position.set(...pos);
       this._shaftMeshes.push(shaft);
+      this._shaftMaterials.push(mat);
       this._godrayGroup.add(shaft);
+    }
+    shaftMat.dispose();
+  }
+
+  /**
+   * Bakes the physical Sky dome into a PMREM environment map for PBR reflections & IBL.
+   * Safe no-op if called without a WebGLRenderer (e.g. headless unit tests).
+   */
+  public updateEnvironmentIBL(renderer: THREE.WebGLRenderer | null): void {
+    if (!renderer || typeof (renderer as any).getContext !== 'function') return;
+
+    // Throttle IBL rebaking unless time of day shifted noticeably
+    if (
+      this._lastIblTimeOfDay >= 0 &&
+      Math.abs(this._timeOfDay - this._lastIblTimeOfDay) < 0.02
+    ) {
+      return;
+    }
+
+    try {
+      if (!this._pmremGenerator) {
+        this._pmremGenerator = new THREE.PMREMGenerator(renderer);
+        this._pmremGenerator.compileEquirectangularShader();
+        this._envScene = new THREE.Scene();
+        this._envSky = new Sky();
+        this._envSky.scale.setScalar(100);
+        this._envScene.add(this._envSky);
+      }
+
+      if (this._envSky && this._envScene) {
+        const srcUniforms = this._sky.material.uniforms;
+        const dstUniforms = this._envSky.material.uniforms;
+        dstUniforms['turbidity'].value = srcUniforms['turbidity'].value;
+        dstUniforms['rayleigh'].value = srcUniforms['rayleigh'].value;
+        dstUniforms['mieCoefficient'].value = srcUniforms['mieCoefficient'].value;
+        dstUniforms['mieDirectionalG'].value = srcUniforms['mieDirectionalG'].value;
+        dstUniforms['sunPosition'].value.copy(srcUniforms['sunPosition'].value);
+
+        const prevTarget = this._envRenderTarget;
+        this._envRenderTarget = this._pmremGenerator.fromScene(this._envScene, 0.04);
+        this._scene.environment = this._envRenderTarget.texture;
+        this._scene.environmentIntensity = 0.85;
+        if (prevTarget) {
+          prevTarget.dispose();
+        }
+        this._lastIblTimeOfDay = this._timeOfDay;
+      }
+    } catch {
+      // Gracefully skip if WebGPU / mock renderer doesn't support PMREMGenerator
     }
   }
 
-  public update(deltaTime: number): void {
+  public update(deltaTime: number, playerPosition?: THREE.Vector3): void {
     if (!this.isCyclePaused) {
       this._timeOfDay = (this._timeOfDay + deltaTime * this._cycleSpeed) % 1.0;
+    }
+    if (playerPosition) {
+      this.updateShadowAnchor(playerPosition);
     }
     this.updateSunTrajectory(deltaTime);
   }
 
+  /**
+   * Snaps the shadow frustum center to texel boundaries around the player
+   * so directional shadows follow everywhere with zero edge shimmering.
+   */
+  private updateShadowAnchor(playerPos: THREE.Vector3): void {
+    const texelWorldSize = (this._shadowHalfSize * 2) / this._shadowMapSize;
+    this._shadowAnchor.set(
+      Math.round(playerPos.x / texelWorldSize) * texelWorldSize,
+      Math.round(playerPos.y / texelWorldSize) * texelWorldSize,
+      Math.round(playerPos.z / texelWorldSize) * texelWorldSize
+    );
+  }
+
   public setTimeOfDay(time: number): void {
     this._timeOfDay = Math.max(0.0, Math.min(1.0, time));
+    this._lastIblTimeOfDay = -1; // Force IBL refresh on manual time change
     this.updateSunTrajectory(0);
   }
 
@@ -106,66 +238,98 @@ export class VolumetricAtmosphere {
   }
 
   private updateSunTrajectory(_deltaTime: number): void {
-    // Solar angle around circular meridian
     const angle = this._timeOfDay * Math.PI * 2;
-    const sunDist = 50.0;
+    const sunDist = 90.0;
 
     // Sun trajectory (rises East +X, peaks South, sets West -X)
-    const sunX = Math.cos(angle) * sunDist;
-    const sunY = Math.sin(angle) * sunDist;
-    const sunZ = -20.0;
+    const rawSunX = Math.cos(angle) * sunDist;
+    const rawSunY = Math.sin(angle) * sunDist;
+    const rawSunZ = -35.0;
 
-    this._sunLight.position.set(sunX, Math.max(2.0, sunY), sunZ);
-    this._sunLight.lookAt(0, 0, 0);
+    this._sunVector.set(rawSunX, rawSunY, rawSunZ).normalize();
+
+    // Update Physical Sky uniform
+    this._sky.material.uniforms['sunPosition'].value.copy(this._sunVector);
+
+    // Position DirectionalLight relative to the player-snapped shadow anchor
+    const clampedSunDir = this._sunVector.clone();
+    if (clampedSunDir.y < 0.08) {
+      clampedSunDir.y = 0.08;
+      clampedSunDir.normalize();
+    }
+
+    this._sunTarget.position.copy(this._shadowAnchor);
+    this._sunTarget.updateMatrixWorld();
+
+    this._sunLight.position
+      .copy(this._shadowAnchor)
+      .addScaledVector(clampedSunDir, 90.0);
 
     // Color temperature grading based on solar altitude
-    const elevation = Math.max(0.0, sunY / sunDist);
+    const elevation = Math.max(0.0, this._sunVector.y);
+    const fog = this._scene.fog as THREE.FogExp2 | null;
 
-    if (elevation > 0.4) {
-      // Golden Noon
-      this._sunLight.color.setHex(0xfff6e5);
-      this._sunLight.intensity = 3.4;
-      this._ambientLight.color.setHex(0x1a3344);
-      this._ambientLight.intensity = 1.3;
-      (this._scene.fog as THREE.FogExp2).color.setHex(0x0a1820);
-    } else if (elevation > 0.1) {
-      // Warm Morning / Golden Hour Dawn
-      this._sunLight.color.setHex(0xffaa44);
-      this._sunLight.intensity = 2.4;
-      this._ambientLight.color.setHex(0x2d2238);
-      this._ambientLight.intensity = 1.0;
-      (this._scene.fog as THREE.FogExp2).color.setHex(0x140d1a);
+    if (elevation > 0.35) {
+      // Crisp Golden Day
+      this._sunLight.color.setHex(0xfff5e4);
+      this._sunLight.intensity = 3.6;
+      this._hemiLight.color.setHex(0xa8dadc);
+      this._hemiLight.groundColor.setHex(0x2d3a24);
+      this._hemiLight.intensity = 0.95;
+      if (fog) fog.color.setHex(0x88adc4);
+    } else if (elevation > 0.08) {
+      // Golden Hour Dawn / Dusk
+      this._sunLight.color.setHex(0xffa952);
+      this._sunLight.intensity = 2.6;
+      this._hemiLight.color.setHex(0x7c6f94);
+      this._hemiLight.groundColor.setHex(0x231d19);
+      this._hemiLight.intensity = 0.75;
+      if (fog) fog.color.setHex(0x6c5b6e);
     } else {
-      // Twilight / Night
-      this._sunLight.color.setHex(0x386088);
-      this._sunLight.intensity = 0.6;
-      this._ambientLight.color.setHex(0x07111c);
-      this._ambientLight.intensity = 0.5;
-      (this._scene.fog as THREE.FogExp2).color.setHex(0x02070c);
+      // Moonlit Twilight
+      this._sunLight.color.setHex(0x4c79a8);
+      this._sunLight.intensity = 0.75;
+      this._hemiLight.color.setHex(0x16263d);
+      this._hemiLight.groundColor.setHex(0x090d12);
+      this._hemiLight.intensity = 0.45;
+      if (fog) fog.color.setHex(0x0a131f);
     }
 
     // Orient volumetric godray cones parallel to sunlight direction
-    const sunDir = new THREE.Vector3().subVectors(new THREE.Vector3(0, 0, 0), this._sunLight.position).normalize();
-    for (const shaft of this._shaftMeshes) {
-      shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), sunDir);
-      // Subtle atmospheric pulsation
-      const mat = shaft.material as THREE.MeshBasicMaterial;
-      mat.opacity = 0.08 + elevation * 0.08 + Math.sin(this._timeOfDay * 100.0) * 0.015;
+    const beamDir = clampedSunDir.clone().negate();
+    for (let i = 0; i < this._shaftMeshes.length; i++) {
+      const shaft = this._shaftMeshes[i];
+      shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), beamDir);
+      const mat = this._shaftMaterials[i];
+      mat.uniforms['uOpacity'].value = 0.06 + elevation * 0.1 + Math.sin(this._timeOfDay * 100.0) * 0.01;
     }
   }
 
   public get sunDirection(): THREE.Vector3 {
-    return new THREE.Vector3().subVectors(new THREE.Vector3(0, 0, 0), this._sunLight.position).normalize();
+    return this._sunVector.clone().negate().normalize();
+  }
+
+  public get shadowAnchor(): THREE.Vector3 {
+    return this._shadowAnchor.clone();
   }
 
   public dispose(): void {
     for (const shaft of this._shaftMeshes) {
       shaft.geometry.dispose();
-      (shaft.material as THREE.Material).dispose();
+    }
+    for (const mat of this._shaftMaterials) {
+      mat.dispose();
     }
     this._shaftMeshes = [];
+    this._shaftMaterials = [];
+    this._sky.geometry.dispose();
+    (this._sky.material as THREE.Material).dispose();
+    this._envRenderTarget?.dispose();
+    this._pmremGenerator?.dispose();
+    this._scene.remove(this._sky);
     this._scene.remove(this._godrayGroup);
     this._scene.remove(this._sunLight);
-    this._scene.remove(this._ambientLight);
+    this._scene.remove(this._sunTarget);
+    this._scene.remove(this._hemiLight);
   }
 }

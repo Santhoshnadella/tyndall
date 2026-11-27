@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 
 export interface AssetLoadProgress {
   url: string;
@@ -14,7 +16,10 @@ export interface AssetLoadProgress {
 export class AssetLoader {
   private _loadingManager: THREE.LoadingManager;
   private _textureLoader: THREE.TextureLoader;
+  private _gltfLoader: GLTFLoader;
+  private _dracoLoader: DRACOLoader;
   private _textureCache = new Map<string, THREE.Texture>();
+  private _gltfCache = new Map<string, GLTF>();
 
   private _onProgressCallback?: (progress: AssetLoadProgress) => void;
   private _onCompleteCallback?: () => void;
@@ -23,6 +28,10 @@ export class AssetLoader {
   constructor() {
     this._loadingManager = new THREE.LoadingManager();
     this._textureLoader = new THREE.TextureLoader(this._loadingManager);
+    this._dracoLoader = new DRACOLoader(this._loadingManager);
+    this._dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+    this._gltfLoader = new GLTFLoader(this._loadingManager);
+    this._gltfLoader.setDRACOLoader(this._dracoLoader);
 
     this.setupManager();
   }
@@ -135,10 +144,30 @@ export class AssetLoader {
     return texture;
   }
 
+  public async loadGLTF(url: string): Promise<GLTF> {
+    if (this._gltfCache.has(url)) {
+      return this._gltfCache.get(url)!;
+    }
+
+    return new Promise((resolve, reject) => {
+      this._gltfLoader.load(
+        url,
+        (gltf) => {
+          this._gltfCache.set(url, gltf);
+          resolve(gltf);
+        },
+        undefined,
+        (err) => reject(err)
+      );
+    });
+  }
+
   public dispose(): void {
     for (const texture of this._textureCache.values()) {
       texture.dispose();
     }
     this._textureCache.clear();
+    this._gltfCache.clear();
+    this._dracoLoader.dispose();
   }
 }

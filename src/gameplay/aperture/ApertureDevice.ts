@@ -137,21 +137,26 @@ export class ApertureDevice {
   public update(deltaTime: number, isFiringInput: boolean): void {
     this._animTimer += deltaTime;
 
-    // Smooth transition between raised aim and lowered hip pose
-    const targetPos = this.isRaised ? this._raisedPosition : this._targetPosition;
-    this._rootGroup.position.lerp(targetPos, Math.min(1.0, 12.0 * deltaTime));
+    // Emitting coherent beam when raised and firing
+    this.isEmittingBeam = this.isRaised && isFiringInput;
 
-    // Concentric rings counter-rotation
-    const rotationSpeed = this.isRaised ? 3.5 : 0.8;
+    // Smooth transition between raised aim, firing recoil kickback, and lowered hip pose
+    const targetPos = (this.isRaised ? this._raisedPosition : this._targetPosition).clone();
+    if (this.isEmittingBeam) {
+      targetPos.z += 0.025 + Math.sin(this._animTimer * 35.0) * 0.004;
+      targetPos.y += Math.cos(this._animTimer * 28.0) * 0.003;
+    }
+    this._rootGroup.position.lerp(targetPos, Math.min(1.0, 14.0 * deltaTime));
+
+    // Concentric rings counter-rotation (accelerates when firing)
+    const rotationSpeed = this.isEmittingBeam ? 8.0 : this.isRaised ? 3.5 : 0.8;
     this._outerRing.rotation.z += deltaTime * rotationSpeed;
     this._middleRing.rotation.z -= deltaTime * rotationSpeed * 1.4;
     this._innerRing.rotation.z += deltaTime * rotationSpeed * 2.0;
 
-    // Emitting coherent beam when raised and firing
-    this.isEmittingBeam = this.isRaised && isFiringInput;
-
     const pulse = 1.5 + Math.sin(this._animTimer * 5.0) * 0.4;
-    (this._crystalLens.material as THREE.MeshPhysicalMaterial).emissiveIntensity = this.isEmittingBeam ? 5.0 : pulse;
+    (this._crystalLens.material as THREE.MeshPhysicalMaterial).emissiveIntensity = this.isEmittingBeam ? 5.5 : pulse;
+    this._coreLight.intensity = this.isEmittingBeam ? 4.5 : this.lumenSightActive ? 3.0 : 1.8;
   }
 
   /**

@@ -15,10 +15,18 @@ describe('VolumetricAtmosphere & Sun Trajectory (Phase 04)', () => {
     atmosphere.dispose();
   });
 
-  it('initializes with daylight parameters and volumetric godray cones', () => {
-    expect(atmosphere.timeOfDay).toBeCloseTo(0.35, 2);
+  it('initializes with daylight parameters, physical sky dome, and volumetric godray cones', () => {
+    expect(atmosphere.timeOfDay).toBeCloseTo(0.32, 2);
     expect(scene.fog).toBeDefined();
+    expect(scene.getObjectByName('TyndallPhysicalSky')).toBeDefined();
     expect(atmosphere.sunDirection.length()).toBeCloseTo(1.0, 3);
+  });
+
+  it('tracks player position with texel-snapped directional shadow anchor', () => {
+    atmosphere.update(0.016, new THREE.Vector3(120, 15, -80));
+    expect(atmosphere.shadowAnchor.x).toBeCloseTo(120, 0);
+    expect(atmosphere.shadowAnchor.y).toBeCloseTo(15, 0);
+    expect(atmosphere.shadowAnchor.z).toBeCloseTo(-80, 0);
   });
 
   it('updates solar altitude and calculates color shift between noon and dawn', () => {

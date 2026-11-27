@@ -1,0 +1,24 @@
+{
+  "name": "tyndall",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TYNDALL — AAA-Style Ray-Tracing-Focused Open-World Game (Three.js | WebGPU | TypeScript)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/three": "^0.174.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}

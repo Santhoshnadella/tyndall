@@ -1,0 +1,24 @@
+Act as the principal rendering engineer and environment art director for TYNDALL.
+
+Inspect the actual rendered game, not screenshots of isolated assets.
+
+Evaluate:
+- Lighting quality.
+- Shadow quality.
+- Material realism.
+- Reflections.
+- Volumetric atmosphere.
+- Vegetation.
+- Terrain detail.
+- Water.
+- Environmental scale.
+- Texture quality.
+- Object density.
+- Visual composition.
+- Frame-time stability.
+
+Identify the biggest visual differences between the current build and the target AAA visual direction.
+
+Implement the highest-impact improvements without destroying gameplay performance.
+
+Do not claim hardware ray tracing or path tracing unless the implementation actually uses a verified supported ray-tracing pipeline.

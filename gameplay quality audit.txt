@@ -1,0 +1,23 @@
+Act as the lead AAA gameplay director for TYNDALL.
+
+Play-test the currently implemented game from the perspective of a new player.
+
+Evaluate:
+- First-person immersion.
+- Movement responsiveness.
+- Camera comfort.
+- Hand animations.
+- Aperture interaction.
+- Optical puzzle clarity.
+- Environmental feedback.
+- Audio immersion.
+- Exploration flow.
+- Level pacing.
+- Navigation.
+- Player motivation.
+
+Identify the ten most important gameplay problems.
+
+Prioritise fixes based on player experience rather than code convenience.
+
+Implement and test the highest-priority improvements.

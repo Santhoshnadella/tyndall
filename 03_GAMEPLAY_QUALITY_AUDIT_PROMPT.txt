@@ -1,0 +1,32 @@
+TYNDALL — GAMEPLAY QUALITY AUDIT
+
+Act as the lead AAA gameplay director. Evaluate the currently running game as a first-time player.
+
+Test:
+- First-person immersion.
+- Movement responsiveness.
+- Camera comfort and accessibility.
+- Hand animations and physical interactions.
+- Aperture activation and feedback.
+- Optical puzzle clarity and fairness.
+- Environmental reactions.
+- Audio immersion and spatial cues.
+- Exploration flow and navigation.
+- Level pacing and player motivation.
+- Creature behaviour and encounter readability.
+- Checkpoints, saves and recovery from failure.
+
+Do not evaluate only source code. Play the actual running build.
+
+Identify the ten most important gameplay problems. Rank by severity and player impact.
+
+For each issue include:
+- Reproduction steps.
+- Expected behaviour.
+- Actual behaviour.
+- Likely cause.
+- Proposed fix.
+- Test that proves the fix.
+
+Implement only the highest-priority fixes approved for the current phase. Re-test them and update GAMEPLAY_QA.md.
+Do not start the next phase.

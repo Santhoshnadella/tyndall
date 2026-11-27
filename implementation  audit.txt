@@ -1,0 +1,20 @@
+Audit the entire TYNDALL repository against the master production specification.
+
+Do not report intended functionality as implemented functionality.
+
+Inspect the actual source code, execute the project, run tests and verify gameplay.
+
+For every feature, report:
+- Implementation status.
+- Relevant source files.
+- Actual runtime behaviour.
+- Test results.
+- Known defects.
+- Missing dependencies.
+- Performance implications.
+
+Identify incomplete, mocked, duplicated and non-functional systems.
+
+Produce a prioritised implementation plan.
+
+Do not rewrite working systems unnecessarily.

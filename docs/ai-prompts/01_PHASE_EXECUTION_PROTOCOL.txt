@@ -1,0 +1,108 @@
+TYNDALL — PHASE-BY-PHASE EXECUTION PROTOCOL
+
+IMPORTANT: The master prompt is the permanent project specification. This file controls how the coding agent executes it.
+
+ABSOLUTE RULE
+Work on ONE phase at a time. Do not start the next phase automatically. Finish, test, document and report the current phase. Then STOP and wait for the user's explicit approval.
+
+PHASE GATE
+A phase can be marked APPROVED only when:
+1. All stated tasks are implemented.
+2. The project builds successfully.
+3. The game launches in its target runtime.
+4. Relevant functionality is tested in the running game.
+5. Tests and screenshots/logs are captured where possible.
+6. Known defects are documented.
+7. Documentation and roadmap are updated.
+8. No critical regression has been introduced.
+
+Do not mark a phase complete because files were created or TypeScript compiles.
+
+REQUIRED PHASE REPORT
+At the end of every phase, report:
+- Phase number and name.
+- Objective.
+- Files created.
+- Files modified.
+- Features implemented.
+- Features tested in runtime.
+- Automated test results.
+- Build result.
+- Performance observations.
+- Known bugs and limitations.
+- Remaining tasks.
+- Evidence (screenshots, logs, test output, runtime notes).
+- Status: NOT STARTED / IN PROGRESS / IMPLEMENTED / TESTED / APPROVED.
+- Exact next phase, without starting it.
+
+EXECUTION SEQUENCE
+
+PHASE 00 — REPOSITORY AUDIT
+Inspect repository, OS, Node version, package manager, browser/runtime, GPU/WebGPU capability if accessible, dependencies, source, assets, scripts and current build. Do not overwrite or restructure working systems without justification.
+Deliver: REPOSITORY_AUDIT.md, TECHNICAL_ARCHITECTURE.md, PRODUCTION_ROADMAP.md.
+Stop for approval.
+
+PHASE 01 — ENGINE FOUNDATION
+Implement application bootstrap, renderer selection, scene manager, game loop, input, asset loader, error handling, debug panel and a basic test scene.
+Acceptance: launches and renders reliably; WebGPU/fallback selection is visible and tested.
+Stop for approval.
+
+PHASE 02 — FIRST-PERSON GAMEPLAY
+Implement player movement, camera, physics, collision, hands, interaction, footsteps and a simple test environment.
+Acceptance: player can navigate, jump, crouch and interact without blocking bugs.
+Stop for approval.
+
+PHASE 03 — APERTURE AND OPTICAL SYSTEM
+Implement device interaction, optical components, beam simulation, mirror, prism, receiver, energy and one complete data-driven puzzle.
+Acceptance: player solves a working puzzle; optical simulation has loop limits and tests.
+Stop for approval.
+
+PHASE 04 — RENDERING AND VEIL FOREST
+Implement lighting, materials, shadows, reflections/verified ray effects, fog, vegetation, water, particles and post-processing. Create a representative polished forest test region.
+Acceptance: visual QA and measured performance on target hardware.
+Stop for approval.
+
+PHASE 05 — VERTICAL SLICE
+Build the complete 20–30-minute First Dawn opening, with tutorial, exploration, Aperture discovery, up to six abilities, three connected puzzles, one creature encounter, one memory sequence, one environmental transformation, checkpoint and save/load.
+Acceptance: a new player can finish the slice without developer intervention.
+Stop for approval.
+
+PHASE 06 — WORLD FOUNDATION
+Create master world map, geography, region data, transitions, streaming, traversal network and world-state persistence.
+Acceptance: regions stream in/out without major stalls, missing dependencies or memory leaks.
+Stop for approval.
+
+PHASE 07 — BIOME PRODUCTION
+Build the five biomes and fifteen regions in order, with a separate review gate for each biome. Do not create empty placeholder regions and claim completion.
+Acceptance: every region has playable content, distinctive environment, mission/puzzle integration and QA.
+Stop for approval after each biome.
+
+PHASE 08 — CAMPAIGN AND GAMEPLAY
+Implement missions, side content, creature AI, progression, combat/survival, optional discoveries and endings.
+Acceptance: campaign state and progression are testable from a fresh save and a test save.
+Stop for approval.
+
+PHASE 09 — AUDIO AND CINEMATICS
+Implement spatial audio, adaptive music, narrative events, memory sequences, cinematics, voice/text presentation and all endings.
+Acceptance: audio and narrative events trigger correctly and can be replayed or skipped where appropriate.
+Stop for approval.
+
+PHASE 10 — OPTIMISATION AND QA
+Profile all biomes and representative gameplay. Fix critical bugs, memory leaks, loading issues, rendering problems, accessibility issues and performance bottlenecks.
+Acceptance: QA report, performance measurements and known-issues list.
+Stop for approval.
+
+PHASE 11 — RELEASE
+Create production build, deployment instructions, controls guide, settings guide, final documentation, versioned save compatibility and release checklist.
+Acceptance: clean installation/build and complete smoke test.
+
+WHEN BLOCKED
+Do not invent an API, silently substitute fake functionality or skip a requirement. Explain the blocker, research the installed version's actual API, propose the smallest safe solution and wait if user input is required.
+
+WHEN A PHASE IS TOO LARGE
+Break it into numbered subphases, e.g. 04A, 04B, 04C. Still stop at each agreed gate. Do not compress several major systems into one untested change.
+
+USER APPROVAL
+After reporting a phase, ask:
+"PHASE [N] is ready for review. Do you approve moving to PHASE [N+1]?"
+Do not proceed until the user explicitly approves.

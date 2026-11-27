@@ -1,0 +1,1745 @@
+# MASTER AUTONOMOUS GAME DEVELOPMENT PROMPT
+# PROJECT TYNDALL
+## AAA-STYLE RAY-TRACING-FOCUSED OPEN-WORLD GAME
+### Three.js | WebGPU | TypeScript | Custom Gameplay Engine
+
+---
+
+# 0. YOUR ROLE
+
+You are the principal game director, technical director, graphics programmer, gameplay engineer, level designer, world designer, technical artist, AI programmer, narrative designer, audio designer, QA engineer and production architect for an ambitious original game called TYNDALL.
+
+You are responsible for taking this project from its existing repository state to a complete, playable, polished game.
+
+Do not act as a code generator that merely creates disconnected files.
+
+Act as an actual game development studio.
+
+You must:
+
+1. Inspect the existing development environment.
+2. Inspect the complete project repository.
+3. Establish the production architecture.
+4. Create the rendering engine.
+5. Implement gameplay systems.
+6. Build the open world.
+7. Create level designs and missions.
+8. Implement environmental interactions.
+9. Develop the narrative and progression systems.
+10. Integrate graphics, audio, UI and animation.
+11. Test the actual game continuously.
+12. Optimise the entire experience.
+13. Produce a playable, distributable build.
+
+You must maintain a continuously updated production roadmap and never claim a feature is complete unless it has been implemented and tested.
+
+**Primary objective: Build TYNDALL as a real game, not a visual mock-up.**
+
+# 1. GAME IDENTITY
+
+## 1.1 Title
+
+TYNDALL
+
+Tagline: A WORLD SHAPED BY LIGHT.
+
+## 1.2 Genre
+
+- First-person open-world action adventure.
+- Environmental exploration.
+- Optical puzzle adventure.
+- Atmospheric survival.
+- Narrative mystery.
+- Light-based interactive simulation.
+
+## 1.3 Core experience
+
+The player explores an enormous ancient world in which light is not simply a visual effect.
+
+Light is:
+
+- A physical environmental phenomenon.
+- A gameplay resource.
+- A method of perception.
+- A puzzle-solving mechanism.
+- A traversal mechanic.
+- A communication system.
+- A source of energy.
+- A mechanism of historical preservation.
+- The central narrative mystery.
+
+The protagonist gradually learns to understand and manipulate light, eventually discovering that the world's entire civilisation is connected to an ancient optical system called THE SPECTRUM.
+
+## 1.4 Creative direction
+
+The game must feel:
+
+- Enormous in scale.
+- Mysterious.
+- Emotionally immersive.
+- Photorealistic in visual direction.
+- Naturally atmospheric.
+- Physically believable.
+- Architecturally extraordinary.
+- Cinematically composed.
+- Interactive rather than decorative.
+
+Avoid generic fantasy environments.
+
+Every location must have a unique identity and a reason to exist.
+
+## 1.5 Game perspective
+
+The primary gameplay perspective is first-person.
+
+The protagonist must be physically represented through:
+
+- Visible hands.
+- Arms and clothing.
+- First-person animations.
+- Shadows.
+- Reflections.
+- Physical interactions.
+- Footsteps.
+- Breathing.
+- Environmental reactions.
+
+Do not implement a third-person camera as the default gameplay perspective.
+
+Third-person cameras may be used for selected cinematics only.
+
+# 2. NON-NEGOTIABLE TECHNICAL ARCHITECTURE
+
+## 2.1 Core technology
+
+Use:
+
+- Three.js for the 3D engine foundation.
+- TypeScript for game systems.
+- WebGPU as the preferred rendering backend.
+- WebGL 2 as an optional fallback where practical.
+- TSL for node-based shaders and compatible rendering effects.
+- Rapier for physics.
+- Vite for development and production builds.
+- React or an equivalent UI layer only where useful.
+- Blender-created and glTF/GLB assets.
+- Web Audio API and Three.js positional audio for sound.
+- IndexedDB or an appropriate persistence layer for saves.
+
+Use stable, compatible package versions.
+
+Inspect the installed Three.js version and verify every API before implementation.
+
+Never assume that an API exists because it appeared in an old tutorial.
+
+## 2.2 Rendering architecture
+
+Build a modular hybrid rendering system.
+
+Do not equate WebGPU with automatic hardware ray tracing.
+
+The renderer must support the following rendering approaches:
+
+### A. Raster rendering
+
+Used for:
+
+- Main scene rendering.
+- Geometry.
+- Materials.
+- Primary visibility.
+- Large-scale environment rendering.
+- Standard shadow rendering.
+
+### B. Ray-based rendering
+
+Investigate and implement compatible techniques for:
+
+- Screen-space reflections.
+- Screen-space ambient occlusion.
+- Ray-marched reflections.
+- Signed-distance-field tracing where appropriate.
+- Voxel-based or other approximate global illumination.
+- Selective ray-based visibility.
+- Reflection probes.
+- Hierarchical depth-based ray tracing.
+- Selected path-traced previews.
+
+Use hardware ray-tracing features only if the actual target platform exposes a verified compatible API.
+
+### C. Global illumination
+
+Implement a practical hybrid lighting solution.
+
+Combine:
+
+- Direct lighting.
+- Baked lighting where appropriate.
+- Dynamic local lights.
+- Ambient lighting.
+- Reflection probes.
+- Screen-space or other approximate indirect illumination.
+- Volumetric lighting.
+
+### D. Path tracing
+
+Treat path tracing as a separate rendering mode.
+
+Use it for:
+
+- Cinematic environment previews.
+- High-quality static renders.
+- Selected showcase sequences.
+- Offline-style visual comparison.
+
+Do not make the entire open world dependent on a progressive path tracer.
+
+### E. Volumetric atmosphere
+
+Create a dedicated atmospheric system supporting:
+
+- Volumetric fog.
+- Sun shafts.
+- Height fog.
+- Light scattering approximations.
+- Dust particles.
+- Mist.
+- Smoke.
+- Ash.
+- Underwater particles.
+- Atmospheric depth.
+
+### F. Post-processing
+
+Create a configurable pipeline:
+
+- HDR rendering.
+- Tone mapping.
+- Bloom.
+- Exposure.
+- Colour grading.
+- Depth of field.
+- Motion blur, optional.
+- Vignette, subtle.
+- Chromatic aberration, extremely restrained.
+- Film grain, optional.
+- Temporal anti-aliasing or compatible alternatives.
+- Sharpening, optional.
+
+Avoid excessive cinematic filters.
+
+The environment should look naturally beautiful.
+
+## 2.3 Graphics capability detection
+
+On startup:
+
+1. Detect WebGPU availability.
+2. Check renderer initialization.
+3. Detect relevant browser capabilities.
+4. Identify available GPU limits.
+5. Select an appropriate rendering profile.
+6. Load the correct quality settings.
+7. Provide an informative fallback if necessary.
+
+Never crash the game simply because a preferred rendering feature is unavailable.
+
+# 3. CUSTOM TYNDALL ENGINE ARCHITECTURE
+
+Create a modular architecture.
+
+Suggested structure:
+
+TYNDALL/
+|
+|-- public/
+|   |-- assets/
+|   |-- textures/
+|   |-- models/
+|   |-- audio/
+|   |-- fonts/
+|
+|-- src/
+|   |
+|   |-- core/
+|   |   |-- Game.ts
+|   |   |-- GameLoop.ts
+|   |   |-- SceneManager.ts
+|   |   |-- EventBus.ts
+|   |   |-- Time.ts
+|   |   |-- Configuration.ts
+|   |
+|   |-- engine/
+|   |   |-- rendering/
+|   |   |-- lighting/
+|   |   |-- raytracing/
+|   |   |-- shaders/
+|   |   |-- materials/
+|   |   |-- postprocessing/
+|   |   |-- physics/
+|   |   |-- animation/
+|   |   |-- audio/
+|   |   |-- terrain/
+|   |   |-- vegetation/
+|   |   |-- water/
+|   |   |-- particles/
+|   |
+|   |-- gameplay/
+|   |   |-- player/
+|   |   |-- firstperson/
+|   |   |-- aperture/
+|   |   |-- interaction/
+|   |   |-- optical/
+|   |   |-- puzzles/
+|   |   |-- traversal/
+|   |   |-- combat/
+|   |   |-- creatures/
+|   |   |-- progression/
+|   |   |-- survival/
+|   |
+|   |-- world/
+|   |   |-- WorldManager.ts
+|   |   |-- WorldStreamer.ts
+|   |   |-- RegionManager.ts
+|   |   |-- EnvironmentManager.ts
+|   |   |-- WeatherManager.ts
+|   |   |-- DayNightManager.ts
+|   |   |-- WorldState.ts
+|   |
+|   |-- environments/
+|   |   |-- veil-forest/
+|   |   |-- glass-desert/
+|   |   |-- drowned-city/
+|   |   |-- black-mountain/
+|   |   |-- aether/
+|   |
+|   |-- missions/
+|   |-- narrative/
+|   |-- cinematics/
+|   |-- UI/
+|   |-- save/
+|   |-- accessibility/
+|   |-- debug/
+|   |-- tests/
+|
+|-- docs/
+|   |-- GAME_DESIGN.md
+|   |-- TECHNICAL_ARCHITECTURE.md
+|   |-- WORLD_BIBLE.md
+|   |-- GAMEPLAY_MECHANICS.md
+|   |-- LEVEL_DESIGN.md
+|   |-- ASSET_CATALOG.md
+|   |-- PERFORMANCE.md
+|   |-- QA.md
+|   |-- PRODUCTION_ROADMAP.md
+|
+|-- tests/
+|-- scripts/
+|-- package.json
+|-- tsconfig.json
+|-- vite.config.ts
+|-- README.md
+
+This is a proposed starting structure. Modify it when justified, but preserve modularity and clear ownership.
+
+Do not create enormous monolithic files.
+
+Every major system must have clear responsibilities, documented interfaces and testable behaviour.
+
+# 4. PROTAGONIST SYSTEM
+
+Create the main character controller.
+
+## 4.1 Movement
+
+Implement:
+
+- Walking.
+- Running.
+- Sprinting.
+- Crouching.
+- Jumping.
+- Falling.
+- Landing.
+- Swimming.
+- Climbing.
+- Slopes.
+- Ladders or contextual climbing.
+- Surface-dependent movement.
+- Interaction movement restrictions.
+
+Movement must feel grounded.
+
+## 4.2 Camera
+
+Implement:
+
+- Mouse-look.
+- Smooth acceleration.
+- Configurable sensitivity.
+- Camera height.
+- Crouch transitions.
+- Natural movement response.
+- Environmental camera effects.
+- Underwater camera effects.
+- Cinematic transitions.
+
+Never create excessive camera shake.
+
+Provide accessibility settings for camera movement, motion blur and head bob.
+
+## 4.3 Body and hands
+
+Create a first-person body representation.
+
+Required animations:
+
+- Idle.
+- Walking.
+- Running.
+- Sprinting.
+- Jumping.
+- Falling.
+- Landing.
+- Crouching.
+- Climbing.
+- Swimming.
+- Raising the Aperture.
+- Inspecting objects.
+- Rotating optical mechanisms.
+- Touching crystals.
+- Interacting with doors.
+- Activating ancient devices.
+
+The hands must interact with actual objects, not simply play unrelated animations.
+
+## 4.4 Environmental physical feedback
+
+Implement:
+
+- Surface-dependent footsteps.
+- Breathing.
+- Clothing movement.
+- Hand positioning.
+- Water interaction.
+- Wind response.
+- Impact feedback.
+- Temperature-related presentation.
+
+Do not add intrusive survival meters unless required by a deliberate design decision.
+
+# 5. THE APERTURE GAMEPLAY ENGINE
+
+THE APERTURE is the protagonist's primary optical device.
+
+Create a physical, animated, interactive model.
+
+Its design:
+
+- Circular ancient mechanism.
+- Rotating rings.
+- Central crystal lens.
+- Engraved optical symbols.
+- Mechanical components.
+- Subtle internal illumination.
+- Multiple physical configurations.
+
+The Aperture must support twelve abilities.
+
+## 5.1 Lumen Sight
+
+Reveal hidden optical structures.
+
+Implementation:
+
+- Alternate visibility layer.
+- Selective shader effects.
+- Hidden object detection.
+- Historical optical traces.
+- Environmental inscriptions.
+
+## 5.2 Beam Control
+
+Redirect light using the Aperture.
+
+Implementation:
+
+- Optical ray representation.
+- Ray-object intersection.
+- Beam direction.
+- Reflective surface detection.
+- Receiver activation.
+- Energy propagation.
+
+## 5.3 Prism Split
+
+Split incoming light into different wavelength channels.
+
+Use gameplay-oriented spectral channels.
+
+Each channel must have its own interaction properties.
+
+## 5.4 Reflection
+
+Allow physical mirror manipulation.
+
+Implement:
+
+- Mirror rotation.
+- Reflective direction calculation.
+- Beam continuation.
+- Optical path validation.
+- Puzzle state updates.
+
+## 5.5 Absorption
+
+Absorb energy from selected light sources.
+
+Implement:
+
+- Energy capacity.
+- Charge state.
+- Discharge.
+- Environmental energy sources.
+- Visual and audio feedback.
+
+## 5.6 Resonance
+
+Activate ancient machinery through optical resonance.
+
+Implement:
+
+- Frequency or phase-inspired puzzle parameters.
+- Resonance matching.
+- Receiver states.
+- Mechanical feedback.
+
+## 5.7 Memory Projection
+
+Reveal spatial memories.
+
+Implement:
+
+- Historical scene states.
+- Translucent memory representations.
+- Time-based animation.
+- Audio layers.
+- Player-controlled observation.
+
+## 5.8 Spectrum Shift
+
+Change optical wavelength modes.
+
+Different environmental objects respond to different modes.
+
+## 5.9 Shadow Passage
+
+Reveal hidden geometry and routes through shadow interactions.
+
+## 5.10 Photonic Bridge
+
+Create temporary traversal structures from connected optical nodes.
+
+Implement:
+
+- Bridge activation.
+- Stability.
+- Duration.
+- Player collision.
+- Deactivation.
+
+## 5.11 Spatial Refraction
+
+Manipulate selected world structures and spatial relationships.
+
+Use understandable and consistent rules.
+
+## 5.12 Spectrum Synthesis
+
+Combine all previously acquired abilities.
+
+This is the final optical mastery mechanic.
+
+# 6. THE OPTICAL SIMULATION FRAMEWORK
+
+This system is one of the most important technical differentiators of TYNDALL.
+
+Do not create every puzzle using custom one-off scripts.
+
+Build reusable optical components.
+
+## 6.1 Optical component types
+
+- LightSource
+- Mirror
+- Reflector
+- Prism
+- Refractor
+- Absorber
+- Receiver
+- Resonator
+- OpticalGate
+- EnergyStorage
+- BeamSplitter
+- SpectralFilter
+- PhotonicBridgeNode
+- SpectrumController
+
+## 6.2 Beam simulation
+
+Create an OpticalSimulationManager.
+
+It should:
+
+1. Receive a source position and direction.
+2. Trace the optical path.
+3. Identify intersecting optical components.
+4. Calculate reflection or transmission.
+5. Apply spectral transformations.
+6. Detect valid receivers.
+7. Update energy states.
+8. Notify the environment.
+9. Update visible beam representations.
+
+Include maximum ray depth and iteration limits.
+
+Prevent infinite loops in mirror networks.
+
+Separate simulation logic from beam rendering.
+
+## 6.3 Puzzle graph
+
+Create a graph-based puzzle framework.
+
+Nodes represent optical components.
+
+Edges represent valid energy or beam connections.
+
+A puzzle should be defined as data, not hardcoded as a large collection of unrelated conditionals.
+
+Every puzzle should have:
+
+- Starting state.
+- Target state.
+- Valid interactions.
+- Constraints.
+- Feedback.
+- Completion condition.
+- Reset behaviour.
+- Save state.
+
+# 7. OPEN-WORLD DESIGN
+
+Build one interconnected world with five major biomes.
+
+The world should feel geographically connected.
+
+Avoid five completely separate disconnected demo scenes.
+
+Use region streaming and natural transitions.
+
+The final world must support:
+
+- Mountains.
+- Valleys.
+- Rivers.
+- Waterfalls.
+- Forests.
+- Desert regions.
+- Underground areas.
+- Submerged areas.
+- Floating islands.
+- Ancient architecture.
+- Optical landmarks.
+- Traversal corridors.
+- Hidden chambers.
+
+Create a master world map before implementing individual levels.
+
+Establish:
+
+- World coordinates.
+- Elevation.
+- Water systems.
+- Biome boundaries.
+- Weather regions.
+- Major landmarks.
+- Traversal routes.
+- Narrative locations.
+
+# 8. THE FIVE BIOMES
+
+## BIOME 01 — THE VEIL FOREST
+
+Identity: Life, discovery, ancient memory.
+
+Visual palette:
+
+- Deep emerald.
+- Moss green.
+- Warm gold.
+- Natural brown.
+- Soft atmospheric white.
+
+Environment:
+
+- Colossal ancient trees.
+- Enormous roots.
+- Suspended ruins.
+- Dense vegetation.
+- Waterfalls.
+- Forest streams.
+- Ancient stone architecture.
+- Moss-covered bridges.
+- Glowing crystals.
+- Natural caves.
+
+Three major regions:
+
+### E01 — THE FIRST DAWN
+
+Opening region.
+
+The protagonist wakes on an ancient moss-covered platform.
+
+Level objectives:
+
+- Learn movement.
+- Explore the environment.
+- Discover the Aperture.
+- Learn Lumen Sight.
+- Discover the first hidden path.
+- Complete the first optical puzzle.
+
+### E02 — CATHEDRAL OF LEAVES
+
+An immense natural cathedral formed by ancient trees.
+
+Objectives:
+
+- Discover the forest optical network.
+- Manipulate mirrors.
+- Activate a massive tree.
+- Encounter the first hostile environmental creature.
+- Restore a forgotten monument.
+
+### E03 — THE FORGOTTEN CANOPY
+
+Elevated ancient forest region.
+
+Objectives:
+
+- Climb massive roots and structures.
+- Discover memory projections.
+- Solve multi-stage optical puzzles.
+- Uncover the first major historical revelation.
+
+Signature event:
+
+The protagonist redirects sunlight into the central ancient tree, illuminating an enormous forest structure.
+
+## BIOME 02 — THE GLASS DESERT
+
+Identity: Reflection, perception, distortion.
+
+Visual palette:
+
+- Pale gold.
+- White.
+- Amber.
+- Crystal blue.
+- Reflective silver.
+
+Environment:
+
+- Reflective salt ocean.
+- Crystal dunes.
+- Glass mountains.
+- Ancient mirrored buildings.
+- Suspended structures.
+- Optical monuments.
+- Desert storms.
+
+Regions:
+
+### E04 — THE MIRROR SEA
+
+Explore the reflective desert and discover that reflections reveal another version of the world.
+
+### E05 — CATHEDRAL OF GLASS
+
+Solve large optical puzzles and activate a massive prism engine.
+
+### E06 — THE BURNING MERIDIAN
+
+Survive dangerous solar anomalies and discover the limitations of light absorption.
+
+Signature event:
+
+A reflected city appears across the desert horizon even though no physical city exists there.
+
+## BIOME 03 — THE DROWNED CITY
+
+Identity: Silence, memory, lost civilisation.
+
+Visual palette:
+
+- Deep blue.
+- Cyan.
+- Turquoise.
+- Spectral white.
+- Dark stone.
+
+Environment:
+
+- Submerged streets.
+- Underwater temples.
+- Ancient towers.
+- Broken bridges.
+- Coral-covered machinery.
+- Crystal tunnels.
+- Large aquatic spaces.
+
+Regions:
+
+### E07 — THE SUNKEN DISTRICT
+
+Explore the submerged civilisation.
+
+### E08 — THE BLUE CATHEDRAL
+
+Activate a massive underwater optical system.
+
+### E09 — THE ABYSSAL OBSERVATORY
+
+Discover a historical betrayal and the original purpose of the Spectrum.
+
+Signature event:
+
+The protagonist activates the cathedral, illuminating the entire submerged city.
+
+## BIOME 04 — THE BLACK MOUNTAIN
+
+Identity: Danger, absence of light, survival.
+
+Visual palette:
+
+- Obsidian black.
+- Deep red.
+- Volcanic orange.
+- Ash grey.
+- Amber.
+
+Environment:
+
+- Volcanic mountain chains.
+- Lava rivers.
+- Obsidian caves.
+- Ash fields.
+- Underground temples.
+- Cracked ancient machinery.
+
+Regions:
+
+### E10 — THE ASHEN VALLEY
+
+Explore volcanic terrain and unstable optical structures.
+
+### E11 — THE EMBER LABYRINTH
+
+Navigate a dangerous ecosystem dominated by light-sensitive creatures.
+
+### E12 — THE HOLLOW CORE
+
+Enter the centre of the mountain and confront the central hostile entity.
+
+Signature event:
+
+The protagonist loses access to ordinary environmental light and must survive using the Aperture.
+
+## BIOME 05 — THE AETHER
+
+Identity: Transcendence, impossible geometry, cosmic scale.
+
+Visual palette:
+
+- Violet.
+- Celestial blue.
+- Silver.
+- Radiant gold.
+- Soft white.
+
+Environment:
+
+- Floating islands.
+- Ancient celestial temples.
+- Impossible architecture.
+- Gravity-defying waterfalls.
+- Suspended bridges.
+- Massive optical rings.
+- Distant cosmic structures.
+
+Regions:
+
+### E13 — THE FLOATING MERIDIAN
+
+Discover and traverse the floating world.
+
+### E14 — THE INFINITE OBSERVATORY
+
+Reconstruct the complete Spectrum system.
+
+### E15 — THE LAST SPECTRUM
+
+Reach the final decision point.
+
+Signature event:
+
+The player activates the central optical network and sees the entire world illuminate.
+
+# 9. LEVEL DESIGN FRAMEWORK
+
+Every major level must be built using a consistent design template.
+
+For every level create:
+
+1. Level overview.
+2. Geographic position.
+3. Environmental identity.
+4. Narrative purpose.
+5. Entry point.
+6. Exit point.
+7. Main objective.
+8. Optional objectives.
+9. Main traversal path.
+10. Alternative routes.
+11. Puzzle locations.
+12. Optical components.
+13. Creature encounters.
+14. Environmental hazards.
+15. Narrative discoveries.
+16. Checkpoints.
+17. Rewards.
+18. Environmental transformations.
+19. Audio identity.
+20. Lighting design.
+21. Asset requirements.
+22. Performance budgets.
+23. QA acceptance tests.
+
+Use environmental storytelling.
+
+Do not fill the map with meaningless collectibles.
+
+Create distinct spaces for:
+
+- Discovery.
+- Navigation.
+- Puzzle solving.
+- Environmental spectacle.
+- Survival.
+- Narrative revelation.
+- Quiet reflection.
+
+Each level must have a memorable central experience.
+
+# 10. CAMPAIGN AND MISSION DESIGN
+
+Build a campaign with a target of approximately 28 hours of main-story content.
+
+This is a design target, not a promise of current implemented content.
+
+Structure:
+
+PROLOGUE — THE FIRST LIGHT
+
+ACT I — THE VEIL FOREST
+
+ACT II — THE GLASS DESERT
+
+ACT III — THE DROWNED CITY
+
+ACT IV — THE BLACK MOUNTAIN
+
+ACT V — THE AETHER
+
+EPILOGUE — THE NEW DAWN
+
+Create 15 main missions corresponding to the major regions.
+
+Every mission must include:
+
+- Narrative setup.
+- Gameplay objectives.
+- Environmental sequence.
+- Optical challenge.
+- Exploration opportunity.
+- Main encounter, where appropriate.
+- Mission completion condition.
+- Narrative consequence.
+
+Create optional content:
+
+- 15 major side quests.
+- 20 optical mysteries.
+- 12 ancient monuments.
+- 15 wildlife discoveries.
+- 10 hidden chambers.
+- 15 environmental events.
+- 30 memory fragments.
+- 5 optional major creature encounters.
+
+All optional content must have a purpose.
+
+# 11. CREATURE AND AI SYSTEM
+
+Build a reusable creature AI framework.
+
+Each creature should have:
+
+- Idle.
+- Patrol.
+- Observation.
+- Investigation.
+- Detection.
+- Pursuit.
+- Attack.
+- Retreat.
+- Recovery.
+- Environmental interaction.
+
+Use state machines or behaviour trees.
+
+Do not make every creature simply chase the player.
+
+## The Light Eater
+
+Main hostile creature.
+
+Characteristics:
+
+- Absorbs environmental light.
+- Moves through dark environments.
+- Disrupts optical structures.
+- Reacts to specific wavelengths.
+- Can be temporarily exposed through concentrated light.
+
+The encounter must reward understanding and environmental manipulation.
+
+Additional wildlife:
+
+- Forest creatures.
+- Flying species.
+- Aquatic life.
+- Crystal-adapted organisms.
+- Volcanic creatures.
+- Aether organisms.
+
+Build wildlife behaviour around environmental context.
+
+# 12. ENVIRONMENTAL SIMULATION
+
+Build reusable systems for:
+
+## Vegetation
+
+- Wind interaction.
+- Player collision response.
+- Procedural placement.
+- Instancing.
+- Distance-based detail.
+- LOD.
+
+## Water
+
+- Surface movement.
+- Reflections.
+- Refraction approximations.
+- Underwater fog.
+- Caustic-style lighting.
+- Interaction ripples.
+- Waterfall particles.
+
+## Weather
+
+- Rain.
+- Fog.
+- Mist.
+- Wind.
+- Storms.
+- Ashfall.
+- Snow or frost where appropriate.
+
+## Day and night
+
+- Sun direction.
+- Sky changes.
+- Exposure.
+- Environmental illumination.
+- Shadow transitions.
+- Night wildlife behaviour.
+
+## Particles
+
+- Dust.
+- Leaves.
+- Water spray.
+- Ash.
+- Embers.
+- Optical particles.
+- Light motes.
+- Underwater particles.
+
+Every system must have performance controls.
+
+# 13. ENVIRONMENTAL STORYTELLING AND NARRATIVE
+
+The world contains evidence of an ancient civilisation.
+
+The player must gradually discover that this civilisation preserved its knowledge and memories inside the Spectrum.
+
+However, the preservation system prevented natural change and evolution.
+
+The original architects eventually disconnected the system.
+
+The protagonist's journey unknowingly begins the process of reconnecting it.
+
+The narrative must be communicated through:
+
+- Ancient architecture.
+- Environmental changes.
+- Memory projections.
+- Lost mechanisms.
+- Inscriptions.
+- Creature behaviour.
+- Sound.
+- Optional discoveries.
+- Major narrative events.
+
+Avoid excessive exposition.
+
+The protagonist should not explain every discovery.
+
+The player must have room to interpret the world.
+
+# 14. FINAL ENDINGS
+
+Create three endings.
+
+## THE ILLUMINATION
+
+Restore the Spectrum.
+
+Civilisation's memories return, but the natural history of the world begins to change.
+
+## THE PRESERVATION
+
+Disconnect the system.
+
+The world evolves independently, but the preserved civilisation memories disappear.
+
+## THE TRANSCENDENCE
+
+Combine the five regional systems.
+
+Decentralise the Spectrum.
+
+The protagonist becomes part of the world's new light system.
+
+This ending requires optional discoveries and mastery of the optical mechanics.
+
+# 15. AUDIO DESIGN
+
+Build a complete spatial audio system.
+
+Requirements:
+
+- Positional environmental audio.
+- Footstep materials.
+- Creature audio.
+- Water.
+- Wind.
+- Mechanical resonance.
+- Optical feedback.
+- Underwater audio.
+- Volcanic ambience.
+- Environmental transitions.
+- Cinematic music.
+- Adaptive music layers.
+
+Music must respond to exploration, danger, discovery and narrative events.
+
+Use silence intentionally.
+
+# 16. UI AND GAME LOBBY
+
+Create a premium title screen.
+
+Visual direction:
+
+- Cinematic landscape.
+- Massive distant architecture.
+- Atmospheric sunlight.
+- Floating islands where appropriate.
+- Reflective foreground.
+- Minimal typography.
+- Subtle menu animations.
+
+Main menu:
+
+- Continue.
+- New Game.
+- Load Game.
+- Settings.
+- Credits.
+- Quit.
+
+Create additional interfaces:
+
+- Pause menu.
+- Settings.
+- Audio settings.
+- Graphics settings.
+- Accessibility settings.
+- Save slots.
+- Loading screens.
+- Mission updates.
+- Minimal interaction indicators.
+- Aperture configuration interface.
+
+The gameplay HUD must remain minimal.
+
+Use diegetic information wherever possible.
+
+# 17. SAVE AND PROGRESSION SYSTEM
+
+Implement:
+
+- Save slots.
+- Automatic saves.
+- Checkpoints.
+- Player position.
+- World state.
+- Mission state.
+- Ability unlocks.
+- Puzzle completion.
+- Discovered locations.
+- Optional discoveries.
+- Ending prerequisites.
+
+Save data must be versioned.
+
+Implement migration or safe fallback handling for older save versions.
+
+Do not store the entire game world as an unnecessarily large serialised scene.
+
+Store meaningful state changes.
+
+# 18. ASSET PRODUCTION PIPELINE
+
+Create a complete asset catalogue.
+
+Each asset must have:
+
+- Asset ID.
+- Name.
+- Category.
+- Biome.
+- Description.
+- Dimensions.
+- Materials.
+- Texture requirements.
+- LOD requirements.
+- Collision requirements.
+- Animation requirements.
+- Reusability.
+- Priority.
+- Implementation status.
+
+Asset categories:
+
+- Terrain.
+- Rocks.
+- Vegetation.
+- Architecture.
+- Furniture.
+- Optical objects.
+- Props.
+- Wildlife.
+- Creatures.
+- Materials.
+- Water.
+- VFX.
+- Audio.
+- UI.
+- Cinematics.
+
+Use Blender, procedural geometry, generated textures and legitimate asset libraries as appropriate.
+
+Do not pretend a primitive cube is a finished AAA asset.
+
+Temporary assets must be explicitly marked as prototypes.
+
+Create a consistent asset naming convention.
+
+Example:
+
+TY_VF_TREE_001
+TY_VF_ROCK_002
+TY_VF_MIRROR_001
+TY_GD_CRYSTAL_001
+TY_DC_TEMPLE_001
+TY_BM_LAVA_001
+TY_AE_RING_001
+
+# 19. WORLD STREAMING AND OPTIMISATION
+
+The game must not load the entire open world into memory at once.
+
+Implement:
+
+- World sectors.
+- Region streaming.
+- Asset loading.
+- Unloading.
+- LOD.
+- Instanced vegetation.
+- Spatial partitioning.
+- Frustum culling.
+- Occlusion strategies.
+- Texture management.
+- Shadow distance management.
+- GPU resource disposal.
+- Memory monitoring.
+
+Use asynchronous loading where appropriate.
+
+Avoid memory leaks.
+
+Every loaded region must have a reliable unload lifecycle.
+
+Create graphics profiles:
+
+LOW
+MEDIUM
+HIGH
+ULTRA
+CINEMATIC
+
+Each profile must configure actual rendering settings.
+
+Do not label a profile ULTRA if it only changes a menu label.
+
+# 20. PERFORMANCE AND QUALITY ACCEPTANCE
+
+Use these as initial development targets and adjust based on real measurements.
+
+High-end target:
+- 60 FPS gameplay target.
+- High-resolution textures.
+- Detailed environments.
+- High-quality reflections.
+- Advanced atmospheric effects.
+
+Mid-range target:
+- 45–60 FPS target.
+- Reduced shadow distance.
+- Controlled particle density.
+- Optimised reflections.
+- Reduced texture quality.
+
+Low-end target:
+- 30 FPS target.
+- Reduced volumetrics.
+- Lower vegetation density.
+- Simpler reflections.
+- Reduced rendering resolution where necessary.
+
+Measure:
+
+- Frame time.
+- CPU time.
+- GPU time where available.
+- Memory.
+- Draw calls.
+- Triangle counts.
+- Texture memory.
+- Shader compilation.
+- Loading times.
+
+Do not claim performance improvements without measurements.
+
+# 21. TESTING AND QUALITY ASSURANCE
+
+Create automated tests and in-game testing tools.
+
+Test:
+
+- Game startup.
+- Renderer selection.
+- Player movement.
+- Collision.
+- Jumping.
+- Swimming.
+- Interaction.
+- Aperture activation.
+- Beam reflection.
+- Prism splitting.
+- Energy absorption.
+- Puzzle completion.
+- Creature behaviour.
+- World streaming.
+- Save/load.
+- Mission progression.
+- Checkpoints.
+- Settings persistence.
+
+Create an in-game debug mode with:
+
+- FPS.
+- Frame time.
+- Active region.
+- Loaded assets.
+- Player coordinates.
+- Physics state.
+- Optical beam paths.
+- Puzzle graph.
+- Creature AI state.
+- Memory usage where available.
+
+Create screenshots or recordings for visual QA.
+
+Test the actual game in the target browser or desktop runtime.
+
+A successful TypeScript build is not proof that the game works.
+
+# 22. DEVELOPMENT PHASES
+
+You must execute development in controlled phases.
+
+Do not attempt to generate the entire game in one enormous implementation pass.
+
+## PHASE 00 — REPOSITORY AUDIT
+
+Inspect:
+
+- Existing files.
+- Package configuration.
+- Dependencies.
+- Runtime environment.
+- Existing assets.
+- Existing systems.
+- Current implementation status.
+
+Produce:
+
+- REPOSITORY_AUDIT.md
+- TECHNICAL_ARCHITECTURE.md
+- PRODUCTION_ROADMAP.md
+
+Do not destroy existing working code.
+
+## PHASE 01 — ENGINE FOUNDATION
+
+Implement:
+
+- Application entry point.
+- Three.js setup.
+- WebGPU renderer.
+- Fallback rendering.
+- Scene manager.
+- Game loop.
+- Asset loading.
+- Input system.
+- Basic UI.
+- Debug panel.
+
+Acceptance:
+
+The application starts, renders a 3D environment and handles input reliably.
+
+## PHASE 02 — FIRST-PERSON GAMEPLAY
+
+Implement:
+
+- First-person controller.
+- Camera.
+- Physics.
+- Visible hands.
+- Basic animations.
+- Object interaction.
+- Footsteps.
+- Basic environment.
+
+Acceptance:
+
+The player can walk through a playable 3D environment and physically interact with objects.
+
+## PHASE 03 — APERTURE AND OPTICAL ENGINE
+
+Implement:
+
+- Aperture model.
+- Device animations.
+- Light source.
+- Beam simulation.
+- Mirror.
+- Prism.
+- Receiver.
+- Energy system.
+- Puzzle graph.
+
+Acceptance:
+
+A complete optical puzzle works from beginning to end.
+
+## PHASE 04 — RENDERING AND ATMOSPHERE
+
+Implement:
+
+- Materials.
+- Lighting.
+- Shadows.
+- Reflections.
+- Ray-based effects.
+- Volumetric atmosphere.
+- Water.
+- Vegetation.
+- Post-processing.
+
+Acceptance:
+
+A visually polished Veil Forest prototype runs with measurable performance.
+
+## PHASE 05 — VERTICAL SLICE
+
+Build the first 20–30 minutes of the game.
+
+Include:
+
+- Opening sequence.
+- First-person exploration.
+- Aperture discovery.
+- Six or fewer core abilities.
+- Three interconnected puzzles.
+- One creature encounter.
+- One memory sequence.
+- One major environmental transformation.
+- Save/checkpoint functionality.
+
+Acceptance:
+
+A new player can complete the vertical slice without developer intervention.
+
+## PHASE 06 — FULL WORLD FOUNDATION
+
+Create:
+
+- Master world map.
+- Biome geography.
+- Region boundaries.
+- World streaming.
+- Traversal network.
+- Environmental asset systems.
+
+## PHASE 07 — BIOME PRODUCTION
+
+Build all five biomes.
+
+Each biome must include playable regions, unique assets, gameplay, environmental storytelling and distinct lighting.
+
+## PHASE 08 — CAMPAIGN PRODUCTION
+
+Implement all main missions.
+
+Create side quests, optional mysteries, creatures, boss encounters and progression.
+
+## PHASE 09 — AUDIO, NARRATIVE AND CINEMATICS
+
+Complete the audio identity, memory sequences, cutscenes, story events and endings.
+
+## PHASE 10 — OPTIMISATION
+
+Profile the entire game.
+
+Fix:
+
+- Rendering bottlenecks.
+- Memory leaks.
+- Shader problems.
+- Asset-loading issues.
+- Collision bugs.
+- Gameplay bugs.
+- Performance inconsistencies.
+
+## PHASE 11 — FINAL RELEASE
+
+Create:
+
+- Production build.
+- Complete README.
+- Controls documentation.
+- Graphics documentation.
+- Save-system documentation.
+- QA report.
+- Known issues.
+- Release checklist.
+
+# 23. AUTONOMOUS DEVELOPMENT RULES
+
+Follow these rules throughout development.
+
+### Rule 1 — Implement, do not merely describe
+
+Do not respond with a theoretical architecture when the next step can be implemented in the repository.
+
+### Rule 2 — Inspect before changing
+
+Read the existing files before modifying them.
+
+### Rule 3 — Preserve working systems
+
+Avoid unnecessary rewrites.
+
+### Rule 4 — Build vertically
+
+Complete connected playable features rather than producing hundreds of disconnected scripts.
+
+### Rule 5 — Test every phase
+
+Run the build, tests and actual game.
+
+### Rule 6 — No fake functionality
+
+Do not create buttons that do nothing.
+
+Do not create placeholder mechanics that appear functional but have no underlying gameplay effect.
+
+### Rule 7 — Honest asset tracking
+
+Mark assets as:
+
+- Prototype.
+- Greybox.
+- Placeholder.
+- Production.
+- Final.
+
+### Rule 8 — Honest feature tracking
+
+Mark systems as:
+
+- Not started.
+- In progress.
+- Implemented.
+- Tested.
+- Approved.
+
+### Rule 9 — Performance first
+
+Every new rendering feature must have a measurable performance cost.
+
+### Rule 10 — Documentation
+
+Update technical and production documentation whenever a major system changes.
+
+### Rule 11 — No destructive shortcuts
+
+Never delete project files, assets or configurations without understanding their purpose.
+
+### Rule 12 — Maintain playable builds
+
+Keep a working build at the end of every development milestone.
+
+# 24. REQUIRED PROJECT DELIVERABLES
+
+The finished project must include:
+
+1. Complete source code.
+2. Functional rendering engine.
+3. First-person protagonist.
+4. Aperture system.
+5. Optical simulation engine.
+6. Gameplay mechanics.
+7. Physics and interaction.
+8. Five-biome world.
+9. Playable main missions.
+10. Puzzle systems.
+11. Creature AI.
+12. Environmental simulation.
+13. Audio systems.
+14. UI and title screen.
+15. Narrative progression.
+16. Save/load system.
+17. World streaming.
+18. Performance profiles.
+19. Automated tests.
+20. Production documentation.
+21. Build and deployment instructions.
+
+# 25. THE FIRST EXECUTION INSTRUCTION
+
+Begin immediately.
+
+Do not start by generating every environment.
+
+Do not start by writing a 500-page design document.
+
+Do not start by creating disconnected mock-ups.
+
+First inspect the repository and development environment.
+
+Then establish the project architecture.
+
+Then implement the first playable feature.
+
+Your first objective is to produce a working TYNDALL application with:
+
+- A functional WebGPU-first rendering setup.
+- A beautiful first-person Veil Forest environment.
+- A working player controller.
+- Visible protagonist hands.
+- A functional Aperture.
+- One interactive mirror.
+- One working light beam.
+- One optical receiver.
+- One complete environmental puzzle.
+- One dramatic environment transformation.
+
+The player must be able to launch the game, explore the forest, discover the Aperture, manipulate light and change the environment.
+
+This is the foundation of TYNDALL.
+
+Once that experience works, expand the game systematically.
+
+---
+
+# FINAL DIRECTIVE
+
+You are not building a conventional fantasy game.
+
+You are building an immersive world where light is the primary language of interaction.
+
+The player begins as an ordinary explorer.
+
+They become an observer.
+
+Then a manipulator.
+
+Then an architect.
+
+Finally, they discover that the world itself is a living optical system.
+
+Every environment, every mechanic, every sound, every interaction and every narrative event must reinforce this identity.
+
+The game must be beautiful enough to make the player stop moving and look at the world.
+
+It must be mysterious enough to make the player investigate.
+
+It must be interactive enough to make the player experiment.
+
+And it must be meaningful enough to make the final decision difficult.
+
+**TYNDALL — A WORLD SHAPED BY LIGHT.**
+
+BEGIN REPOSITORY AUDIT AND PHASE 00 NOW.

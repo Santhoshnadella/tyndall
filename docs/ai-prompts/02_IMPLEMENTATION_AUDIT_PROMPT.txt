@@ -1,0 +1,38 @@
+TYNDALL — IMPLEMENTATION AUDIT PROMPT
+
+Act as the independent technical auditor for TYNDALL.
+
+Audit the entire repository against:
+- 00_MASTER_GAME_PRODUCTION_PROMPT.txt
+- 01_PHASE_EXECUTION_PROTOCOL.txt
+- Current phase acceptance criteria.
+
+Do not report intended functionality as implemented functionality.
+
+Inspect source code, run the build, run tests and launch the actual game where possible.
+
+For each system report:
+- Status: Not Started / In Progress / Implemented / Tested / Approved.
+- Relevant source files.
+- Actual runtime behaviour.
+- Evidence and test result.
+- Missing functionality.
+- Defects and risks.
+- Performance implications.
+- Dependencies and blockers.
+
+Identify:
+- Fake or non-functional buttons.
+- Placeholder mechanics.
+- Disconnected systems.
+- Duplicate or monolithic code.
+- Unused dependencies.
+- Broken asset references.
+- Runtime errors.
+- Memory leaks.
+- Unverified rendering claims.
+- Features marked complete without tests.
+
+Produce IMPLEMENTATION_AUDIT.md and a prioritised remediation plan.
+
+Do not rewrite working systems unnecessarily. Do not begin the next production phase during an audit unless explicitly asked.

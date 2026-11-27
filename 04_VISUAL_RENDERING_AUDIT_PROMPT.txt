@@ -1,0 +1,32 @@
+TYNDALL — VISUAL AND RENDERING QUALITY AUDIT
+
+Act as principal rendering engineer and environment art director.
+
+Inspect the actual rendered game in its target runtime. Capture representative screenshots and measure performance where possible.
+
+Evaluate:
+- Lighting and exposure.
+- Shadow quality and stability.
+- Material realism.
+- Reflections and refractions.
+- Verified ray-based effects.
+- Volumetric atmosphere.
+- Terrain and vegetation.
+- Water and underwater effects.
+- Environmental scale and composition.
+- Texture quality and asset density.
+- LOD transitions and pop-in.
+- Post-processing.
+- Frame time, memory and loading.
+
+Separate findings into:
+1. Art-direction problems.
+2. Asset-quality problems.
+3. Shader/rendering problems.
+4. Performance problems.
+5. Hardware/browser compatibility problems.
+
+Do not call a raster or screen-space effect hardware ray tracing. Verify the actual rendering implementation and document its limitations.
+
+Rank the ten highest-impact improvements. Implement only changes approved for the current phase. Compare before/after screenshots and measurements. Update VISUAL_QA.md.
+Do not claim AAA quality based solely on a single screenshot.

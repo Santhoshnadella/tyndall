@@ -47,6 +47,8 @@ import { DebugOverlay } from '../ui/DebugOverlay';
 import { CrosshairHUD } from '../ui/CrosshairHUD';
 import { PauseSettingsMenu } from '../ui/PauseSettingsMenu';
 import { AbilityHotbarHUD } from '../ui/AbilityHotbarHUD';
+import { MissionJournalHUD } from '../ui/MissionJournalHUD';
+import { RealmPortalSystem } from '../world/portals/RealmPortalSystem';
 import { OpticalRay } from '../gameplay/optical/OpticalTypes';
 
 export type WorldMode = 'CAMPAIGN' | 'SANDBOX_TEST';
@@ -74,6 +76,8 @@ export class Game {
   private _crosshairHUD: CrosshairHUD | null = null;
   private _pauseMenu: PauseSettingsMenu | null = null;
   private _abilityHotbarHUD: AbilityHotbarHUD | null = null;
+  private _missionJournalHUD: MissionJournalHUD | null = null;
+  private _realmPortalSystem: RealmPortalSystem | null = null;
 
   // Rendering & Environment Systems (Phase 04)
   private _atmosphere: VolumetricAtmosphere | null = null;
@@ -325,7 +329,7 @@ export class Game {
     this._narrativeSubtitles = new NarrativeSubtitleHUD();
     this._cinematicDirector = new CinematicDirector();
 
-    // 10b. Initialize Master Campaign Orchestrator (EXP-06)
+    // 10b. Initialize Master Campaign Orchestrator, Portals & Journal (EXP-06 + AAA-04)
     if (this._campaignManager && this._abilityManager && this._regionalPuzzleNetwork) {
       this._masterCampaignOrchestrator = new MasterCampaignOrchestrator(
         this._campaignManager,
@@ -334,7 +338,21 @@ export class Game {
         this._cinematicDirector,
         this._audioManager
       );
+      this._missionJournalHUD = new MissionJournalHUD(
+        this._campaignManager,
+        this._abilityManager,
+        this._regionalPuzzleNetwork
+      );
     }
+
+    this._realmPortalSystem = new RealmPortalSystem(
+      this._sceneManager.worldScene,
+      this._physicsWorld,
+      this._playerController,
+      this._regionalPuzzleNetwork,
+      this._masterCampaignOrchestrator,
+      this._audioManager
+    );
 
     // 11. Initialize Optimization, Post-Processing, CSM & Accessibility (Phase 10 + REVAMP-03 + AAA-01)
     this._atmosphere?.enableCSM(this._sceneManager.mainCamera, this._rendererInit.isWebGPU);
@@ -437,6 +455,10 @@ export class Game {
     if ((this._inputManager.isKeyPressed('KeyM') || this._inputManager.isKeyPressed('Tab')) && this._pauseMenu) {
       this._pauseMenu.toggle();
     }
+    if (this._inputManager.isKeyPressed('KeyJ') && this._missionJournalHUD) {
+      this._missionJournalHUD.toggle();
+    }
+    this._realmPortalSystem?.update(deltaTime);
 
     // 2. Update Atmosphere, Water & Particles (Phase 04 + REVAMP-02)
     if (this._atmosphere) {
@@ -752,6 +774,8 @@ export class Game {
     this._opticalPuzzleSanctuary?.dispose();
     this._crosshairHUD?.dispose();
     this._abilityHotbarHUD?.dispose();
+    this._missionJournalHUD?.dispose();
+    this._realmPortalSystem?.dispose();
     this._pauseMenu?.dispose();
     this._postProcessing?.dispose();
     this._traversalEnvironment?.dispose();

@@ -327,7 +327,8 @@ export class Game {
       );
     }
 
-    // 11. Initialize Optimization, Post-Processing & Accessibility (Phase 10 + REVAMP-03)
+    // 11. Initialize Optimization, Post-Processing, CSM & Accessibility (Phase 10 + REVAMP-03 + AAA-01)
+    this._atmosphere?.enableCSM(this._sceneManager.mainCamera, this._rendererInit.isWebGPU);
     this._qualityProfileManager = new QualityProfileManager(this._renderer);
     this._postProcessing = new PostProcessingPipeline(
       this._renderer,

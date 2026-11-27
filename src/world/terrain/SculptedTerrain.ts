@@ -106,15 +106,50 @@ export class SculptedTerrain {
     geo.computeVertexNormals();
 
     const pbr = ProceduralPBRGenerator.createPBRSet('GRASS_MOSS', 256, 24);
+    const stonePbr = ProceduralPBRGenerator.createPBRSet('STONE', 256, 18);
     const mat = new THREE.MeshStandardMaterial({
       map: pbr.map,
       normalMap: pbr.normalMap,
-      normalScale: new THREE.Vector2(1.1, 1.1),
+      normalScale: new THREE.Vector2(1.15, 1.15),
       roughnessMap: pbr.roughnessMap,
-      roughness: 0.9,
+      roughness: 0.88,
       metalness: 0.04,
       vertexColors: true,
     });
+
+    // Slope-based cliff rock blending in shader so steep slopes never stretch moss
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uRockMap = { value: stonePbr.map };
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+           varying vec3 vTerrainWorldNormal;
+           varying vec3 vTerrainWorldPos;`
+        )
+        .replace(
+          '#include <worldpos_vertex>',
+          `#include <worldpos_vertex>
+           vTerrainWorldNormal = normalize(mat3(modelMatrix) * objectNormal);
+           vTerrainWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+           uniform sampler2D uRockMap;
+           varying vec3 vTerrainWorldNormal;
+           varying vec3 vTerrainWorldPos;`
+        )
+        .replace(
+          '#include <map_fragment>',
+          `#include <map_fragment>
+           float slope = 1.0 - clamp(vTerrainWorldNormal.y, 0.0, 1.0);
+           float rockBlend = smoothstep(0.14, 0.36, slope);
+           vec3 rockTex = texture2D(uRockMap, vTerrainWorldPos.xz * 0.14).rgb;
+           diffuseColor.rgb = mix(diffuseColor.rgb, rockTex * 0.9, rockBlend);`
+        );
+    };
 
     const mesh = new THREE.Mesh(geo, mat);
     mesh.name = 'VeilForestSculptedTerrain';

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
+import { CSM } from 'three/examples/jsm/csm/CSM.js';
 
 export interface AtmosphereConfig {
   fogColor: number;
@@ -23,6 +24,7 @@ export class VolumetricAtmosphere {
   private _sunTarget: THREE.Object3D;
   private _hemiLight: THREE.HemisphereLight;
   private _sky: Sky;
+  private _csm: CSM | null = null;
   private _sunVector = new THREE.Vector3(0.4, 0.7, -0.5).normalize();
 
   // PMREM IBL
@@ -204,6 +206,49 @@ export class VolumetricAtmosphere {
     }
   }
 
+  /**
+   * Enables 4-Cascade Shadow Maps (CSM) for razor-sharp shadows from 2m to 220m.
+   */
+  public enableCSM(camera: THREE.PerspectiveCamera, isWebGPU: boolean = false): void {
+    if (isWebGPU || this._csm) return;
+    try {
+      this._csm = new CSM({
+        maxFar: 220,
+        cascades: 4,
+        mode: 'practical',
+        parent: this._scene,
+        shadowMapSize: 2048,
+        lightDirection: this._sunVector.clone().negate().normalize(),
+        lightIntensity: 3.4,
+        lightNear: 0.5,
+        lightFar: 240,
+        camera,
+      });
+
+      // Disable legacy single directional light when CSM is active
+      this._sunLight.castShadow = false;
+      this._sunLight.intensity = 0;
+
+      // Patch all existing scene materials to sample CSM cascades
+      this._scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh && obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const mat of mats) {
+            this._csm?.setupMaterial(mat);
+          }
+        }
+      });
+      console.info('[VolumetricAtmosphere] 4-Cascade Shadow Maps (CSM) initialized (maxFar: 220m).');
+    } catch (err) {
+      console.warn('[VolumetricAtmosphere] CSM initialization skipped:', err);
+      this._csm = null;
+    }
+  }
+
+  public get isCSMActive(): boolean {
+    return this._csm !== null;
+  }
+
   public update(deltaTime: number, playerPosition?: THREE.Vector3): void {
     if (!this.isCyclePaused) {
       this._timeOfDay = (this._timeOfDay + deltaTime * this._cycleSpeed) % 1.0;
@@ -212,6 +257,14 @@ export class VolumetricAtmosphere {
       this.updateShadowAnchor(playerPosition);
     }
     this.updateSunTrajectory(deltaTime);
+    if (this._csm) {
+      this._csm.lightDirection.copy(this._sunVector).negate().normalize();
+      if (this._csm.lightDirection.y > -0.08) {
+        this._csm.lightDirection.y = -0.08;
+        this._csm.lightDirection.normalize();
+      }
+      this._csm.update();
+    }
   }
 
   /**
@@ -324,6 +377,7 @@ export class VolumetricAtmosphere {
     this._shaftMaterials = [];
     this._sky.geometry.dispose();
     (this._sky.material as THREE.Material).dispose();
+    this._csm?.dispose();
     this._envRenderTarget?.dispose();
     this._pmremGenerator?.dispose();
     this._scene.remove(this._sky);

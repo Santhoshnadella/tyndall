@@ -3,6 +3,7 @@ import { PhysicsWorld } from '../../../engine/physics/PhysicsWorld';
 import { AssetLoader } from '../../../engine/assets/AssetLoader';
 import { ProceduralPBRGenerator } from '../../../engine/assets/ProceduralPBRGenerator';
 import { SculptedTerrain } from '../../terrain/SculptedTerrain';
+import { InstancedGrassSystem } from '../../terrain/InstancedGrassSystem';
 
 /**
  * TYNDALL — The Veil Forest Environment (REVAMP-04)
@@ -14,6 +15,7 @@ export class VeilForestEnvironment {
   private _scene: THREE.Scene;
   private _physics: PhysicsWorld;
   private _terrain: SculptedTerrain | null = null;
+  private _grassSystem: InstancedGrassSystem | null = null;
 
   private _treeGroups: THREE.Group[] = [];
   private _vegetationInstancedMesh: THREE.InstancedMesh | null = null;
@@ -28,8 +30,9 @@ export class VeilForestEnvironment {
   }
 
   private buildForestRegion(): void {
-    // 0. Sculpted FBM Noise Terrain with Rapier Heightfield Collider
+    // 0. Sculpted FBM Noise Terrain + 6,000-Blade GPU Vertex-Wind Grass
     this._terrain = new SculptedTerrain(this._scene, this._physics, 160, 80);
+    this._grassSystem = new InstancedGrassSystem(this._scene, 6000, 58.0);
 
     // 1. Procedural PBR Materials (Albedo + Normal + Roughness)
     const barkPBR = ProceduralPBRGenerator.createPBRSet('BARK', 256, 3);
@@ -249,6 +252,7 @@ export class VeilForestEnvironment {
 
   public update(deltaTime: number): void {
     this._windTimer += deltaTime;
+    this._grassSystem?.update(deltaTime);
 
     // Subtle wind oscillation on vegetation instances
     if (this._vegetationInstancedMesh) {
@@ -276,6 +280,7 @@ export class VeilForestEnvironment {
   }
 
   public dispose(): void {
+    this._grassSystem?.dispose();
     this._terrain?.dispose();
     for (const tree of this._treeGroups) {
       this._scene.remove(tree);

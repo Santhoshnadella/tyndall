@@ -17,6 +17,7 @@ import {
 } from '../../../gameplay/optical/OpticalComponents';
 import { RegionalPuzzleNetwork } from '../../../gameplay/puzzle/RegionalPuzzleNetwork';
 import { SpectralChannel } from '../../../gameplay/optical/OpticalTypes';
+import { ProceduralPBRGenerator } from '../../../engine/assets/ProceduralPBRGenerator';
 
 export interface AetherExpansionStatus {
   meridianArchipelagoActive: boolean;
@@ -92,11 +93,16 @@ export class AetherExpansion {
     e13Group.name = 'Region_E13_FloatingMeridian';
     this._group.add(e13Group);
 
-    // Crystalline Marble Material
+    // Crystalline Marble Material with PBR relief
+    const marblePBR = ProceduralPBRGenerator.createPBRSet('MARBLE', 256, 4);
     const marbleMat = new THREE.MeshStandardMaterial({
+      map: marblePBR.map,
+      normalMap: marblePBR.normalMap,
+      normalScale: new THREE.Vector2(0.85, 0.85),
+      roughnessMap: marblePBR.roughnessMap,
       color: 0xF8FAFC,
-      roughness: 0.15,
-      metalness: 0.05,
+      roughness: 0.2,
+      metalness: 0.08,
     });
 
     // Primary Arrival Sky-Island relative to worldCenter (0, -2.0, +116.0) -> World (0, 48.0, -140.0)

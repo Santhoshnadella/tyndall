@@ -539,8 +539,8 @@ export class Game {
       this._traversalEnvironment.update(deltaTime);
     }
 
-    // 10. Update Vertical Slice Mission (Phase 05)
-    if (this._verticalSlice && this._playerController && this._apertureDevice && this._opticalPuzzleSanctuary) {
+    // 10. Update Vertical Slice Mission (Phase 05 + Crisp Campaign Progression)
+    if (this._verticalSlice && this._playerController && this._apertureDevice) {
       this._verticalSlice.update(
         deltaTime,
         this._playerController,

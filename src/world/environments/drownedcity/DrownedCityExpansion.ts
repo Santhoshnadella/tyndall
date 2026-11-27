@@ -20,6 +20,7 @@ import {
 } from '../../../gameplay/optical/OpticalComponents';
 import { RegionalPuzzleNetwork } from '../../../gameplay/puzzle/RegionalPuzzleNetwork';
 import { SpectralChannel } from '../../../gameplay/optical/OpticalTypes';
+import { ProceduralPBRGenerator } from '../../../engine/assets/ProceduralPBRGenerator';
 import RAPIER from '@dimforge/rapier3d-compat';
 
 export interface DrownedCityExpansionStatus {
@@ -139,10 +140,15 @@ export class DrownedCityExpansion {
     e07Group.name = 'Region_E07_TheSunkenDistrict';
     this._group.add(e07Group);
 
+    const stonePBR = ProceduralPBRGenerator.createPBRSet('STONE', 256, 8);
     const basaltMat = new THREE.MeshStandardMaterial({
-      color: 0x0f172a,
-      roughness: 0.85,
-      metalness: 0.25,
+      map: stonePBR.map,
+      normalMap: stonePBR.normalMap,
+      normalScale: new THREE.Vector2(1.2, 1.2),
+      roughnessMap: stonePBR.roughnessMap,
+      color: 0x334155,
+      roughness: 0.72,
+      metalness: 0.18,
     });
 
     const algaeMat = new THREE.MeshStandardMaterial({

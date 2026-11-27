@@ -19,6 +19,7 @@ import {
 } from '../../../gameplay/optical/OpticalComponents';
 import { RegionalPuzzleNetwork } from '../../../gameplay/puzzle/RegionalPuzzleNetwork';
 import { SpectralChannel } from '../../../gameplay/optical/OpticalTypes';
+import { ProceduralPBRGenerator } from '../../../engine/assets/ProceduralPBRGenerator';
 import RAPIER from '@dimforge/rapier3d-compat';
 
 export interface GlassDesertExpansionStatus {
@@ -141,10 +142,15 @@ export class GlassDesertExpansion {
     e04Group.name = 'Region_E04_TheMirrorSea';
     this._group.add(e04Group);
 
+    const saltPBR = ProceduralPBRGenerator.createPBRSet('SAND_SALT', 256, 8);
     const saltMat = new THREE.MeshStandardMaterial({
+      map: saltPBR.map,
+      normalMap: saltPBR.normalMap,
+      normalScale: new THREE.Vector2(1.0, 1.0),
+      roughnessMap: saltPBR.roughnessMap,
       color: 0xf8fafc,
-      roughness: 0.15,
-      metalness: 0.85,
+      roughness: 0.28,
+      metalness: 0.45,
     });
 
     const specularMirrorMat = new THREE.MeshStandardMaterial({

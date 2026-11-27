@@ -207,7 +207,7 @@ export class FirstDawnVerticalSlice {
     deltaTime: number,
     player: FirstPersonController,
     aperture: ApertureDevice,
-    puzzleSanctuary: OpticalPuzzleSanctuary
+    puzzleSanctuary: OpticalPuzzleSanctuary | null = null
   ): void {
     const playerPos = player.position;
 
@@ -228,7 +228,7 @@ export class FirstDawnVerticalSlice {
     }
 
     // Update subcomponents
-    const gateOpen = puzzleSanctuary.isGateOpen;
+    const gateOpen = puzzleSanctuary ? puzzleSanctuary.isGateOpen : (this._stage >= VerticalSliceStage.STAGE_05_LIGHT_EATER);
     this._lightEater.update(deltaTime, playerPos, !gateOpen);
     this._memorySequence.update(deltaTime);
 
@@ -256,8 +256,8 @@ export class FirstDawnVerticalSlice {
         break;
 
       case VerticalSliceStage.STAGE_04_OPTICAL_GATE:
-        // Completed when gate drops
-        if (puzzleSanctuary.isGateOpen) {
+        // Completed when sanctuary gate drops OR player reaches northern bridge/archway in campaign mode
+        if ((puzzleSanctuary && puzzleSanctuary.isGateOpen) || (!puzzleSanctuary && playerPos.z < -10.0)) {
           // Trigger memory projection sequence
           this._memorySequence.trigger();
           this.advanceStage(VerticalSliceStage.STAGE_05_LIGHT_EATER);

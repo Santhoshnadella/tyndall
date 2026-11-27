@@ -54,25 +54,26 @@ export class CrosshairHUD {
     this._promptElement.style.backdropFilter = 'blur(6px)';
     document.body.appendChild(this._promptElement);
 
-    // Objective Banner (Top Center)
+    // Objective Banner (Top Center) — Crisp, High-Contrast Mission Guide
     this._objectiveBannerElement = document.createElement('div');
     this._objectiveBannerElement.id = 'hud-objective-banner';
     this._objectiveBannerElement.style.position = 'absolute';
-    this._objectiveBannerElement.style.top = '24px';
+    this._objectiveBannerElement.style.top = '22px';
     this._objectiveBannerElement.style.left = '50%';
     this._objectiveBannerElement.style.transform = 'translateX(-50%)';
     this._objectiveBannerElement.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    this._objectiveBannerElement.style.fontSize = '0.9rem';
-    this._objectiveBannerElement.style.color = '#e6edf3';
-    this._objectiveBannerElement.style.background = 'rgba(15, 23, 42, 0.85)';
-    this._objectiveBannerElement.style.border = '1px solid rgba(56, 189, 248, 0.4)';
-    this._objectiveBannerElement.style.borderRadius = '8px';
-    this._objectiveBannerElement.style.padding = '6px 18px';
+    this._objectiveBannerElement.style.fontSize = '0.92rem';
+    this._objectiveBannerElement.style.letterSpacing = '0.02em';
+    this._objectiveBannerElement.style.color = '#f8fafc';
+    this._objectiveBannerElement.style.background = 'rgba(10, 16, 28, 0.88)';
+    this._objectiveBannerElement.style.border = '1px solid rgba(56, 189, 248, 0.55)';
+    this._objectiveBannerElement.style.borderRadius = '10px';
+    this._objectiveBannerElement.style.padding = '8px 20px';
     this._objectiveBannerElement.style.pointerEvents = 'none';
     this._objectiveBannerElement.style.zIndex = '50';
-    this._objectiveBannerElement.style.backdropFilter = 'blur(8px)';
-    this._objectiveBannerElement.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.5)';
-    this._objectiveBannerElement.innerHTML = '<span style="color: #38bdf8; font-weight: bold; margin-right: 8px;">OBJECTIVE:</span><span>Awaken on the dais.</span>';
+    this._objectiveBannerElement.style.backdropFilter = 'blur(10px)';
+    this._objectiveBannerElement.style.boxShadow = '0 6px 24px rgba(0, 0, 0, 0.55)';
+    this._objectiveBannerElement.innerHTML = '<span style="color: #38bdf8; font-weight: 700; margin-right: 8px; letter-spacing: 0.08em;">OBJECTIVE</span><span>Awaken on the dais.</span>';
     document.body.appendChild(this._objectiveBannerElement);
 
     // Movement State Badge
@@ -95,7 +96,7 @@ export class CrosshairHUD {
 
   public setObjective(text: string): void {
     if (this._objectiveBannerElement) {
-      this._objectiveBannerElement.innerHTML = `<span style="color: #38bdf8; font-weight: bold; margin-right: 8px;">OBJECTIVE:</span><span>${text}</span>`;
+      this._objectiveBannerElement.innerHTML = `<span style="color: #38bdf8; font-weight: 700; margin-right: 8px; letter-spacing: 0.08em;">OBJECTIVE</span><span>${text}</span>`;
     }
   }
 

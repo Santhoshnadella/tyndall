@@ -77,7 +77,7 @@ export class RendererFactory {
     webglRenderer.setSize(width, height);
     webglRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     webglRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-    webglRenderer.toneMappingExposure = 1.0;
+    webglRenderer.toneMappingExposure = 1.18;
     webglRenderer.shadowMap.enabled = true;
     webglRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
 

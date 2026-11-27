@@ -84,8 +84,8 @@ export class VolumetricAtmosphere {
     this._sunLight.shadow.normalBias = 0.025;
     this._scene.add(this._sunLight);
 
-    // 4. Atmospheric Distance Fog (clean horizon blend)
-    this._scene.fog = new THREE.FogExp2(0x7ca2b8, 0.0042);
+    // 4. Atmospheric Distance Fog (crisp, clear long-range visibility)
+    this._scene.fog = new THREE.FogExp2(0x7ca2b8, 0.0024);
 
     // 5. Soft Shader Volumetric Godrays
     this._godrayGroup = new THREE.Group();

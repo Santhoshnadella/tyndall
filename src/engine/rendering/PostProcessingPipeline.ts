@@ -60,24 +60,24 @@ export class PostProcessingPipeline {
       const renderPass = new RenderPass(this._scene, this._camera);
       this._composer.addPass(renderPass);
 
-      // 2. Ground-Truth Ambient Occlusion (Contact Shadows)
+      // 2. Ground-Truth Ambient Occlusion (Crisp Contact Shadows)
       this._gtaoPass = new GTAOPass(this._scene, this._camera, width, height);
       this._gtaoPass.output = GTAOPass.OUTPUT.Default;
       this._gtaoPass.updateGtaoMaterial({
-        radius: 0.45,
-        distanceExponent: 1.8,
-        thickness: 1.0,
-        scale: 1.0,
+        radius: 0.35,
+        distanceExponent: 1.6,
+        thickness: 0.9,
+        scale: 0.85,
         samples: 12,
       });
       this._composer.addPass(this._gtaoPass);
 
-      // 3. Thresholded Unreal Bloom (Aperture Beam & Emissive Crystals)
+      // 3. Tight Thresholded Unreal Bloom (Only bright beams & crystals glow, zero edge blur)
       this._bloomPass = new UnrealBloomPass(
         new THREE.Vector2(width, height),
-        0.38, // strength
-        0.55, // radius
-        0.88  // threshold (only bright emissives bloom)
+        0.24, // crisp strength
+        0.32, // tight radius
+        0.92  // high threshold
       );
       this._composer.addPass(this._bloomPass);
 

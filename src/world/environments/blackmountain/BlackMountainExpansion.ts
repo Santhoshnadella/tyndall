@@ -20,6 +20,7 @@ import {
 } from '../../../gameplay/optical/OpticalComponents';
 import { RegionalPuzzleNetwork } from '../../../gameplay/puzzle/RegionalPuzzleNetwork';
 import { SpectralChannel } from '../../../gameplay/optical/OpticalTypes';
+import { ProceduralPBRGenerator } from '../../../engine/assets/ProceduralPBRGenerator';
 import RAPIER from '@dimforge/rapier3d-compat';
 
 export interface BlackMountainExpansionStatus {
@@ -140,16 +141,25 @@ export class BlackMountainExpansion {
     e10Group.name = 'Region_E10_TheAshenValley';
     this._group.add(e10Group);
 
+    const obsPBR = ProceduralPBRGenerator.createPBRSet('OBSIDIAN', 256, 8);
     const slagMat = new THREE.MeshStandardMaterial({
-      color: 0x18181b,
-      roughness: 0.9,
+      map: obsPBR.map,
+      normalMap: obsPBR.normalMap,
+      normalScale: new THREE.Vector2(1.3, 1.3),
+      roughnessMap: obsPBR.roughnessMap,
+      color: 0x27272a,
+      roughness: 0.82,
       metalness: 0.2,
     });
 
     const obsidianMat = new THREE.MeshStandardMaterial({
-      color: 0x09090b,
-      roughness: 0.1,
-      metalness: 0.95,
+      map: obsPBR.map,
+      normalMap: obsPBR.normalMap,
+      normalScale: new THREE.Vector2(1.1, 1.1),
+      roughnessMap: obsPBR.roughnessMap,
+      color: 0x18181b,
+      roughness: 0.22,
+      metalness: 0.85,
     });
 
     // 1. Ashen Plateau Floor

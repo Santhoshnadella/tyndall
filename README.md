@@ -15,9 +15,9 @@
 
 ## Novel – Full PDF
 
-The complete 365‑page novel version of **TYNDALL** is available here:
+The complete 341-page novel edition of **TYNDALL** is available here:
 
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+[TYNDALL_NOVEL.pdf](docs/novel/TYNDALL_NOVEL.pdf)
 
 ---
 

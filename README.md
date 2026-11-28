@@ -13,6 +13,14 @@
 
 ---
 
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---
+
 ## 1. The Era of Tyndall: Narrative & World Bible
 
 Long before the current epoch, the ancient optical constructors discovered the **Fundamental Chromatic Array**—an omnipresent network of cohesive photonic currents that underpins the geology, atmosphere, and life of the planetary body known as **Tyndall**.
@@ -20,6 +28,14 @@ Long before the current epoch, the ancient optical constructors discovered the *
 To channel this primordial light, the ancestral civilization engineered monumental orreries, crystalline light towers, and refractive conduits that spanned five distinct ecological zones. When the ancient cataclysm shattered the planetary equilibrium, the constructs went dark, fragmenting the spectrum and plunging the world into a perpetual twilight stalked by photophobic entities known as **Light Eaters**.
 
 As the awakened Protagonist, you recover the **Aperture**—a legendary handheld focal instrument of brass, crystal, and magnetic coils capable of capturing, bending, splitting, and projecting coherent photonic streams. Traversal across the five fractured realms demands mastery of ray optics, physical platforming, and ancient machinery to synthesize the **Apex Spectrum** and determine the ultimate fate of the planet through three canonical endings.
+
+---
+
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
 
 ---
 
@@ -56,6 +72,14 @@ As the awakened Protagonist, you recover the **Aperture**—a legendary handheld
 
 ---
 
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---
+
 ## 3. Gameplay Mechanics & The Aperture
 
 ### The Aperture Device
@@ -81,6 +105,14 @@ Progressing through the campaign unlocks all twelve canonical abilities:
 
 ---
 
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---
+
 ## 4. The Three Canonical Endings
 
 Upon solving the final optical synthesis puzzle at **The Last Spectrum (E15)**, the player chooses how the synthesized energy is unleashed:
@@ -94,10 +126,42 @@ Upon solving the final optical synthesis puzzle at **The Last Spectrum (E15)**, 
 
 ---
 
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---
+
 ## 5. Technical Architecture & Technology Stack
 
 | Layer | Technology | Details |
-|:---|:---|:---|
+|:---
+
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---|:---
+
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---|:---
+
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---|
 | **Graphics Engine** | **Three.js (WebGPU + WebGL 2 Fallback)** | Asynchronous WebGPU renderer with graceful WebGL 2 fallback. Dynamic volumetric atmosphere, godrays, physical water caustics, and post-processing. |
 | **Physics Simulation** | **Rapier 3D WASM (`@dimforge/rapier3d-compat`)** | Fixed-timestep stepping (60Hz), kinematic character controller with auto-step (0.35m), slope climbing (45°), crouch dimensions (1.05m), and dynamic rigid body colliders. |
 | **Optical Engine** | **`OpticalSimulationManager`** | Universal recursive raycaster with specular reflection (\(\vec{r} = \vec{d} - 2(\vec{d}\cdot\vec{n})\vec{n}\)), prismatic chromatic dispersion, and deterministic loop clamping (`MAX_RAY_DEPTH = 16`). |
@@ -108,10 +172,34 @@ Upon solving the final optical synthesis puzzle at **The Last Spectrum (E15)**, 
 
 ---
 
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---
+
 ## 6. Controls
 
 | Action | Key / Control |
-|:---|:---:|
+|:---
+
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---|:---
+
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---:|
 | **Look** | Mouse (Click canvas to lock pointer) |
 | **Move** | `W` / `A` / `S` / `D` |
 | **Sprint** | `Left Shift` |
@@ -123,6 +211,14 @@ Upon solving the final optical synthesis puzzle at **The Last Spectrum (E15)**, 
 | **Lumen Sight** | `F` |
 | **Ability Selection** | `1` – `9` / `0` |
 | **Pause / Release Cursor** | `Escape` |
+
+---
+
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
 
 ---
 
@@ -158,12 +254,28 @@ pnpm run build
 
 ---
 
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+
+---
+
 ## 8. Quality Assurance & Verification
 All phases from repository inception to Gold Master release were governed under strict human-in-the-loop protocols (`01_PHASE_EXECUTION_PROTOCOL.txt`). Complete specification documents, regional design bibles, and verification logs are maintained in the [`docs/`](docs/) directory:
 - [`docs/realms/`](docs/realms/): Complete 18-point specifications for all five realms.
 - [`docs/PHASE_TRACKER.md`](docs/PHASE_TRACKER.md): Complete phase gate execution log.
 - [`docs/QA_TRACKER.md`](docs/QA_TRACKER.md): Performance budgets, device profiles, and test results.
 - [`docs/GOLD_MASTER_RELEASE_REPORT.md`](docs/GOLD_MASTER_RELEASE_REPORT.md): Gold Master 1.0.0 certification.
+
+---
+
+## Novel – Full PDF
+
+The complete 365‑page novel version of **TYNDALL** is available here:
+
+[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
 
 ---
 

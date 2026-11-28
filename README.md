@@ -2,8 +2,8 @@
 
 ![TYNDALL — A World Shaped by Light](public/assets/tyndall_banner.jpg)
 
-> **Free-to-Play Browser Release Launching Before December 21st — No Downloads Required.**  
-> **A First-Person Ray-Tracing Optical Action-Adventure Game — Vision & Concept Banner**  
+> **Free-to-Play Browser Release Launching Before December 21st — No Downloads Required.**
+> **A First-Person Ray-Tracing Optical Action-Adventure Game — Vision & Concept Banner**
 > *Built with Three.js, TypeScript, WebGL 2 / WebGPU, and Rapier 3D WASM Physics.*
 
 [![Build & Test](https://img.shields.io/badge/tests-134%20passed-brightgreen.svg)]()
@@ -28,14 +28,6 @@ Long before the current epoch, the ancient optical constructors discovered the *
 To channel this primordial light, the ancestral civilization engineered monumental orreries, crystalline light towers, and refractive conduits that spanned five distinct ecological zones. When the ancient cataclysm shattered the planetary equilibrium, the constructs went dark, fragmenting the spectrum and plunging the world into a perpetual twilight stalked by photophobic entities known as **Light Eaters**.
 
 As the awakened Protagonist, you recover the **Aperture**—a legendary handheld focal instrument of brass, crystal, and magnetic coils capable of capturing, bending, splitting, and projecting coherent photonic streams. Traversal across the five fractured realms demands mastery of ray optics, physical platforming, and ancient machinery to synthesize the **Apex Spectrum** and determine the ultimate fate of the planet through three canonical endings.
-
----
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
 
 ---
 
@@ -72,162 +64,59 @@ The complete 365‑page novel version of **TYNDALL** is available here:
 
 ---
 
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----
-
 ## 3. Gameplay Mechanics & The Aperture
 
 ### The Aperture Device
-The Aperture is a first-person handheld tool engineered with physical viewmodel inertia, sway, breathing movement, and dynamic beam emission.
-- **Draw/Holster:** `[Q]` or `[Right Click]`
-- **Emit Beam:** `[Left Click]` (Hold)
-- **Lumen Sight:** `[F]` (Reveals hidden historical light glyphs, optical paths, and invisible energy flows)
+The Aperture is a first‑person handheld tool engineered with physical view‑model inertia, sway, breathing movement, and dynamic beam emission.
+- **Draw/Holster:** `[Q]` or `Right Click`
+- **Emit Beam:** `Left Click` (Hold)
+- **Lumen Sight:** `F` (Reveals hidden historical light glyphs, optical paths, and invisible energy flows)
 
 ### 12 Canonical Optical Abilities
-Progressing through the campaign unlocks all twelve canonical abilities:
-1. **Lumen Sight:** Reveals invisible holographic traces and optical glyphs.
-2. **Beam Control:** Focuses and aims persistent coherent light beams.
-3. **Prism Split:** Disperses white light into discrete RGB and UV wavelengths.
-4. **Reflection:** Calibrates reflective mirrors and dynamic angular alignment.
-5. **Absorption:** Draws high-intensity photon energy into the Aperture core.
-6. **Resonance:** Harmonizes light frequencies with crystalline machinery.
-7. **Memory Projection:** Displays spatial holographic echoes of the ancient constructors.
-8. **Spectrum Shift:** Toggles interaction modes between Infrared, Visible, and Ultraviolet.
-9. **Shadow Passage:** Solidifies shadows for traversal across negative space.
-10. **Photonic Bridge:** Coagulates coherent light into walkable bridges over chasms.
-11. **Spatial Refraction:** Bends trajectories through crystalline fields to warp traversal distances.
-12. **Spectrum Synthesis:** Combines all 12 frequencies to operate the planetary optical nexus.
-
----
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+1. **Lumen Sight** – Reveals invisible holographic traces and optical glyphs.
+2. **Beam Control** – Focuses and aims persistent coherent light beams.
+3. **Prism Split** – Disperses white light into discrete RGB and UV wavelengths.
+4. **Reflection** – Calibrates reflective mirrors and dynamic angular alignment.
+5. **Absorption** – Draws high‑intensity photon energy into the Aperture core.
+6. **Resonance** – Harmonizes light frequencies with crystalline machinery.
+7. **Memory Projection** – Displays spatial holographic echoes of the ancient constructors.
+8. **Spectrum Shift** – Toggles interaction modes between Infrared, Visible, and Ultraviolet.
+9. **Shadow Passage** – Solidifies shadows for traversal across negative space.
+10. **Photonic Bridge** – Coagulates coherent light into walkable bridges over chasms.
+11. **Spatial Refraction** – Bends trajectories through crystalline fields to warp traversal distances.
+12. **Spectrum Synthesis** – Combines all 12 frequencies to operate the planetary optical nexus.
 
 ---
 
 ## 4. The Three Canonical Endings
 
 Upon solving the final optical synthesis puzzle at **The Last Spectrum (E15)**, the player chooses how the synthesized energy is unleashed:
-
-- **Ending I: The Illumination (`THE_ILLUMINATION`)**  
-  *Harmonizing all 5 celestial beacons.* The planetary optical array locks into perfect alignment, banishing entropy and restoring eternal golden dawn to the ruins and ecosystems.
-- **Ending II: The Preservation (`THE_PRESERVATION`)**  
-  *Sealing the ancient light array.* The ancient shutters close forever, allowing living nature, moss, and rivers to reclaim the world in quiet, organic equilibrium.
-- **Ending III: The Transcendence (`THE_TRANSCENDENCE`)**  
-  *Synthesizing all wavelengths into the Aperture.* The physical form dissolves into pure coherent radiation, ascending beyond the stratosphere as the immortal guardian of Tyndall.
-
----
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
+- **Ending I: The Illumination (`THE_ILLUMINATION`)** – Harmonizing all 5 celestial beacons. The planetary optical array locks into perfect alignment, banishing entropy and restoring an eternal golden dawn.
+- **Ending II: The Preservation (`THE_PRESERVATION`)** – Sealing the ancient light array. Nature, moss, and rivers reclaim the world in quiet equilibrium.
+- **Ending III: The Transcendence (`THE_TRANSCENDENCE`)** – Synthesizing all wavelengths into the Aperture. The player ascends beyond the stratosphere as the immortal guardian of Tyndall.
 
 ---
 
 ## 5. Technical Architecture & Technology Stack
 
 | Layer | Technology | Details |
-|:---
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----|:---
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----|:---
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----|
-| **Graphics Engine** | **Three.js (WebGPU + WebGL 2 Fallback)** | Asynchronous WebGPU renderer with graceful WebGL 2 fallback. Dynamic volumetric atmosphere, godrays, physical water caustics, and post-processing. |
-| **Physics Simulation** | **Rapier 3D WASM (`@dimforge/rapier3d-compat`)** | Fixed-timestep stepping (60Hz), kinematic character controller with auto-step (0.35m), slope climbing (45°), crouch dimensions (1.05m), and dynamic rigid body colliders. |
-| **Optical Engine** | **`OpticalSimulationManager`** | Universal recursive raycaster with specular reflection (\(\vec{r} = \vec{d} - 2(\vec{d}\cdot\vec{n})\vec{n}\)), prismatic chromatic dispersion, and deterministic loop clamping (`MAX_RAY_DEPTH = 16`). |
-| **World Streaming** | **`WorldStreamer` & Chunk LOD** | Dynamic 256m sector chunk streaming with 3-tier hierarchical LOD and strict GPU geometry/material disposal on unmount. |
-| **Audio Engine** | **Web Audio API (`AudioManager`)** | 3D positional audio tracking, dynamic lowpass filter modulation, procedural harmonic resonance tones, and adaptive biome music shifts. |
-| **Persistence** | **`SaveManager`** | Multi-tier persistence architecture using IndexedDB with localStorage and memory fallback. |
-| **Language & Bundler** | **TypeScript 5.7+ & Vite 6** | Strict type-checking (`tsc --noEmit`), zero `any` leaks, and fast HMR development server. |
+|:---|:---|:---|
+| **Graphics Engine** | **Three.js (WebGPU + WebGL 2 Fallback)** | Asynchronous WebGPU renderer with graceful WebGL 2 fallback. Dynamic volumetric atmosphere, godrays, physical water caustics, and post‑processing. |
+| **Physics Simulation** | **Rapier 3D WASM (`@dimforge/rapier3d-compat`)** | Fixed‑timestep stepping (60 Hz), kinematic character controller with auto‑step (0.35 m), slope climbing (45°), crouch dimensions (1.05 m), and dynamic rigid‑body colliders. |
+| **Optical Engine** | **`OpticalSimulationManager`** | Universal recursive raycaster with specular reflection, prismatic chromatic dispersion, and deterministic loop clamping (`MAX_RAY_DEPTH = 16`). |
+| **World Streaming** | **`WorldStreamer` & Chunk LOD** | Dynamic 256 m sector streaming with 3‑tier hierarchical LOD and strict GPU geometry/material disposal on unmount. |
+| **Audio Engine** | **Web Audio API (`AudioManager`)** | 3D positional audio tracking, dynamic low‑pass filter modulation, procedural harmonic resonance tones, and adaptive biome music shifts. |
+| **Persistence** | **`SaveManager`** | Multi‑tier persistence architecture using IndexedDB with localStorage and memory fallback. |
+| **Language & Bundler** | **TypeScript 5.7+ & Vite 6** | Strict type‑checking (`tsc --noEmit`), zero `any` leaks, and fast HMR development server. |
 
 ---
 
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----
-
-## 6. Controls
-
-| Action | Key / Control |
-|:---
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----|:---
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----:|
-| **Look** | Mouse (Click canvas to lock pointer) |
-| **Move** | `W` / `A` / `S` / `D` |
-| **Sprint** | `Left Shift` |
-| **Jump** | `Space` |
-| **Crouch** | `C` |
-| **Interact / Use** | `E` |
-| **Raise / Lower Aperture** | `Q` or `Right Click` |
-| **Fire Optical Beam** | `Left Click` (Hold) |
-| **Lumen Sight** | `F` |
-| **Ability Selection** | `1` – `9` / `0` |
-| **Pause / Release Cursor** | `Escape` |
-
----
-
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----
-
-## 7. Getting Started
+## 6. Getting Started
 
 ### Prerequisites
-- **Node.js** (v18.0.0 or higher, v22 LTS recommended)
+- **Node.js** (v18.0.0 or higher, v22 LTS recommended)
 - **pnpm** (or npm / yarn)
-- A modern browser with WebGPU or WebGL 2 support (Chrome, Edge, Firefox, Brave)
+- A modern browser with WebGPU or WebGL 2 support (Chrome, Edge, Firefox, Brave)
 
 ### Installation
 ```bash
@@ -245,7 +134,7 @@ Open **[http://localhost:3000/](http://localhost:3000/)** in your browser.
 
 ### Building & Testing
 ```bash
-# Run the automated unit test suite (30 test suites, 112 unit tests)
+# Run the automated unit test suite
 pnpm test
 
 # Run strict TypeScript verification and production build
@@ -254,30 +143,15 @@ pnpm run build
 
 ---
 
-## Novel – Full PDF
-
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----
-
-## 8. Quality Assurance & Verification
-All phases from repository inception to Gold Master release were governed under strict human-in-the-loop protocols (`01_PHASE_EXECUTION_PROTOCOL.txt`). Complete specification documents, regional design bibles, and verification logs are maintained in the [`docs/`](docs/) directory:
-- [`docs/realms/`](docs/realms/): Complete 18-point specifications for all five realms.
-- [`docs/PHASE_TRACKER.md`](docs/PHASE_TRACKER.md): Complete phase gate execution log.
+## 7. Quality Assurance & Verification
+All phases from repository inception to Gold Master release were governed under strict human‑in‑the‑loop protocols (`01_PHASE_EXECUTION_PROTOCOL.txt`). Complete specification documents, regional design bibles, and verification logs are maintained in the [`docs/`](docs/) directory:
+- [`docs/realms/`](docs/realms/): Complete 18‑point specifications for all five realms.
+- [`docs/PHASE_TRACKER.md`](docs/PHASE_TRACKER.md): Phase gate execution log.
 - [`docs/QA_TRACKER.md`](docs/QA_TRACKER.md): Performance budgets, device profiles, and test results.
 - [`docs/GOLD_MASTER_RELEASE_REPORT.md`](docs/GOLD_MASTER_RELEASE_REPORT.md): Gold Master 1.0.0 certification.
 
 ---
 
-## Novel – Full PDF
+## 8. License
 
-The complete 365‑page novel version of **TYNDALL** is available here:
-
-[TYNDALL_NOVEL.pdf](file:///k:/tyndall/docs/novel/TYNDALL_NOVEL.pdf)
-
----
-
-## 9. License
-MIT License. Developed for the Tyndall open-world optical adventure experience.
+MIT License. Developed for the Tyndall open‑world optical adventure experience.
